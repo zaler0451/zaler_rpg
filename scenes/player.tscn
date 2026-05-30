@@ -1,0 +1,513 @@
+[gd_scene load_steps=20 format=3 uid="uid://bg2u01nvdvnfm"]
+
+[ext_resource type="Script" uid="uid://wluv5ut4y3a8" path="res://scripts/player/player.gd" id="1_wojmw"]
+[ext_resource type="Script" uid="uid://gckrj8nm2jj7" path="res://scripts/player/body/body.gd" id="2_pkhve"]
+[ext_resource type="Script" uid="uid://c728epdq63sho" path="res://scripts/player/ui/ui.gd" id="4_oprun"]
+[ext_resource type="Script" uid="uid://b6fcmwisexumd" path="res://scripts/player/ui/dialogue_panel/responses.gd" id="6_d2wvv"]
+[ext_resource type="Script" uid="uid://7jtsgnvp3fk4" path="res://scripts/player/ui/character_menu/char_menu.gd" id="6_smehm"]
+[ext_resource type="Script" uid="uid://dq6qam1dsxra1" path="res://scripts/player/ui/dialogue_panel/end_dialogue_button.gd" id="7_3v2ag"]
+[ext_resource type="Script" uid="uid://cuvyfduromc22" path="res://scripts/player/body/camera.gd" id="7_sbdny"]
+[ext_resource type="Script" uid="uid://ccu5xv8kv3f6p" path="res://scripts/player/ui/interact_tooltip.gd" id="7_sfl5b"]
+[ext_resource type="Script" uid="uid://r5ce1r3j8swl" path="res://scripts/player/ui/character_menu/drop_field.gd" id="7_ur7pv"]
+[ext_resource type="Script" uid="uid://jyde8q5k7f20" path="res://scripts/player/ui/pause_menu_manager.gd" id="8_sbdny"]
+[ext_resource type="Script" uid="uid://owif6kns5u6p" path="res://scripts/player/ui/character_menu/item_slots/inventory.gd" id="9_23qpd"]
+[ext_resource type="PackedScene" uid="uid://dvtyeogdw4tv2" path="res://scenes/ui/item_slot.tscn" id="10_oiyjo"]
+[ext_resource type="Script" uid="uid://gevm61jax34" path="res://scripts/player/ui/dialogue_panel/dialogue_panel.gd" id="10_y4r1p"]
+[ext_resource type="Script" uid="uid://ck2aem7tpkinb" path="res://scripts/player/ui/character_menu/item_slots/item_slots.gd" id="12_a8ls1"]
+[ext_resource type="Script" uid="uid://yfhbuh37okix" path="res://scripts/player/ui/character_menu/split_panel/split_panel.gd" id="13_jej6c"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2i740"]
+radius = 0.25
+height = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_n04od"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ur7pv"]
+bg_color = Color(0.21770102, 0.21770108, 0.21770096, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3v2ag"]
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+
+[node name="player" type="Node3D"]
+script = ExtResource("1_wojmw")
+
+[node name="body" type="CharacterBody3D" parent="."]
+script = ExtResource("2_pkhve")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_2i740")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="body"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.5, 0)
+mesh = SubResource("CapsuleMesh_n04od")
+skeleton = NodePath("../..")
+
+[node name="Camera3D" type="Camera3D" parent="body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+current = true
+script = ExtResource("7_sbdny")
+
+[node name="ui" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_oprun")
+
+[node name="interact_tooltip" type="Label" parent="ui"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.5294118, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_sfl5b")
+
+[node name="pause_menu" type="Control" parent="ui"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_sbdny")
+
+[node name="dialogue_panel" type="Panel" parent="ui/pause_menu"]
+layout_mode = 0
+offset_left = 324.0
+offset_top = 357.0
+offset_right = 824.0
+offset_bottom = 607.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ur7pv")
+script = ExtResource("10_y4r1p")
+
+[node name="responses_container" type="ScrollContainer" parent="ui/pause_menu/dialogue_panel"]
+layout_mode = 0
+offset_left = 87.5
+offset_top = 100.0
+offset_right = 487.5
+offset_bottom = 237.5
+
+[node name="responses" type="VBoxContainer" parent="ui/pause_menu/dialogue_panel/responses_container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("6_d2wvv")
+
+[node name="portrait_container" type="PanelContainer" parent="ui/pause_menu/dialogue_panel"]
+layout_mode = 0
+offset_left = 12.5
+offset_top = 12.5
+offset_right = 75.0
+offset_bottom = 100.0
+scale = Vector2(1, 1.0014595)
+
+[node name="portrait_icon" type="TextureRect" parent="ui/pause_menu/dialogue_panel/portrait_container"]
+layout_mode = 2
+expand_mode = 1
+
+[node name="text_container" type="PanelContainer" parent="ui/pause_menu/dialogue_panel"]
+layout_mode = 0
+offset_left = 87.5
+offset_top = 12.5
+offset_right = 487.5
+offset_bottom = 87.5
+
+[node name="text" type="RichTextLabel" parent="ui/pause_menu/dialogue_panel/text_container"]
+layout_mode = 2
+
+[node name="name_container" type="PanelContainer" parent="ui/pause_menu/dialogue_panel"]
+layout_mode = 0
+offset_left = 12.5
+offset_top = 106.25
+offset_right = 75.0
+offset_bottom = 121.25
+
+[node name="name" type="RichTextLabel" parent="ui/pause_menu/dialogue_panel/name_container"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 10
+text = "
+"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="end_dialogue_button" type="Button" parent="ui/pause_menu/dialogue_panel"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 254.5
+offset_right = 350.0
+offset_bottom = 285.5
+text = "End Dialogue"
+script = ExtResource("7_3v2ag")
+
+[node name="char_menu" type="Control" parent="ui/pause_menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_smehm")
+
+[node name="drop_field" type="ColorRect" parent="ui/pause_menu/char_menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("7_ur7pv")
+
+[node name="item_slots" type="Control" parent="ui/pause_menu/char_menu"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_a8ls1")
+
+[node name="inventory" type="GridContainer" parent="ui/pause_menu/char_menu/item_slots"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -944.0
+offset_top = 110.0
+offset_right = 2056.0
+offset_bottom = 1510.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.15, 0.15)
+pivot_offset = Vector2(1500, 300)
+theme_override_constants/h_separation = 200
+theme_override_constants/v_separation = 200
+columns = 4
+script = ExtResource("9_23qpd")
+
+[node name="slot_1" parent="ui/pause_menu/char_menu/item_slots/inventory" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_2" parent="ui/pause_menu/char_menu/item_slots/inventory" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_3" parent="ui/pause_menu/char_menu/item_slots/inventory" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_4" parent="ui/pause_menu/char_menu/item_slots/inventory" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_5" parent="ui/pause_menu/char_menu/item_slots/inventory" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_6" parent="ui/pause_menu/char_menu/item_slots/inventory" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_7" parent="ui/pause_menu/char_menu/item_slots/inventory" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_8" parent="ui/pause_menu/char_menu/item_slots/inventory" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="container" type="GridContainer" parent="ui/pause_menu/char_menu/item_slots"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -413.0
+offset_top = 110.0
+offset_right = 987.0
+offset_bottom = 1510.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.15, 0.15)
+pivot_offset = Vector2(1500, 300)
+theme_override_constants/h_separation = 200
+theme_override_constants/v_separation = 200
+columns = 2
+script = ExtResource("9_23qpd")
+
+[node name="slot_1" parent="ui/pause_menu/char_menu/item_slots/container" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_2" parent="ui/pause_menu/char_menu/item_slots/container" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_3" parent="ui/pause_menu/char_menu/item_slots/container" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="slot_4" parent="ui/pause_menu/char_menu/item_slots/container" instance=ExtResource("10_oiyjo")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="equipment" type="Control" parent="ui/pause_menu/char_menu/item_slots"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -952.0
+offset_top = -152.0
+offset_right = -952.0
+offset_bottom = -152.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.15, 0.15)
+pivot_offset = Vector2(1500, 300)
+script = ExtResource("9_23qpd")
+
+[node name="head" parent="ui/pause_menu/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1193.3333
+offset_top = -719.99994
+offset_right = 1793.3333
+offset_bottom = -119.99994
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="chest" parent="ui/pause_menu/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1200.0
+offset_top = 5.086263e-05
+offset_right = 1800.0
+offset_bottom = 600.00006
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="legs" parent="ui/pause_menu/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1206.6667
+offset_top = 746.6667
+offset_right = 1806.6667
+offset_bottom = 1346.6667
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="rhand" parent="ui/pause_menu/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 413.3333
+offset_top = 5.086263e-05
+offset_right = 1013.3333
+offset_bottom = 600.00006
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="lhand" parent="ui/pause_menu/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 2006.6666
+offset_top = 5.086263e-05
+offset_right = 2606.6665
+offset_bottom = 600.00006
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="rfoot" parent="ui/pause_menu/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 406.66675
+offset_top = 886.6667
+offset_right = 1006.66675
+offset_bottom = 1486.6667
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="lfoot" parent="ui/pause_menu/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1993.3334
+offset_top = 893.3334
+offset_right = 2593.3335
+offset_bottom = 1493.3334
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="item_carrier" parent="ui/pause_menu/char_menu" instance=ExtResource("10_oiyjo")]
+layout_mode = 1
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+scale = Vector2(0.15, 0.15)
+mouse_filter = 2
+color = Color(0.7764706, 0, 0.7764706, 0)
+
+[node name="split_panel" type="Panel" parent="ui/pause_menu/char_menu"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -50.0
+offset_right = 200.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3v2ag")
+script = ExtResource("13_jej6c")
+
+[node name="amount_slider" type="HSlider" parent="ui/pause_menu/char_menu/split_panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -30.0
+offset_right = 175.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+min_value = 1.0
+value = 1.0
+rounded = true
+tick_count = 6
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="amount_field" type="LineEdit" parent="ui/pause_menu/char_menu/split_panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = 5.0
+offset_right = 34.5625
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+alignment = 1
+
+[node name="cancel" type="Button" parent="ui/pause_menu/char_menu/split_panel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 55.0
+offset_right = 140.0
+offset_bottom = 86.0
+text = "Cancel"
+
+[node name="confirm" type="Button" parent="ui/pause_menu/char_menu/split_panel"]
+layout_mode = 0
+offset_left = 260.5
+offset_top = 55.0
+offset_right = 360.5
+offset_bottom = 86.0
+text = "Confirm"
+
+[node name="meta_menu" type="VBoxContainer" parent="ui/pause_menu"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -15.5
+offset_right = 100.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="resume_button" type="Button" parent="ui/pause_menu/meta_menu"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Resume"
+
+[connection signal="gui_input" from="ui/pause_menu/char_menu/drop_field" to="ui/pause_menu/char_menu/drop_field" method="_on_gui_input"]
