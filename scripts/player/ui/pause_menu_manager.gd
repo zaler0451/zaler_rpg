@@ -1,16 +1,15 @@
 extends Control
 
-# inspired by this: https://www.youtube.com/watch?v=fAVetlIROXM
-
-var char_open : bool = false
-var meta_open : bool = false
-var dialogue_open : bool = false
-
 @onready var char_menu : Control = $char_menu
 @onready var meta_menu : VBoxContainer = $meta_menu
 @onready var dialogue_panel : Panel = $dialogue_panel
 
+'''
 @onready var item_carrier : ItemSlot = $char_menu.item_carrier
+
+var char_open : bool = false
+var meta_open : bool = false
+var dialogue_open : bool = false
 
 var last_mouse_pos : Vector2 
 
@@ -63,3 +62,4 @@ func update_cursor() -> void:
 	else: 
 		last_mouse_pos = get_viewport().get_mouse_position()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+'''

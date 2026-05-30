@@ -21,4 +21,4 @@ signal start_dialogue
 signal end_dialogue
 signal response_selected
 signal response_data
-signal dialogue_mouse_lock
+signal dialogue_toggle

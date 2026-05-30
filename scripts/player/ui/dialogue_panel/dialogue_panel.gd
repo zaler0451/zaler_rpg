@@ -1,4 +1,4 @@
-extends Panel
+extends GenericMenu
 
 @onready var responses : VBoxContainer = $responses_container/responses
 @onready var portrait : TextureRect = $portrait_container/portrait_icon
@@ -15,11 +15,12 @@ var conversations : Array[Dictionary]
 var partner : Talkable
 
 func _ready():
-	visible = false
-	end_dialogue_button.visible = false
+	super()
 	Signals.start_dialogue.connect(dialogue)
+	
 	await get_tree().process_frame
 	player_body = Globals.player(self).body
+	end_dialogue_button.visible = false
 
 func dialogue(talkable : Talkable):
 	if talkable == null: return
@@ -30,24 +31,23 @@ func dialogue(talkable : Talkable):
 	if !filtered_conversations.is_empty():
 		conversation = filtered_conversations.front()
 		
-		Signals.dialogue_mouse_lock.emit(true)
+		toggle()
 		player_body.process_mode = Node.PROCESS_MODE_DISABLED
 		
 		portrait.texture = partner.portrait
 		display_name.text = partner.display_name
-	
+		
 		while true:
 			await display_conversation()
 			if !is_next_valid(): break
 			else: conversation = next_conversation()
-	
+		
 		end_dialogue_button.visible = true
 		await Signals.end_dialogue
-		visible = false
 		end_dialogue_button.visible = false
 		
 		player_body.process_mode = Node.PROCESS_MODE_PAUSABLE
-		Signals.dialogue_mouse_lock.emit(false)
+		toggle()
 
 func next_conversation() -> Dictionary:
 	var next_conversation_index : int = conversation.get("next", {}).get("convo", -1)

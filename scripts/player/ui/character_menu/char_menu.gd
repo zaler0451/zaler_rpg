@@ -1,4 +1,4 @@
-extends Node
+extends PauseMenu
 
 const MAX_DROP_TRIES : int = 1000
 const MAX_FIT_STEPS : int = 100
@@ -14,12 +14,18 @@ var player_body : CharacterBody3D
 @onready var enclosing_sphere : SphereShape3D = SphereShape3D.new()
 
 func _ready() -> void:
+	super()
+	
 	Signals.inv_slot_clicked.connect(transfer_item)
 	Signals.inv_slot_double_clicked.connect(try_open_split_panel)
 	Signals.drop_field_clicked.connect(drop_held)
 	
 	await player.ready
 	player_body = player.body
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("open_char_menu"): 
+		toggle()
 
 func transfer_item(slot : ItemSlot) -> void:
 	var clicked_item : StoredItem = slot.item

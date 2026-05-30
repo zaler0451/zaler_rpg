@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://bg2u01nvdvnfm"]
+[gd_scene load_steps=22 format=3 uid="uid://bg2u01nvdvnfm"]
 
 [ext_resource type="Script" uid="uid://wluv5ut4y3a8" path="res://scripts/player/player.gd" id="1_wojmw"]
 [ext_resource type="Script" uid="uid://gckrj8nm2jj7" path="res://scripts/player/body/body.gd" id="2_pkhve"]
@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://gevm61jax34" path="res://scripts/player/ui/dialogue_panel/dialogue_panel.gd" id="10_y4r1p"]
 [ext_resource type="Script" uid="uid://ck2aem7tpkinb" path="res://scripts/player/ui/character_menu/item_slots/item_slots.gd" id="12_a8ls1"]
 [ext_resource type="Script" uid="uid://yfhbuh37okix" path="res://scripts/player/ui/character_menu/split_panel/split_panel.gd" id="13_jej6c"]
+[ext_resource type="Script" uid="uid://chqcmc85kyf2g" path="res://scripts/player/ui/character_menu/item_carrier.gd" id="15_a8ls1"]
+[ext_resource type="Script" uid="uid://cwrpotdekfybo" path="res://scripts/player/ui/meta_menu.gd" id="17_qfm1y"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2i740"]
 radius = 0.25
@@ -417,6 +419,7 @@ offset_bottom = 300.0
 scale = Vector2(0.15, 0.15)
 mouse_filter = 2
 color = Color(0.7764706, 0, 0.7764706, 0)
+script = ExtResource("15_a8ls1")
 
 [node name="split_panel" type="Panel" parent="ui/pause_menu/char_menu"]
 visible = false
@@ -504,6 +507,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 alignment = 1
+script = ExtResource("17_qfm1y")
 
 [node name="resume_button" type="Button" parent="ui/pause_menu/meta_menu"]
 layout_mode = 2
