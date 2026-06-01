@@ -11,7 +11,9 @@ func _init(size : int) -> void:
 	print(items.size())
 
 func update_index(item : StoredItem, index : int) -> void:
+	print("updating items in storage")
 	items[index] = item
+	Signals.inventory_updated.emit(items)
 
 func add_item(new_item : StoredItem) -> bool:
 	if !new_item.amount: return ITEM_NOT_STORED

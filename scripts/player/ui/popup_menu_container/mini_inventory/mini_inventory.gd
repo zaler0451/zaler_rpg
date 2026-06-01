@@ -1,7 +1,7 @@
 extends ExclusiveMenu
 
-@onready var inventory : InventorySlotArray = $inventory
-@onready var container : ContainerSlotArray = $container
+@onready var inventory : InventorySlotArray = $item_slots/inventory
+@onready var container : ContainerSlotArray = $item_slots/container
 
 func _ready() -> void:
 	super()

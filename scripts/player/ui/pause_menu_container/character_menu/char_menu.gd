@@ -1,5 +1,10 @@
 extends PauseMenu
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("open_char_menu"): 
+		toggle()
+
+'''
 const MAX_DROP_TRIES : int = 1000
 const MAX_FIT_STEPS : int = 100
 const MAX_DROP_ANGLE : int = 90
@@ -147,3 +152,4 @@ func get_enclosing_radius(collisions : Array[CollisionShape3D]) -> float:
 			var total_radius : float = shape_radius + collision.position.distance_to(Vector3.ZERO)
 			largest = max(largest, total_radius)
 	return largest
+'''

@@ -8,4 +8,4 @@ func _ready() -> void:
 
 func update(items : Array[StoredItem]) -> void:
 	for i in range(items.size()):
-		item_slots[i].update(items[i])
+		item_slots[i].update_slot(items[i])

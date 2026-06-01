@@ -18,9 +18,13 @@ func _on_gui_input(event: InputEvent) -> void:
 			Signals.inv_slot_clicked.emit(self)
 
 func update(new_item : StoredItem) -> void:
+	update_slot(new_item)
+	updated.emit(item)
+	print("Slot " + name + " has item " + str(new_item))
+
+func update_slot(new_item : StoredItem) -> void:
 	item = new_item
 	display_item()
-	updated.emit(item)
 
 func display_item() -> void:
 	icon.texture = item.icon if item else null

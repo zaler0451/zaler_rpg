@@ -1,6 +1,8 @@
 @abstract
 class_name GenericMenu extends Control
 
+static var cur_menu : GenericMenu = null
+
 static var last_mouse_pos : Vector2
 static var menu_count : int = 0
 
@@ -20,12 +22,14 @@ func toggle() -> void:
 
 func open() -> void:
 	visible = true
-	get_viewport().warp_mouse(last_mouse_pos)
+	cur_menu = self
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	get_viewport().warp_mouse(last_mouse_pos)
 	menu_count += 1
 
 func close() -> void:
 	visible = false
+	cur_menu = null
 	last_mouse_pos = get_viewport().get_mouse_position()
 	menu_count -= 1
 	if menu_count <= 0:

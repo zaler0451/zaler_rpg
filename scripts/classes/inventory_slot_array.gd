@@ -8,4 +8,5 @@ func _ready() -> void:
 		slot.updated.connect(update_inventory.bind(index))
 
 func update_inventory(item : StoredItem, index : int) -> void:
+	print("notifying inventory of slot update")
 	Signals.inventory_slot_updated.emit(item, index)
