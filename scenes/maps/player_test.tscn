@@ -1,9 +1,10 @@
-[gd_scene load_steps=23 format=3 uid="uid://b7wc4no60kxry"]
+[gd_scene load_steps=24 format=3 uid="uid://b7wc4no60kxry"]
 
 [ext_resource type="PackedScene" uid="uid://bg2u01nvdvnfm" path="res://scenes/player.tscn" id="1_6kidj"]
 [ext_resource type="Script" uid="uid://m7l6ggxuadqx" path="res://scripts/classes/test/test_interactable.gd" id="2_206i8"]
 [ext_resource type="PackedScene" uid="uid://0oumcwumgoi4" path="res://scenes/pickups/test/test_pickup_1.tscn" id="4_e3n5a"]
 [ext_resource type="PackedScene" uid="uid://bd0xhcho0psip" path="res://scenes/pickups/test/test_pickup_2.tscn" id="5_6kidj"]
+[ext_resource type="Script" uid="uid://kdeyb8v8mlhm" path="res://scripts/classes/item_container.gd" id="6_5hycd"]
 [ext_resource type="PackedScene" uid="uid://bmvyd8vdkd48t" path="res://scenes/pickups/test/test_pickup_3.tscn" id="6_206i8"]
 [ext_resource type="Material" uid="uid://buordym37stfj" path="res://materials/testMaterial.tres" id="7_15qdq"]
 [ext_resource type="PackedScene" uid="uid://ftts0o3mu2ga" path="res://scenes/pickups/test/test_pickup_4.tscn" id="7_206i8"]
@@ -16,6 +17,12 @@
 size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jrcg6"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ry276"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eeth8"]
 size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7x5ny"]
@@ -38,12 +45,6 @@ size = Vector3(0.5, 2, 2)
 [sub_resource type="BoxMesh" id="BoxMesh_7x5ny"]
 material = ExtResource("7_15qdq")
 size = Vector3(0.5, 2, 2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ry276"]
-size = Vector3(0.5, 0.5, 0.5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_eeth8"]
-size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="Environment" id="Environment_jrcg6"]
 background_mode = 1
@@ -70,6 +71,35 @@ mesh = SubResource("BoxMesh_jrcg6")
 
 [node name="interactable" type="Node" parent="world/test_interactable"]
 script = ExtResource("2_206i8")
+
+[node name="test_talkable" type="RigidBody3D" parent="world"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.25, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="world/test_talkable"]
+shape = SubResource("BoxShape3D_ry276")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="world/test_talkable"]
+mesh = SubResource("BoxMesh_eeth8")
+
+[node name="talkable" type="Node" parent="world/test_talkable"]
+script = ExtResource("9_wqyoh")
+display_name = "Greg the Cube"
+dialogue = ExtResource("10_5hycd")
+portrait = ExtResource("11_15qdq")
+
+[node name="test_container" type="RigidBody3D" parent="world"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.25, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="world/test_container"]
+shape = SubResource("BoxShape3D_ry276")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="world/test_container"]
+mesh = SubResource("BoxMesh_eeth8")
+
+[node name="container" type="Node" parent="world/test_container"]
+script = ExtResource("6_5hycd")
+size = 4
+display_name = "test container"
 
 [node name="pickups" type="Node3D" parent="world"]
 
@@ -144,21 +174,6 @@ shape = SubResource("BoxShape3D_206i8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="world/terrain/test_cage/test_wall_right"]
 mesh = SubResource("BoxMesh_7x5ny")
-
-[node name="test_talkable" type="RigidBody3D" parent="world"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.25, -1)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="world/test_talkable"]
-shape = SubResource("BoxShape3D_ry276")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="world/test_talkable"]
-mesh = SubResource("BoxMesh_eeth8")
-
-[node name="talkable" type="Node" parent="world/test_talkable"]
-script = ExtResource("9_wqyoh")
-display_name = "Greg the Cube"
-dialogue = ExtResource("10_5hycd")
-portrait = ExtResource("11_15qdq")
 
 [node name="environment" type="Node3D" parent="."]
 

@@ -1,4 +1,4 @@
-class_name PauseMenu extends Control
+class_name _PauseMenu extends Control
 
 # inspired by this: https://www.youtube.com/watch?v=fAVetlIROXM
 

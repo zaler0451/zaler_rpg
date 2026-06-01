@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dvtyeogdw4tv2"]
 
-[ext_resource type="Script" uid="uid://b3suiil8rfkkd" path="res://scripts/player/ui/character_menu/item_slot.gd" id="1_uw4km"]
+[ext_resource type="Script" uid="uid://b3suiil8rfkkd" path="res://scripts/player/ui/pause_menu_container/character_menu/item_slot.gd" id="1_uw4km"]
 
 [node name="item_slot" type="ColorRect"]
 custom_minimum_size = Vector2(600, 600)

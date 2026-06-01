@@ -1,12 +1,46 @@
-class_name Inventory extends Node
+class_name Storage extends Node
 
 enum {NONE = -1, ITEM_NOT_STORED = 0, ITEM_STORED = 1}
 
-var item_slots : Array[ItemSlot]
+var items : Array[StoredItem]
 
-func _ready() -> void:
-	item_slots.assign(get_children())#.filter(func(node): node is ItemSlot))
+func _init(size : int) -> void:
+	var null_array : Array = []
+	null_array.resize(size)
+	items.assign(null_array)
+	print(items.size())
 
+func update_index(item : StoredItem, index : int) -> void:
+	items[index] = item
+
+func add_item(new_item : StoredItem) -> bool:
+	if !new_item.amount: return ITEM_NOT_STORED
+	
+	var first_empty_space : int = NONE
+	var type_matching_space : int = NONE
+	
+	for index : int in range(items.size()):
+		var item : StoredItem = items[index]
+		if !item && first_empty_space == NONE:
+			first_empty_space = index
+		if item && item.display_name == new_item.display_name:
+			type_matching_space = index
+		index += 1
+	
+	if type_matching_space != NONE:
+		items[type_matching_space].amount += new_item.amount
+	elif first_empty_space != NONE:
+		items[first_empty_space] = new_item
+	else:
+		return ITEM_NOT_STORED
+	
+	Signals.inventory_updated.emit(items)
+	return ITEM_STORED
+
+func peek_item(index : int) -> StoredItem: 
+	return items[index]
+
+'''
 func print_items() -> void:
 	print("----------------")
 	print("Inventory:")
@@ -17,32 +51,6 @@ func print_items() -> void:
 			print(" ".join(attributes))
 		else: print("empty")
 	print("----------------")
-
-func add_items(pickup : Pickup) -> bool:
-	if !pickup.amount: return ITEM_NOT_STORED
-	
-	var first_empty_slot : int = NONE
-	var type_matching_slot : int = NONE
-	
-	var index : int = 0
-	for slot in item_slots:
-		if !slot.has_item() && first_empty_slot == NONE:
-			first_empty_slot = index
-		if slot.has_item() && slot.item.display_name == pickup.display_name:
-			type_matching_slot = index
-		index += 1
-	
-	if type_matching_slot != NONE:
-		var slot : ItemSlot = item_slots[type_matching_slot]
-		slot.item.amount += pickup.amount
-		slot.display_item()
-		return ITEM_STORED
-	if first_empty_slot != NONE:
-		var new_item : StoredItem = StoredItem.new().construct(pickup.display_name, pickup.scene, pickup.amount, pickup.max_amount, pickup.icon)
-		item_slots[first_empty_slot].update(new_item)
-		return ITEM_STORED
-	
-	return ITEM_NOT_STORED
 
 func take_item_stack(name_or_index) -> StoredItem:
 	var index = name_or_index
@@ -85,6 +93,4 @@ func take_items(name_or_index, amount : int) -> StoredItem:
 		slot.display_item()
 		new_stack.amount = amount
 		return new_stack
-
-func peek_item(index : int) -> StoredItem: 
-	return item_slots[index].item
+'''

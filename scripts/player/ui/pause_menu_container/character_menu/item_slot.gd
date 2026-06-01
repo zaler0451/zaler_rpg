@@ -8,6 +8,8 @@ var item : StoredItem = null
 
 @export var whitelist : Array[String]
 
+signal updated
+
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("move_inv_item"):
 		if event is InputEventMouseButton and event.double_click:
@@ -18,6 +20,7 @@ func _on_gui_input(event: InputEvent) -> void:
 func update(new_item : StoredItem) -> void:
 	item = new_item
 	display_item()
+	updated.emit(item)
 
 func display_item() -> void:
 	icon.texture = item.icon if item else null
@@ -33,5 +36,6 @@ func take(take_amount : int = item.amount) -> StoredItem:
 		item = null
 	else:
 		item.amount -= take_amount
+	updated.emit(item)
 	display_item()
 	return new_stack

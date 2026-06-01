@@ -1,9 +1,14 @@
 extends Node3D
 
+const INVENTORY_SIZE : int = 8
+
 @onready var body : CharacterBody3D = $body
-@onready var inventory : GridContainer = $ui.pause_menu.char_menu.item_slots.inventory
+@onready var inventory : Storage = Storage.new(INVENTORY_SIZE)
 
 var usable : Usable = null
+
+func _ready() -> void:
+	Signals.inventory_slot_updated.connect(inventory.update_index)
 
 func _physics_process(_delta: float) -> void:
 	usable = body.camera.look_and_get_usable(body)

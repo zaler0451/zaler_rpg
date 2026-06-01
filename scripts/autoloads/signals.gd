@@ -5,6 +5,9 @@ extends Node
 signal inv_slot_clicked
 signal inv_slot_double_clicked
 signal drop_field_clicked
+signal inventory_updated
+signal inventory_slot_updated
+signal container_opened
 
 # interaction tooltip
 signal tooltip_display

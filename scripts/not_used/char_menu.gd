@@ -1,4 +1,4 @@
-extends PauseMenu
+extends _PauseMenu
 
 func _ready() -> void:
 	super()

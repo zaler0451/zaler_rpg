@@ -1,12 +1,10 @@
-extends GenericMenu
+extends ExclusiveMenu
 
 @onready var responses : VBoxContainer = $responses_container/responses
 @onready var portrait : TextureRect = $portrait_container/portrait_icon
 @onready var text : RichTextLabel = $text_container/text
 @onready var display_name : RichTextLabel = $name_container/name
 @onready var end_dialogue_button : Button = $end_dialogue_button
-
-var player_body : CharacterBody3D
 
 enum {state_loc, operator_loc, value_loc}
 
@@ -19,7 +17,6 @@ func _ready():
 	Signals.start_dialogue.connect(dialogue)
 	
 	await get_tree().process_frame
-	player_body = Globals.player(self).body
 	end_dialogue_button.visible = false
 
 func dialogue(talkable : Talkable):
@@ -32,7 +29,6 @@ func dialogue(talkable : Talkable):
 		conversation = filtered_conversations.front()
 		
 		toggle()
-		player_body.process_mode = Node.PROCESS_MODE_DISABLED
 		
 		portrait.texture = partner.portrait
 		display_name.text = partner.display_name
@@ -46,7 +42,6 @@ func dialogue(talkable : Talkable):
 		await Signals.end_dialogue
 		end_dialogue_button.visible = false
 		
-		player_body.process_mode = Node.PROCESS_MODE_PAUSABLE
 		toggle()
 
 func next_conversation() -> Dictionary:

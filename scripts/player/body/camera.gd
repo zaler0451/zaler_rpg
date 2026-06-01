@@ -36,7 +36,8 @@ func use(usable : Usable, inventory : Node):
 	if usable is Pickup: pick_up(inventory, usable as Pickup)
 
 func pick_up(inventory : Node, pickup : Pickup) -> void:
-	if inventory.add_items(pickup):
+	var storable : StoredItem = pickup.stored_item()
+	if inventory.add_item(storable):
 		pickup.delete()
 	else:
 		Signals.inv_full.emit(pickup.display_name)

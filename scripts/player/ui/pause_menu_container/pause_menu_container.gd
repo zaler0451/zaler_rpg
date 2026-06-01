@@ -2,7 +2,6 @@ extends Control
 
 @onready var char_menu : Control = $char_menu
 @onready var meta_menu : VBoxContainer = $meta_menu
-@onready var dialogue_panel : Panel = $dialogue_panel
 
 '''
 @onready var item_carrier : ItemSlot = $char_menu.item_carrier
