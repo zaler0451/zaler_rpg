@@ -25,8 +25,8 @@ func _ready() -> void:
 	player = Globals.player(self)
 	enclosing_sphere = SphereShape3D.new()
 	
-	Signals.inv_slot_clicked.connect(transfer_item)
-	Signals.inv_slot_double_clicked.connect(try_open_split_panel)
+	Signals.slot_clicked.connect(transfer_item)
+	Signals.slot_double_clicked.connect(try_open_split_panel)
 	Signals.drop_field_clicked.connect(drop_held)
 	
 	player_body = player.body

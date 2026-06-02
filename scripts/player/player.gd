@@ -3,7 +3,7 @@ extends Node3D
 const INVENTORY_SIZE : int = 8
 
 @onready var body : CharacterBody3D = $body
-@onready var inventory : Storage = Storage.new(INVENTORY_SIZE)
+@onready var inventory : InventoryStorage = InventoryStorage.new(INVENTORY_SIZE)
 
 var usable : Usable = null
 

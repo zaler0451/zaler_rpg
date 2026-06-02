@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://dhwturby24fd3" path="res://scripts/classes/stored_item.gd" id="7_ry276"]
 [ext_resource type="Texture2D" uid="uid://rs82w5icbsxq" path="res://assets/textures/placeholder/testTexture.png" id="8_4at1t"]
 [ext_resource type="PackedScene" uid="uid://del6ctqqrxagg" path="res://scenes/pickups/test/test_pickup_5.tscn" id="8_7x5ny"]
-[ext_resource type="Script" uid="uid://owif6kns5u6p" path="res://scripts/player/ui/pause_menu_container/character_menu/item_slots/storage.gd" id="8_eeth8"]
+[ext_resource type="Script" uid="uid://bf7vcyob3pusc" path="res://scripts/classes/container_storage.gd" id="9_eeth8"]
 [ext_resource type="Script" uid="uid://bsewd3f1orph4" path="res://scripts/classes/talkable.gd" id="9_wqyoh"]
 [ext_resource type="Resource" uid="uid://dyu2h822lyxc1" path="res://dialogue/test/test_dialogue.tres" id="10_5hycd"]
 [ext_resource type="Texture2D" uid="uid://8gtl2hm5iyvu" path="res://assets/textures/placeholder/portraits/greg.png" id="11_15qdq"]
@@ -28,7 +28,7 @@ size = Vector3(0.5, 0.5, 0.5)
 [sub_resource type="BoxMesh" id="BoxMesh_eeth8"]
 size = Vector3(0.5, 0.5, 0.5)
 
-[sub_resource type="Resource" id="Resource_5agt7"]
+[sub_resource type="Resource" id="Resource_4at1t"]
 script = ExtResource("7_ry276")
 display_name = "test_storeditem"
 scene = "test_pickup_1"
@@ -37,10 +37,10 @@ max_amount = 1
 icon = ExtResource("8_4at1t")
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
-[sub_resource type="Resource" id="Resource_xv1xc"]
-script = ExtResource("8_eeth8")
-items = Array[ExtResource("7_ry276")]([SubResource("Resource_5agt7"), null, null, null])
-metadata/_custom_type_script = "uid://owif6kns5u6p"
+[sub_resource type="Resource" id="Resource_5agt7"]
+script = ExtResource("9_eeth8")
+items = Array[ExtResource("7_ry276")]([SubResource("Resource_4at1t"), null, null, null])
+metadata/_custom_type_script = "uid://bf7vcyob3pusc"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7x5ny"]
 size = Vector3(10, 10, 4)
@@ -116,7 +116,7 @@ mesh = SubResource("BoxMesh_eeth8")
 [node name="container" type="Node" parent="world/test_container"]
 script = ExtResource("6_5hycd")
 display_name = "test container"
-items = SubResource("Resource_xv1xc")
+items = SubResource("Resource_5agt7")
 
 [node name="pickups" type="Node3D" parent="world"]
 

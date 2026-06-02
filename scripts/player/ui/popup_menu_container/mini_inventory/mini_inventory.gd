@@ -16,7 +16,7 @@ func close() -> void:
 	super()
 	container.visible = false
 
-func open_container_menu(container_storage : Storage):
+func open_container_menu(container_storage : ContainerStorage):
 	container.visible = true
 	container.open(container_storage)
 	open()

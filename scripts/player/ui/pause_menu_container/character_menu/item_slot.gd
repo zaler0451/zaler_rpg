@@ -13,9 +13,9 @@ signal updated
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("move_inv_item"):
 		if event is InputEventMouseButton and event.double_click:
-			Signals.inv_slot_double_clicked.emit(self)
+			Signals.slot_double_clicked.emit(self)
 		else:
-			Signals.inv_slot_clicked.emit(self)
+			Signals.slot_clicked.emit(self)
 
 func update(new_item : StoredItem) -> void:
 	update_slot(new_item)

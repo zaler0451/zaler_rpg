@@ -21,8 +21,8 @@ var player_body : CharacterBody3D
 func _ready() -> void:
 	super()
 	
-	Signals.inv_slot_clicked.connect(transfer_item)
-	Signals.inv_slot_double_clicked.connect(try_open_split_panel)
+	Signals.slot_clicked.connect(transfer_item)
+	Signals.slot_double_clicked.connect(try_open_split_panel)
 	Signals.drop_field_clicked.connect(drop_held)
 	
 	await player.ready

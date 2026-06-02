@@ -1,3 +1,4 @@
+@abstract
 class_name Storage extends Resource
 
 enum {NONE = -1, ITEM_NOT_STORED = 0, ITEM_STORED = 1}
@@ -32,7 +33,7 @@ func resize(new_size : int) -> bool:
 func update_index(item : StoredItem, index : int) -> void:
 	print("updating items in storage")
 	items[index] = item
-	Signals.inventory_updated.emit(items)
+	refresh_displays(items)
 
 func add_item(new_item : StoredItem) -> bool:
 	if !new_item.amount: return ITEM_NOT_STORED
@@ -55,11 +56,15 @@ func add_item(new_item : StoredItem) -> bool:
 	else:
 		return ITEM_NOT_STORED
 	
-	Signals.inventory_updated.emit(items)
+	refresh_displays(items)
 	return ITEM_STORED
 
 func peek_item(index : int) -> StoredItem: 
 	return items[index]
+
+@abstract func refresh_displays(new_items : Array[StoredItem]) -> void
+
+
 
 '''
 func print_items() -> void:

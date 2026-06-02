@@ -2,11 +2,12 @@
 extends Node
 
 # inventory management
-signal inv_slot_clicked
-signal inv_slot_double_clicked
+signal slot_clicked
+signal slot_double_clicked
 signal drop_field_clicked
 signal inventory_updated
 signal inventory_slot_updated
+signal container_updated
 signal container_opened
 
 # interaction tooltip
