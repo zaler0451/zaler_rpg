@@ -31,11 +31,11 @@ func get_usable(object : Object) -> Usable:
 	if results.is_empty(): return null
 	else: return results.front()
 
-func use(usable : Usable, inventory : Node):
+func use(usable : Usable, inventory : Resource):
 	if usable is Interactable: usable.activate()
 	if usable is Pickup: pick_up(inventory, usable as Pickup)
 
-func pick_up(inventory : Node, pickup : Pickup) -> void:
+func pick_up(inventory : Resource, pickup : Pickup) -> void:
 	var storable : StoredItem = pickup.stored_item()
 	if inventory.add_item(storable):
 		pickup.delete()

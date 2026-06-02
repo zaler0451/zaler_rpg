@@ -29,7 +29,6 @@ func _ready() -> void:
 	Signals.inv_slot_double_clicked.connect(try_open_split_panel)
 	Signals.drop_field_clicked.connect(drop_held)
 	
-	await player.ready
 	player_body = player.body
 
 func _process(_delta : float) -> void:

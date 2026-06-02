@@ -1,14 +1,33 @@
-class_name Storage extends Node
+class_name Storage extends Resource
 
 enum {NONE = -1, ITEM_NOT_STORED = 0, ITEM_STORED = 1}
 
-var items : Array[StoredItem]
+@export var items : Array[StoredItem]
 
-func _init(size : int) -> void:
-	var null_array : Array = []
-	null_array.resize(size)
-	items.assign(null_array)
+func _init(size : int = 0) -> void:
+	items.assign(generate_array(size))
 	print(items.size())
+
+func generate_array(size : int) -> Array[StoredItem]:
+	var null_array : Array[StoredItem] = []
+	null_array.resize(size)
+	return null_array
+
+func get_size() -> int:
+	return items.size()
+
+func resize(new_size : int) -> bool:
+	if new_size < items.size():
+		var item_count : int = items.filter(func(item): return !!item).size()
+		items = items.slice(0, item_count)
+		return false
+	else:
+		var new_array : Array[StoredItem] = generate_array(new_size)
+		var index : int = 0
+		for item in items:
+			new_array[index] = item
+			index += 1
+		return true
 
 func update_index(item : StoredItem, index : int) -> void:
 	print("updating items in storage")

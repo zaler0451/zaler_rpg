@@ -1,12 +1,12 @@
 class_name ItemContainer extends Interactable
 
-@export var size : int
+@export var size : int = 4
 @export var display_name : String
-
-var items : Storage
+@export var items : Storage
 
 func _ready() -> void:
-	items = Storage.new(size)
+	if !items:
+		items = Storage.new(size)
 
 func activate() -> void:
 	Signals.container_opened.emit(items)
