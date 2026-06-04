@@ -34,3 +34,4 @@ func close() -> void:
 	menu_count -= 1
 	if menu_count <= 0:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	Signals.menu_closed.emit()

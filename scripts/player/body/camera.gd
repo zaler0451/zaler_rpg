@@ -4,13 +4,36 @@ extends Camera3D
 
 const LOOK_DIST = 1000
 
-func look_and_get_usable(body : CharacterBody3D) -> Usable:
-	var usable : Usable = get_usable(look(body))
+var player : Player
+var body : CharacterBody3D
+var inventory : InventoryStorage
+
+var usable : Usable
+
+var look_enabled : bool = false
+
+func _ready() -> void:
+	await get_tree().process_frame
+	player = Globals.player(self)
+	body = player.body
+	inventory = player.inventory
+	look_enabled = true
+
+func _physics_process(_delta: float) -> void:
+	if look_enabled:
+		usable = look_and_get_usable()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("use"): 
+		body.camera.use()
+
+func look_and_get_usable() -> Usable:
+	usable = get_usable(look())
 	if usable: Signals.tooltip_display.emit(usable.usage_message())
 	else: Signals.tooltip_display.emit("")
 	return usable
 
-func look(body : CharacterBody3D) -> Object:
+func look() -> Object:
 	var screen_center : Vector2 = get_viewport().get_visible_rect().size / 2
 	var world : PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	
@@ -31,11 +54,11 @@ func get_usable(object : Object) -> Usable:
 	if results.is_empty(): return null
 	else: return results.front()
 
-func use(usable : Usable, inventory : Resource):
+func use():
 	if usable is Interactable: usable.activate()
-	if usable is Pickup: pick_up(inventory, usable as Pickup)
+	if usable is Pickup: pick_up(usable as Pickup)
 
-func pick_up(inventory : Resource, pickup : Pickup) -> void:
+func pick_up(pickup : Pickup) -> void:
 	var storable : StoredItem = pickup.stored_item()
 	if inventory.add_item(storable):
 		pickup.delete()

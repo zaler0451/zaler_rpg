@@ -1,5 +1,10 @@
 extends ItemSlot
 
-func _process(_delta : float) -> void:
-	position = get_global_mouse_position() 
-	position -= (size * scale) / 2
+func _ready() -> void:
+	Signals.menu_closed.connect(clear_contents)
+
+func clear_contents() -> void:
+	if item && Globals.player(self).item_get(item):
+		update(null)
+	else:
+		Signals.item_dropped.emit()

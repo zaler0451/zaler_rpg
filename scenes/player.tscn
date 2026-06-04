@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://bg2u01nvdvnfm"]
+[gd_scene load_steps=24 format=3 uid="uid://bg2u01nvdvnfm"]
 
 [ext_resource type="Script" uid="uid://wluv5ut4y3a8" path="res://scripts/player/player.gd" id="1_wojmw"]
 [ext_resource type="Script" uid="uid://gckrj8nm2jj7" path="res://scripts/player/body/body.gd" id="2_pkhve"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://yfhbuh37okix" path="res://scripts/player/ui/pause_menu_container/character_menu/split_panel/split_panel.gd" id="13_jej6c"]
 [ext_resource type="Script" uid="uid://s38fnn8bbhc1" path="res://scripts/classes/inventory_slot_array.gd" id="13_qfm1y"]
 [ext_resource type="Script" uid="uid://l40xy6vg1bl1" path="res://scripts/classes/inventory_menu_controller.gd" id="14_60mlk"]
+[ext_resource type="Script" uid="uid://chqcmc85kyf2g" path="res://scripts/player/ui/pause_menu_container/character_menu/item_carrier.gd" id="15_4r5pv"]
 [ext_resource type="Script" uid="uid://cwrpotdekfybo" path="res://scripts/player/ui/pause_menu_container/meta_menu.gd" id="17_qfm1y"]
 [ext_resource type="Script" uid="uid://b6ihd58q1feab" path="res://scripts/player/ui/popup_menu_container/mini_inventory/mini_inventory.gd" id="18_fulsm"]
 [ext_resource type="Script" uid="uid://e8u5a6cqy8em" path="res://scripts/classes/container_slot_array.gd" id="19_4r5pv"]
@@ -294,6 +295,7 @@ offset_bottom = 300.0
 scale = Vector2(0.15, 0.15)
 mouse_filter = 2
 color = Color(0.7764706, 0, 0.7764706, 0)
+script = ExtResource("15_4r5pv")
 
 [node name="split_panel" type="Panel" parent="ui/popup_menu_container/mini_inventory"]
 layout_mode = 1
@@ -600,6 +602,7 @@ offset_bottom = 300.0
 scale = Vector2(0.15, 0.15)
 mouse_filter = 2
 color = Color(0.7764706, 0, 0.7764706, 0)
+script = ExtResource("15_4r5pv")
 
 [node name="split_panel" type="Panel" parent="ui/pause_menu_container/char_menu"]
 layout_mode = 1
