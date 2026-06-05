@@ -5,6 +5,7 @@ class_name ItemContainer extends Interactable
 @export var items : ContainerStorage
 
 func _ready() -> void:
+	super()
 	if !items:
 		items = ContainerStorage.new(size)
 

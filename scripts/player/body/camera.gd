@@ -28,10 +28,17 @@ func _input(event: InputEvent) -> void:
 		body.camera.use()
 
 func look_and_get_usable() -> Usable:
+	toggle_highlight_shader(false)
 	usable = get_usable(look())
+	toggle_highlight_shader(true)
 	if usable: Signals.tooltip_display.emit(usable.usage_message())
 	else: Signals.tooltip_display.emit("")
 	return usable
+
+func toggle_highlight_shader(state : bool) -> void:
+	if !usable: return
+	var shader : ShaderMaterial = usable.mesh.get_active_material(0)
+	shader.set_shader_parameter("looked_at", state)
 
 func look() -> Object:
 	var screen_center : Vector2 = get_viewport().get_visible_rect().size / 2
