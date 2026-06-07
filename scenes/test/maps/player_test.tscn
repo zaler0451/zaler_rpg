@@ -1,0 +1,147 @@
+[gd_scene load_steps=18 format=3 uid="uid://b7wc4no60kxry"]
+
+[ext_resource type="PackedScene" uid="uid://bg2u01nvdvnfm" path="res://scenes/player.tscn" id="1_g4v3w"]
+[ext_resource type="PackedScene" uid="uid://ch61dgvsawlet" path="res://scenes/test/usables/interactables/item_containers/test_container.tscn" id="8_cacld"]
+[ext_resource type="PackedScene" uid="uid://bpybirterv6w7" path="res://scenes/test/usables/interactables/talkables/test_talkable.tscn" id="9_fmikg"]
+[ext_resource type="PackedScene" uid="uid://dn37e12g48nrt" path="res://scenes/test/usables/interactables/test_interactable.tscn" id="10_3r68y"]
+[ext_resource type="PackedScene" uid="uid://0oumcwumgoi4" path="res://scenes/test/usables/pickups/test_pickup_1.tscn" id="10_lvqf0"]
+[ext_resource type="PackedScene" uid="uid://bd0xhcho0psip" path="res://scenes/test/usables/pickups/test_pickup_2.tscn" id="11_ai7mc"]
+[ext_resource type="PackedScene" uid="uid://bmvyd8vdkd48t" path="res://scenes/test/usables/pickups/test_pickup_3.tscn" id="12_lrx4q"]
+[ext_resource type="PackedScene" uid="uid://ftts0o3mu2ga" path="res://scenes/test/usables/pickups/test_pickup_4.tscn" id="13_ady7h"]
+[ext_resource type="PackedScene" uid="uid://del6ctqqrxagg" path="res://scenes/test/usables/pickups/test_pickup_5.tscn" id="14_4i5w1"]
+[ext_resource type="Material" uid="uid://buordym37stfj" path="res://materials/testMaterial.tres" id="15_f42k5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7x5ny"]
+size = Vector3(10, 10, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5cit"]
+material = ExtResource("15_f42k5")
+size = Vector3(10, 10, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eugta"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_43dlu"]
+material = ExtResource("15_f42k5")
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_206i8"]
+size = Vector3(0.5, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7x5ny"]
+material = ExtResource("15_f42k5")
+size = Vector3(0.5, 2, 2)
+
+[sub_resource type="Environment" id="Environment_jrcg6"]
+background_mode = 1
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.1
+glow_enabled = true
+fog_light_energy = 0.5
+
+[node name="scene" type="Node3D"]
+
+[node name="player" parent="." instance=ExtResource("1_g4v3w")]
+
+[node name="world" type="Node3D" parent="."]
+
+[node name="terrain" type="Node3D" parent="world"]
+
+[node name="slope" type="StaticBody3D" parent="world/terrain"]
+transform = Transform3D(-4.1075268e-08, 1.4950174e-08, 1, 0.34202012, 0.9396926, 0, -0.9396926, 0.34202012, -4.371139e-08, -7, -5, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="world/terrain/slope"]
+shape = SubResource("BoxShape3D_7x5ny")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="world/terrain/slope"]
+transform = Transform3D(1.0000001, 0, 3.5527137e-15, 0, 1.0000001, 0, 3.5527137e-15, -1.7763568e-15, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_o5cit")
+
+[node name="floor" type="StaticBody3D" parent="world/terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="world/terrain/floor"]
+shape = SubResource("BoxShape3D_eugta")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="world/terrain/floor"]
+mesh = SubResource("BoxMesh_43dlu")
+
+[node name="test_cage" type="Node3D" parent="world/terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
+
+[node name="test_wall_left" type="StaticBody3D" parent="world/terrain/test_cage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="world/terrain/test_cage/test_wall_left"]
+shape = SubResource("BoxShape3D_206i8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="world/terrain/test_cage/test_wall_left"]
+mesh = SubResource("BoxMesh_7x5ny")
+
+[node name="test_wall_right" type="StaticBody3D" parent="world/terrain/test_cage"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="world/terrain/test_cage/test_wall_right"]
+shape = SubResource("BoxShape3D_206i8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="world/terrain/test_cage/test_wall_right"]
+mesh = SubResource("BoxMesh_7x5ny")
+
+[node name="usables" type="Node3D" parent="world"]
+
+[node name="pickups" type="Node3D" parent="world/usables"]
+
+[node name="test_pickup_1" parent="world/usables/pickups" instance=ExtResource("10_lvqf0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -2)
+
+[node name="test_pickup_1_2" parent="world/usables/pickups" instance=ExtResource("10_lvqf0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.25, -2)
+
+[node name="test_pickup_2" parent="world/usables/pickups" instance=ExtResource("11_ai7mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.25, -2)
+
+[node name="test_pickup_2_2" parent="world/usables/pickups" instance=ExtResource("11_ai7mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.25, -2)
+
+[node name="test_pickup_3" parent="world/usables/pickups" instance=ExtResource("12_lrx4q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.25, -2)
+
+[node name="test_pickup_3_2" parent="world/usables/pickups" instance=ExtResource("12_lrx4q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.25, -2)
+
+[node name="test_pickup_4" parent="world/usables/pickups" instance=ExtResource("13_ady7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -3)
+
+[node name="test_pickup_4_2" parent="world/usables/pickups" instance=ExtResource("13_ady7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.25, -3)
+
+[node name="test_pickup_5" parent="world/usables/pickups" instance=ExtResource("14_4i5w1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.25, -3)
+
+[node name="test_pickup_5_2" parent="world/usables/pickups" instance=ExtResource("14_4i5w1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.25, -3)
+
+[node name="containers" type="Node3D" parent="world/usables"]
+
+[node name="test_container" parent="world/usables/containers" instance=ExtResource("8_cacld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.25, -1)
+
+[node name="talkables" type="Node3D" parent="world/usables"]
+
+[node name="test_talkable" parent="world/usables/talkables" instance=ExtResource("9_fmikg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.25, -1)
+
+[node name="interactables" type="Node3D" parent="world/usables"]
+
+[node name="test_interactable" parent="world/usables/interactables" instance=ExtResource("10_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.25, -2)
+
+[node name="environment" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="environment"]
+environment = SubResource("Environment_jrcg6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="environment"]
+transform = Transform3D(0.8660254, 0.43301272, -0.25, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.4330127, 0, 4, 0)
+shadow_enabled = true

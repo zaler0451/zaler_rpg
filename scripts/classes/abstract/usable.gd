@@ -4,7 +4,8 @@
 const shader : Shader = preload("res://shaders/fresnel.gdshader")
 var shader_material : ShaderMaterial = ShaderMaterial.new()
 
-@onready var mesh : MeshInstance3D = get_parent().get_node("MeshInstance3D")
+@onready var parent : RigidBody3D = get_parent()
+@onready var mesh : MeshInstance3D = parent.get_node("MeshInstance3D")
 
 const INTENSITY_MAX = 5.0
 var witcher_vision_pressed : bool = false
@@ -38,3 +39,15 @@ func _process(_delta: float) -> void:
 		witcher_vision_intensity	 = max(0.0, witcher_vision_intensity-1.0)
 	var smooth_intensity : float = smoothstep(0.0, INTENSITY_MAX, witcher_vision_intensity)
 	shader_material.set_shader_parameter("witcher_intensity", smooth_intensity)
+
+func serialize() -> Dictionary:
+	return {
+		"position" : [parent.position.x, parent.position.y, parent.position.z],
+		"rotation" : [parent.rotation.x, parent.rotation.y, parent.rotation.z],
+	}
+
+func deserialize(data : Dictionary) -> void:
+	var data_position : Array[float] = data["position"]
+	parent.position = Vector3(data_position[0], data_position[1], data_position[2])
+	var data_rotation : Array[float] = data["rotation"]
+	parent.position = Vector3(data_rotation[0], data_rotation[1], data_rotation[2])

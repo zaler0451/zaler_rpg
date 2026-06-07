@@ -23,3 +23,21 @@ func is_same_type_as(item : StoredItem) -> bool:
 			 max_amount == item.max_amount and
 			 icon == item.icon
 			)
+
+func serialize() -> Dictionary:
+	return {
+		"display_name" : display_name,
+		"scene" : scene,
+		"amount" : amount,
+		"max_amount" : max_amount,
+		"icon" : icon.resource_path
+	}
+
+static func deserialize(data : Dictionary) -> StoredItem:
+	return StoredItem.new(
+		data["display_name"],
+		data["scene"],
+		data["amount"],
+		data["max_amount"],
+		load(data["icon"])
+	)

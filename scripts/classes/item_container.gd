@@ -2,15 +2,30 @@ class_name ItemContainer extends Interactable
 
 @export var size : int = 4
 @export var display_name : String
-@export var items : ContainerStorage
+@export var storage : ContainerStorage
 
 func _ready() -> void:
 	super()
-	if !items:
-		items = ContainerStorage.new(size)
+	if !storage:
+		storage = ContainerStorage.new(size)
 
 func activate() -> void:
-	Signals.container_opened.emit(items)
+	Signals.container_opened.emit(storage)
 
 func usage_message() -> String:
 	return "(E): Open " + display_name
+
+func serialize() -> Dictionary:
+	var data : Dictionary = super()
+	data.merge({
+		"size" : size,
+		"display_name" : display_name,
+		"storage" : storage.serialize()
+	})
+	return data
+
+func deserialize(data : Dictionary) -> void:
+	super(data)
+	size = data["size"]
+	display_name = data["display_name"]
+	storage = ContainerStorage.deserialize(data["storage"])

@@ -64,7 +64,7 @@ func drop_held() -> void:
 		drop_item(item_carrier.item)
 
 func drop_item(stored_item : StoredItem) -> void:
-	var packed_item : PackedScene = load("res://scenes/pickups/test/" + stored_item.scene + ".tscn")
+	var packed_item : PackedScene = load("res://scenes/test/usables/pickups/" + stored_item.scene + ".tscn")
 	var item : CollisionObject3D = packed_item.instantiate()
 	var item_shapes : Array[CollisionShape3D] = get_shapes(item.get_children())
 	

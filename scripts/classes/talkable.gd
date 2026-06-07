@@ -14,3 +14,20 @@ func activate() -> void:
 
 func usage_message() -> String:
 	return "(E): Talk to " + display_name
+
+func serialize() -> Dictionary:
+	var data : Dictionary = super()
+	data.merge({
+		"display_name" : display_name,
+		"dialogue" : dialogue.resource_path,
+		"portrait" : portrait.resource_path,
+		"state" : state
+	})
+	return data
+
+func deserialize(data : Dictionary) -> void:
+	super(data)
+	display_name = data["display_name"]
+	dialogue = load(data["dialogue"])
+	portrait = load(data["portrait"])
+	state = data["state"]

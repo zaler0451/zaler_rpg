@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dn37e12g48nrt"]
+
+[ext_resource type="Script" uid="uid://m7l6ggxuadqx" path="res://scripts/classes/test/test_interactable.gd" id="1_34jah"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wnv5a"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jrcg6"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="test_interactable" type="RigidBody3D"]
+mass = 0.01
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_wnv5a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_jrcg6")
+
+[node name="interactable" type="Node" parent="."]
+script = ExtResource("1_34jah")

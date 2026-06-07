@@ -5,6 +5,8 @@ enum {NONE = -1, ITEM_NOT_STORED = 0, ITEM_STORED = 1}
 
 @export var items : Array[StoredItem]
 
+@abstract func refresh_displays(new_items : Array[StoredItem]) -> void
+
 func _init(size : int = 0) -> void:
 	items.assign(generate_array(size))
 	print(items.size())
@@ -62,61 +64,14 @@ func add_item(new_item : StoredItem) -> bool:
 func peek_item(index : int) -> StoredItem: 
 	return items[index]
 
-@abstract func refresh_displays(new_items : Array[StoredItem]) -> void
-
-
-
-'''
-func print_items() -> void:
-	print("----------------")
-	print("Inventory:")
-	for slot in item_slots:
-		if slot.has_item():
-			var item = slot.item
-			var attributes = [item.display_name, item.scene, item.amount, item.max_amount, item.icon]
-			print(" ".join(attributes))
-		else: print("empty")
-	print("----------------")
-
-func take_item_stack(name_or_index) -> StoredItem:
-	var index = name_or_index
-	
-	if type_string(name_or_index) == "String":
-		index = 0
-		for slot in item_slots:
-			if slot.has_item() && slot.item.display_name == name_or_index:
-				break
-			index += 1
-		if index == item_slots.size():
-			return null
-	
-	var slot = item_slots[index]
-	var old_item = slot.item
-	slot.update(null)
-	return old_item
-
-func take_items(name_or_index, amount : int) -> StoredItem:
-	var index : int = name_or_index
-	
-	if type_string(name_or_index) == "String":
-		index = 0
-		for slot in item_slots:
-			if slot.has_item() && slot.item.display_name == name_or_index:
-				break
-			index += 1
-		if index == item_slots.size():
-			return null
-	
-	var slot = item_slots[index]
-	var stack = slot.item
-	if stack.amount < amount:
-		return null
-	elif stack.amount == amount:
-		return take_item_stack(index)
-	else: #stack.amount > amount
-		var new_stack = stack.duplicate(true)
-		stack.amount = stack.amount - amount
-		slot.display_item()
-		new_stack.amount = amount
-		return new_stack
-'''
+func serialize() -> Dictionary:
+	var items_serialized : Array[Dictionary]
+	for item in items:
+		if item:
+			items_serialized.append(item.serialize())
+		else:
+			items_serialized.append(null)
+	return {
+		"size": items.size(),
+		"items": items_serialized
+	}

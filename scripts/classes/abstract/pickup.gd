@@ -11,3 +11,22 @@ func delete() -> void:
 
 func stored_item() -> StoredItem:
 	return StoredItem.new(display_name, scene, amount, max_amount, icon)
+
+func serialize() -> Dictionary:
+	var data : Dictionary = super()
+	data.merge({
+		"display_name" : display_name,
+		"scene" : scene,
+		"amount" : amount,
+		"max_amount" : max_amount,
+		"icon" : icon.resource_path
+	})
+	return data
+
+func deserialize(data : Dictionary) -> void:
+	super(data)
+	display_name = data["display_name"]
+	scene = data["scene"]
+	amount = data["amount"]
+	max_amount = data["max_amount"]
+	icon = load(data["icon"])
