@@ -10,3 +10,17 @@ func _ready() -> void:
 
 func item_get(item : StoredItem) -> bool:
 	return inventory.add_item(item)
+
+func serialize() -> Dictionary:
+	return {
+		"position" : [body.position.x, body.position.y, body.position.z],
+		"rotation" : [body.rotation.x, body.rotation.y, body.rotation.z],
+		"storage" : inventory.serialize()
+	}
+
+func deserialize(data : Dictionary) -> void:
+	var data_position : Array[float] = data["position"]
+	body.position = Vector3(data_position[0], data_position[1], data_position[2])
+	var data_rotation : Array[float] = data["rotation"]
+	body.position = Vector3(data_rotation[0], data_rotation[1], data_rotation[2])
+	inventory = data["storage"].deserialize()

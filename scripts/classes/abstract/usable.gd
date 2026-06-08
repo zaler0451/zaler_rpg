@@ -42,6 +42,7 @@ func _process(_delta: float) -> void:
 
 func serialize() -> Dictionary:
 	return {
+		"path" : parent.resource_path,
 		"position" : [parent.position.x, parent.position.y, parent.position.z],
 		"rotation" : [parent.rotation.x, parent.rotation.y, parent.rotation.z],
 	}
