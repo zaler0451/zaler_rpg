@@ -1,4 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://dcjc68ta0v656"]
+[gd_scene load_steps=6 format=3 uid="uid://dcjc68ta0v656"]
+
+[ext_resource type="Script" uid="uid://bykqfffgao4lb" path="res://scripts/player/ui/pause_menu_container/save_menu/save_listing.gd" id="1_h0440"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvpul"]
 bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
@@ -35,6 +37,7 @@ anti_aliasing = false
 [node name="save_listing" type="Button"]
 custom_minimum_size = Vector2(0, 80)
 theme_override_styles/normal = SubResource("StyleBoxFlat_wvpul")
+script = ExtResource("1_h0440")
 
 [node name="screenshot_container" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -49,7 +52,7 @@ grow_vertical = 2
 scale = Vector2(1, 1.0014595)
 theme_override_styles/panel = SubResource("StyleBoxFlat_bul5g")
 
-[node name="screenshot" type="TextureRect" parent="screenshot_container"]
+[node name="screenshot_texture" type="TextureRect" parent="screenshot_container"]
 layout_mode = 2
 expand_mode = 1
 

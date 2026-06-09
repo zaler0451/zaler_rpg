@@ -13,10 +13,10 @@ func _ready() -> void:
 func take_screenshot() -> void:
 	screenshot = get_viewport().get_texture().get_image()
 
-func make_save(path : String = "") -> void:
+func make_save(save_name : String = "") -> void:
 	var save_dir_path : String
-	if path:
-		save_dir_path = path
+	if save_name:
+		save_dir_path = base_dir_path + save_name
 	else:
 		save_dir_path = generate_dir_path()
 	if !save_dir_path:
@@ -70,11 +70,9 @@ func set_up_save_file(save_dir_path : String) -> FileAccess:
 
 func collect_meta_data(save_dir_path : String) -> Dictionary:
 	var save_name : String = save_dir_path.rsplit("/", false, 1)[1]
-	var save_file_path : String = save_dir_path + "/save.json"
 	var date_time : String = Time.get_datetime_string_from_system(false, true)
 	return {
 		"save_name" : save_name,
-		"save_file_path" : save_file_path,
 		"date_time" : date_time
 	}
 
@@ -87,7 +85,8 @@ func set_up_meta_file(save_dir_path : String) -> FileAccess:
 	return meta_file
 
 
-func load_save_data(filepath : String) -> void:
+func load_save(save_name : String) -> void:
+	var filepath : String = base_dir_path + save_name + "/save.json"
 	var save_file : FileAccess = FileAccess.open(filepath, FileAccess.READ)
 	var save_data : Dictionary = parse_json(save_file)
 	if save_data.is_empty(): return

@@ -29,3 +29,7 @@ signal end_dialogue
 signal response_selected
 signal response_data
 signal dialogue_toggle
+
+# save management
+signal save_listing_clicked
+signal save_listing_deleted
