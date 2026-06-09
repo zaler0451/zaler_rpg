@@ -1,7 +1,8 @@
 extends Control
 
-@onready var char_menu : Control = $char_menu
-@onready var meta_menu : VBoxContainer = $meta_menu
+@onready var char_menu : PauseMenu = $char_menu
+@onready var meta_menu : PauseMenu = $meta_menu
+@onready var save_menu : PauseMenu = $save_menu
 
 '''
 @onready var item_carrier : ItemSlot = $char_menu.item_carrier

@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://bg2u01nvdvnfm"]
+[gd_scene load_steps=26 format=3 uid="uid://bg2u01nvdvnfm"]
 
 [ext_resource type="Script" uid="uid://wluv5ut4y3a8" path="res://scripts/player/player.gd" id="1_wojmw"]
 [ext_resource type="Script" uid="uid://gckrj8nm2jj7" path="res://scripts/player/body/body.gd" id="2_pkhve"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://cwrpotdekfybo" path="res://scripts/player/ui/pause_menu_container/meta_menu.gd" id="17_qfm1y"]
 [ext_resource type="Script" uid="uid://b6ihd58q1feab" path="res://scripts/player/ui/popup_menu_container/mini_inventory/mini_inventory.gd" id="18_fulsm"]
 [ext_resource type="Script" uid="uid://e8u5a6cqy8em" path="res://scripts/classes/container_slot_array.gd" id="19_4r5pv"]
+[ext_resource type="Script" uid="uid://cbmlyrq2q7gc8" path="res://scripts/player/ui/pause_menu_container/save_menu/save_menu.gd" id="20_60mlk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2i740"]
 radius = 0.25
@@ -31,6 +32,13 @@ bg_color = Color(0.21770102, 0.21770108, 0.21770096, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3v2ag"]
 bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4r5pv"]
+bg_color = Color(0.14406255, 0.14406255, 0.14406249, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="player" type="Node3D"]
 script = ExtResource("1_wojmw")
@@ -695,6 +703,102 @@ script = ExtResource("17_qfm1y")
 layout_mode = 2
 size_flags_vertical = 3
 text = "Resume"
+
+[node name="save_button" type="Button" parent="ui/pause_menu_container/meta_menu"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Save / Load"
+
+[node name="save_menu" type="Panel" parent="ui/pause_menu_container"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -300.0
+offset_right = 250.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ur7pv")
+script = ExtResource("20_60mlk")
+
+[node name="save_container" type="ScrollContainer" parent="ui/pause_menu_container/save_menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -275.0
+offset_right = 225.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4r5pv")
+
+[node name="save_list_margin" type="MarginContainer" parent="ui/pause_menu_container/save_menu/save_container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="save_list" type="VBoxContainer" parent="ui/pause_menu_container/save_menu/save_container/save_list_margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="save" type="Button" parent="ui/pause_menu_container/save_menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 242.5
+offset_right = -100.0
+offset_bottom = 282.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Save"
+
+[node name="close" type="Button" parent="ui/pause_menu_container/save_menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = 245.0
+offset_right = 40.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Close"
+
+[node name="load" type="Button" parent="ui/pause_menu_container/save_menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = 242.5
+offset_right = 200.0
+offset_bottom = 282.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Load"
 
 [connection signal="gui_input" from="ui/popup_menu_container/mini_inventory/drop_field" to="ui/popup_menu_container/mini_inventory/drop_field" method="_on_gui_input"]
 [connection signal="gui_input" from="ui/pause_menu_container/char_menu/drop_field" to="ui/pause_menu_container/char_menu/drop_field" method="_on_gui_input"]

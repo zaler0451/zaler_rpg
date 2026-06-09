@@ -16,6 +16,7 @@ signal tooltip_display
 
 # pause state management
 signal meta_menu_open
+signal save_menu_open
 signal pause_menu_opened
 
 # fail notifs

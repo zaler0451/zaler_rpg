@@ -1,4 +1,4 @@
-class_name SaveManager extends Node
+extends Node
 
 @onready var player : Player = Globals.player(self)
 @onready var usable_categories : Node3D = Globals.world(self).get_node("usables")
@@ -13,20 +13,38 @@ func _ready() -> void:
 func take_screenshot() -> void:
 	screenshot = get_viewport().get_texture().get_image()
 
-func make_save() -> void:
+func make_save(path : String = "") -> void:
+	var save_dir_path : String
+	if path:
+		save_dir_path = path
+	else:
+		save_dir_path = generate_dir_path()
+	if !save_dir_path:
+		print("New save directory path generation failed")
+		return
+	
 	var save_data : Dictionary = collect_save_data()
-	var save_file : FileAccess = set_up_save_file()
+	var save_file : FileAccess = set_up_save_file(save_dir_path)
 	if save_file:
 		save_data_to_file(save_data, save_file)
 	
-	var save_file_path : String = save_file.get_path()
-	var meta_data : Dictionary = collect_meta_data(save_file_path)
-	var save_dir_path : String = save_file_path.rsplit("/", false, 1)[0]
+	var meta_data : Dictionary = collect_meta_data(save_dir_path)
 	var meta_file : FileAccess = set_up_meta_file(save_dir_path)
 	if meta_file:
 		save_data_to_file(meta_data, meta_file)
 	
 	screenshot.save_png(save_dir_path + "/screenshot.png")
+
+func generate_dir_path() -> String:
+	var save_dirs : Array[String] = get_save_dir_paths()
+	save_dirs.sort()
+	var save_number_string : String = save_dirs[-1].rsplit(" ")[-1]
+	if save_number_string.is_valid_int():
+		var save_number : int = int(save_number_string)
+		var save_name : String = "save " + str(save_number)
+		return base_dir_path + save_name
+	else:
+		return ""
 
 func collect_save_data() -> Dictionary:
 	var save_data : Dictionary = {
@@ -39,10 +57,7 @@ func collect_save_data() -> Dictionary:
 			save_data["usables"].append(usable.serialize())
 	return save_data
 
-func set_up_save_file() -> FileAccess:
-	var save_number : int = get_save_count() + 1
-	var save_name : String = "save_" + str(save_number)
-	var save_dir_path : String = base_dir_path + save_name
+func set_up_save_file(save_dir_path : String) -> FileAccess:
 	if DirAccess.make_dir_absolute(save_dir_path) != OK:
 		print("Directory " + save_dir_path + " failed to be created")
 		return
@@ -53,12 +68,13 @@ func set_up_save_file() -> FileAccess:
 		return
 	return save_file
 
-func collect_meta_data(save_file_path : String) -> Dictionary:
-	var save_name : String = save_file_path.rsplit("/", false)[-2]
+func collect_meta_data(save_dir_path : String) -> Dictionary:
+	var save_name : String = save_dir_path.rsplit("/", false, 1)[1]
+	var save_file_path : String = save_dir_path + "/save.json"
 	var date_time : String = Time.get_datetime_string_from_system(false, true)
 	return {
 		"save_name" : save_name,
-		"save_filepath" : save_file_path,
+		"save_file_path" : save_file_path,
 		"date_time" : date_time
 	}
 
@@ -87,7 +103,7 @@ func load_save_data(filepath : String) -> void:
 		usable.deserialize(usable_data)
 		usable_categories.add_child(scene_root)
 
-func get_metadata() -> Array[Dictionary]:
+func get_all_metadata() -> Array[Dictionary]:
 	var meta_data : Array[Dictionary] = []
 	
 	for path in get_save_dir_paths():
@@ -105,6 +121,16 @@ func get_metadata() -> Array[Dictionary]:
 		meta_data.append(meta_data_parsed)
 		
 	return meta_data
+
+func delete_save(save_name : String) -> void:
+	var dir_path : String = base_dir_path + save_name
+	var directory : DirAccess = DirAccess.open(base_dir_path + save_name)
+	directory.remove(dir_path + "/save.json")
+	directory.remove(dir_path + "/meta.json")
+	directory.remove(dir_path + "/screenshot.png")
+	var delete_success : Error = directory.remove(dir_path)
+	if delete_success != OK:
+		print("Save deletion failed")
 
 
 func parse_json(file : FileAccess) -> Dictionary:
