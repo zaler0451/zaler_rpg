@@ -70,7 +70,7 @@ func serialize() -> Dictionary:
 		if item:
 			items_serialized.append(item.serialize())
 		else:
-			items_serialized.append(null)
+			items_serialized.append({})
 	return {
 		"size": items.size(),
 		"items": items_serialized
