@@ -28,4 +28,4 @@ func deserialize(data : Dictionary) -> void:
 	super(data)
 	size = data["size"]
 	display_name = data["display_name"]
-	storage = ContainerStorage.deserialize(data["storage"])
+	storage.deserialize(data["storage"])

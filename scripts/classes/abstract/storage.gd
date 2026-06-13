@@ -75,3 +75,13 @@ func serialize() -> Dictionary:
 		"size": items.size(),
 		"items": items_serialized
 	}
+
+func deserialize(data : Dictionary) -> void:
+	var new_items : Array[StoredItem]
+	for dict in data["items"]:
+		if dict:
+			new_items.append(StoredItem.deserialize(dict))
+		else:
+			new_items.append(null)
+	items = new_items
+	refresh_displays(new_items)

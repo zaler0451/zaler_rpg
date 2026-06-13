@@ -30,4 +30,4 @@ func deserialize(data : Dictionary) -> void:
 	display_name = data["display_name"]
 	dialogue = load(data["dialogue"])
 	portrait = load(data["portrait"])
-	state = data["state"]
+	state.assign(data["state"])

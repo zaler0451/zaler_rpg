@@ -18,6 +18,7 @@ signal tooltip_display
 signal meta_menu_open
 signal save_menu_open
 signal pause_menu_opened
+signal player_move_enabled
 
 # fail notifs
 signal inv_full

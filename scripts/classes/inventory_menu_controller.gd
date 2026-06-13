@@ -124,7 +124,7 @@ func drop_item(stored_item : StoredItem) -> void:
 				if !collisions.is_empty(): break
 				stepped_coords = new_coords
 			
-			Globals.world(self).add_child(item)
+			Globals.world(self).get_node("usables").add_child(item)
 			item.global_position = stepped_coords
 			for node in item.get_children():
 				if node is Pickup:

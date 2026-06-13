@@ -13,12 +13,20 @@ var look_impulse = Vector2.ZERO
 @onready var mesh : MeshInstance3D = $MeshInstance3D
 @onready var camera : Camera3D = $Camera3D
 
+var move_enabled = true
+
+func _ready() -> void:
+	Signals.player_move_enabled.connect(func(toggle):
+		move_enabled = toggle
+	)
+
 func _physics_process(delta: float) -> void:
 	prep_movement(delta)
 	move_and_slide()
 
 func prep_movement(delta : float) -> void:
 	fall(delta)
+	if !move_enabled: return
 	jump()
 	walk()
 	look(delta)
@@ -49,3 +57,13 @@ func look(delta : float) -> void:
 func _input(event : InputEvent) -> void: 
 	if event is InputEventMouseMotion: 
 		look_impulse = event.relative * LOOK_NORMALIZE
+
+func serialize() -> Dictionary:
+	return {
+		"look_impulse": look_impulse,
+		"camera": camera.serialize()
+	}
+
+func deserialize(data : Dictionary) -> void:
+	look_impulse = data["look_impulse"]
+	camera.deserialize(data["camera"])

@@ -71,3 +71,17 @@ func pick_up(pickup : Pickup) -> void:
 		pickup.delete()
 	else:
 		Signals.inv_full.emit(pickup.display_name)
+
+func serialize() -> Dictionary:
+	return {
+		"usable" : usable,
+		"look_enabled" : look_enabled,
+		"rotation" : [rotation.x, rotation.y, rotation.z]
+	}
+
+func deserialize(data : Dictionary) -> void:
+	usable = data["usable"]
+	look_enabled = data["look_enabled"]
+	var data_rotation : Array[float]
+	data_rotation.assign(data["rotation"])
+	rotation = Vector3(data_rotation[0], data_rotation[1], data_rotation[2])

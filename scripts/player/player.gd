@@ -19,8 +19,10 @@ func serialize() -> Dictionary:
 	}
 
 func deserialize(data : Dictionary) -> void:
-	var data_position : Array[float] = data["position"]
+	var data_position : Array[float]
+	data_position.assign(data["position"])
 	body.position = Vector3(data_position[0], data_position[1], data_position[2])
-	var data_rotation : Array[float] = data["rotation"]
-	body.position = Vector3(data_rotation[0], data_rotation[1], data_rotation[2])
-	inventory = data["storage"].deserialize()
+	var data_rotation : Array[float]
+	data_rotation.assign(data["rotation"])
+	body.rotation = Vector3(data_rotation[0], data_rotation[1], data_rotation[2])
+	inventory.deserialize(data["storage"])
