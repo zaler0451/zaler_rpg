@@ -57,9 +57,7 @@ func collect_save_data() -> Dictionary:
 		"player" : player.serialize(),
 		"usables" : []
 	}
-	for node : Node3D in usable_categories.get_children(true):
-		if node is RigidBody3D:
-			var usable : Usable = node.find_children("*", "Usable", true, false)[0]
+	for usable : Usable in usable_categories.find_children("*", "Usable", true, false):
 			save_data["usables"].append(usable.serialize())
 	return save_data
 
@@ -105,10 +103,15 @@ func load_save(save_name : String) -> void:
 		node.queue_free()
 	for usable_data : Dictionary in save_data["usables"]:
 		var packed_scene : PackedScene = load(usable_data["path"])
-		var scene_root : RigidBody3D = packed_scene.instantiate()
-		var usable : Usable = scene_root.find_children("*", "Usable", true, false)[0]
-		usable_categories.add_child(scene_root)
+		var usable : Usable = packed_scene.instantiate()
+		usable_categories.add_child(usable)
 		usable.deserialize(usable_data)
+	
+	# Skip a few frames to safely load physics data
+	get_tree().paused = false
+	await get_tree().process_frame
+	await get_tree().process_frame
+	(func(): get_tree().paused = true).call_deferred()
 
 func get_all_metadata() -> Array[Dictionary]:
 	var meta_data : Array[Dictionary] = []

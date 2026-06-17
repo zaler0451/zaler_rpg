@@ -7,7 +7,7 @@
 @export var icon : Texture2D
 
 func delete() -> void:
-	get_parent().queue_free()
+	queue_free()
 
 func stored_item() -> StoredItem:
 	return StoredItem.new(display_name, scene, amount, max_amount, icon)

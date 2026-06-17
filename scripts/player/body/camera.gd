@@ -56,10 +56,8 @@ func look() -> Object:
 	else: return null
 
 func get_usable(object : Object) -> Usable:
-	if not object: return null
-	var results : Array[Node] = object.get_children().filter(func(node): return node is Usable)
-	if results.is_empty(): return null
-	else: return results.front()
+	if object and object is Usable: return object
+	else: return null
 
 func use():
 	if usable is Interactable: usable.activate()
@@ -74,13 +72,11 @@ func pick_up(pickup : Pickup) -> void:
 
 func serialize() -> Dictionary:
 	return {
-		"usable" : usable,
 		"look_enabled" : look_enabled,
 		"rotation" : [rotation.x, rotation.y, rotation.z]
 	}
 
 func deserialize(data : Dictionary) -> void:
-	usable = data["usable"]
 	look_enabled = data["look_enabled"]
 	var data_rotation : Array[float]
 	data_rotation.assign(data["rotation"])

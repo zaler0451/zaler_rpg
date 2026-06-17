@@ -11,15 +11,13 @@ size = Vector3(0.5, 0.5, 0.5)
 size = Vector3(0.5, 0.5, 0.5)
 
 [node name="test_talkable" type="RigidBody3D"]
+script = ExtResource("1_qe1gv")
+display_name = "Greg the Cube"
+dialogue = ExtResource("2_jx3y3")
+portrait = ExtResource("3_6nsvy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_ry276")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_eeth8")
-
-[node name="talkable" type="Node" parent="."]
-script = ExtResource("1_qe1gv")
-display_name = "Greg the Cube"
-dialogue = ExtResource("2_jx3y3")
-portrait = ExtResource("3_6nsvy")
