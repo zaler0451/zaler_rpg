@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://bg2u01nvdvnfm"]
+[gd_scene load_steps=28 format=3 uid="uid://bg2u01nvdvnfm"]
 
 [ext_resource type="Script" uid="uid://wluv5ut4y3a8" path="res://scripts/player/player.gd" id="1_wojmw"]
 [ext_resource type="Script" uid="uid://gckrj8nm2jj7" path="res://scripts/player/body/body.gd" id="2_pkhve"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://s38fnn8bbhc1" path="res://scripts/classes/inventory_slot_array.gd" id="13_qfm1y"]
 [ext_resource type="Script" uid="uid://l40xy6vg1bl1" path="res://scripts/classes/inventory_menu_controller.gd" id="14_60mlk"]
 [ext_resource type="Script" uid="uid://chqcmc85kyf2g" path="res://scripts/player/ui/pause_menu_container/character_menu/item_carrier.gd" id="15_4r5pv"]
+[ext_resource type="Shader" uid="uid://c2obkrb5m6jh8" path="res://shaders/lod_blur.gdshader" id="17_i4ail"]
 [ext_resource type="Script" uid="uid://cwrpotdekfybo" path="res://scripts/player/ui/pause_menu_container/meta_menu.gd" id="17_qfm1y"]
 [ext_resource type="Script" uid="uid://b6ihd58q1feab" path="res://scripts/player/ui/popup_menu_container/mini_inventory/mini_inventory.gd" id="18_fulsm"]
 [ext_resource type="Script" uid="uid://e8u5a6cqy8em" path="res://scripts/classes/container_slot_array.gd" id="19_4r5pv"]
@@ -32,6 +33,10 @@ bg_color = Color(0.21770102, 0.21770108, 0.21770096, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3v2ag"]
 bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i4ail"]
+shader = ExtResource("17_i4ail")
+shader_parameter/blur_level = 0.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4r5pv"]
 bg_color = Color(0.14406255, 0.14406255, 0.14406249, 1)
@@ -372,6 +377,24 @@ offset_top = 55.0
 offset_right = 360.5
 offset_bottom = 86.0
 text = "Confirm"
+
+[node name="examine_menu" type="Control" parent="ui/popup_menu_container"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="ui/popup_menu_container/examine_menu"]
+material = SubResource("ShaderMaterial_i4ail")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="pause_menu_container" type="Control" parent="ui"]
 layout_mode = 1
