@@ -41,8 +41,13 @@ func transfer_item(slot : ItemSlot) -> void:
 	var carrier_item : StoredItem = item_carrier.item
 	
 	if menu.cur_menu != menu: return
-	if !slot.whitelist: pass
-	elif !carrier_item.tags.any(func(tag): return slot.whitelist.has(tag)): return
+	
+	if !carrier_item: pass
+	elif !slot.whitelist: pass
+	elif !carrier_item.tags.any(func(tag): return slot.whitelist.has(tag)): 
+		print("carrier tags: " + ", ".join(carrier_item.tags))
+		print("slot whitelist: " + ", ".join(slot.whitelist))
+		return
 	
 	if clicked_item and carrier_item and clicked_item.is_same_type_as(carrier_item):
 		clicked_item.amount += carrier_item.amount
