@@ -1,7 +1,7 @@
 extends ExclusiveMenu
 
-@onready var inventory : InventorySlotArray = $item_slots/inventory
-@onready var container : ContainerSlotArray = $item_slots/container
+@onready var inventory : ItemSlotArray = $item_slots/inventory
+@onready var container : ItemSlotArray = $item_slots/container
 
 func _ready() -> void:
 	super()
@@ -16,7 +16,7 @@ func close() -> void:
 	super()
 	container.visible = false
 
-func open_container_menu(container_storage : ContainerStorage):
+func open_container_menu(container_storage : Storage):
 	container.visible = true
 	container.open(container_storage)
 	open()

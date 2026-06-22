@@ -1,4 +1,4 @@
 extends Control
 
-@onready var inventory : InventorySlotArray = $inventory
+@onready var inventory : ItemSlotArray = $inventory
 @onready var equipment : Control = $equipment

@@ -6,7 +6,7 @@ const LOOK_DIST = 1000
 
 var player : Player
 var body : CharacterBody3D
-var inventory : InventoryStorage
+var inventory : Storage
 
 var usable : Usable
 

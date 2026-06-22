@@ -1,11 +1,9 @@
-@abstract
 class_name Storage extends Resource
 
 enum {NONE = -1, ITEM_NOT_STORED = 0, ITEM_STORED = 1}
 
+@export var storage_id : String
 @export var items : Array[StoredItem]
-
-@abstract func refresh_displays(new_items : Array[StoredItem]) -> void
 
 func _init(size : int = 0) -> void:
 	items.assign(generate_array(size))
@@ -32,8 +30,8 @@ func resize(new_size : int) -> bool:
 			index += 1
 		return true
 
-func update_index(item : StoredItem, index : int) -> void:
-	print("updating items in storage")
+func update_index(item : StoredItem, index : int, target_storage_id : String) -> void:
+	if storage_id != target_storage_id: return
 	items[index] = item
 	refresh_displays(items)
 
@@ -85,3 +83,6 @@ func deserialize(data : Dictionary) -> void:
 			new_items.append(null)
 	items = new_items
 	refresh_displays(new_items)
+
+func refresh_displays(new_items : Array[StoredItem]) -> void:
+	Signals.storage_updated.emit(new_items, storage_id)

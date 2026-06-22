@@ -3,20 +3,21 @@
 [ext_resource type="Script" uid="uid://kdeyb8v8mlhm" path="res://scripts/classes/item_container.gd" id="1_1drsy"]
 [ext_resource type="Script" uid="uid://dhwturby24fd3" path="res://scripts/classes/stored_item.gd" id="2_1drsy"]
 [ext_resource type="Texture2D" uid="uid://rs82w5icbsxq" path="res://assets/textures/placeholder/testTexture.png" id="3_2jcr6"]
-[ext_resource type="Script" uid="uid://bf7vcyob3pusc" path="res://scripts/classes/container_storage.gd" id="4_87j4v"]
+[ext_resource type="Script" uid="uid://owif6kns5u6p" path="res://scripts/classes/storage.gd" id="4_1drsy"]
 
-[sub_resource type="Resource" id="Resource_1drsy"]
+[sub_resource type="Resource" id="Resource_2jcr6"]
 script = ExtResource("2_1drsy")
-display_name = "test container item"
+display_name = "test_container_item"
 scene = "test_pickup_1"
 amount = 40
 icon = ExtResource("3_2jcr6")
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
-[sub_resource type="Resource" id="Resource_2jcr6"]
-script = ExtResource("4_87j4v")
-items = Array[ExtResource("2_1drsy")]([null, SubResource("Resource_1drsy"), null, null])
-metadata/_custom_type_script = "uid://bf7vcyob3pusc"
+[sub_resource type="Resource" id="Resource_87j4v"]
+script = ExtResource("4_1drsy")
+storage_id = "test_container_1"
+items = Array[ExtResource("2_1drsy")]([null, SubResource("Resource_2jcr6"), null, null])
+metadata/_custom_type_script = "uid://owif6kns5u6p"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ry276"]
 size = Vector3(0.5, 0.5, 0.5)
@@ -27,7 +28,7 @@ size = Vector3(0.5, 0.5, 0.5)
 [node name="test_container" type="RigidBody3D"]
 script = ExtResource("1_1drsy")
 display_name = "test container"
-storage = SubResource("Resource_2jcr6")
+storage = SubResource("Resource_87j4v")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_ry276")

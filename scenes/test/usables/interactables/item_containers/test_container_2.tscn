@@ -1,0 +1,37 @@
+[gd_scene load_steps=9 format=3 uid="uid://cf5ir2isgrvbi"]
+
+[ext_resource type="Script" uid="uid://kdeyb8v8mlhm" path="res://scripts/classes/item_container.gd" id="1_2tbk8"]
+[ext_resource type="Script" uid="uid://dhwturby24fd3" path="res://scripts/classes/stored_item.gd" id="2_xbyvy"]
+[ext_resource type="Texture2D" uid="uid://rs82w5icbsxq" path="res://assets/textures/placeholder/testTexture.png" id="3_xtfmk"]
+[ext_resource type="Script" uid="uid://owif6kns5u6p" path="res://scripts/classes/storage.gd" id="4_vx8s6"]
+
+[sub_resource type="Resource" id="Resource_2jcr6"]
+script = ExtResource("2_xbyvy")
+display_name = "test_container_item"
+scene = "test_pickup_1"
+amount = 40
+icon = ExtResource("3_xtfmk")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_87j4v"]
+script = ExtResource("4_vx8s6")
+storage_id = "test_container_2"
+items = Array[ExtResource("2_xbyvy")]([null, SubResource("Resource_2jcr6"), null, null])
+metadata/_custom_type_script = "uid://owif6kns5u6p"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ry276"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eeth8"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="test_container" type="RigidBody3D"]
+script = ExtResource("1_2tbk8")
+display_name = "test container"
+storage = SubResource("Resource_87j4v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_ry276")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_eeth8")

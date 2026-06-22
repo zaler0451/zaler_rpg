@@ -5,11 +5,9 @@ extends Node
 signal slot_clicked
 signal slot_double_clicked
 signal item_dropped
-signal inventory_updated
-signal inventory_slot_updated
-signal container_updated
 signal container_opened
-signal menu_closed
+signal storage_updated
+signal storage_slot_updated
 
 # interaction tooltip
 signal tooltip_display
@@ -19,6 +17,7 @@ signal meta_menu_open
 signal save_menu_open
 signal pause_menu_opened
 signal player_move_enabled
+signal menu_closed
 
 # fail notifs
 signal inv_full

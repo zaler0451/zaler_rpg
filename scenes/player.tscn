@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://bg2u01nvdvnfm"]
+[gd_scene load_steps=27 format=3 uid="uid://bg2u01nvdvnfm"]
 
 [ext_resource type="Script" uid="uid://wluv5ut4y3a8" path="res://scripts/player/player.gd" id="1_wojmw"]
 [ext_resource type="Script" uid="uid://gckrj8nm2jj7" path="res://scripts/player/body/body.gd" id="2_pkhve"]
@@ -12,14 +12,13 @@
 [ext_resource type="Script" uid="uid://jyde8q5k7f20" path="res://scripts/player/ui/pause_menu_container/pause_menu_container.gd" id="8_sbdny"]
 [ext_resource type="PackedScene" uid="uid://dvtyeogdw4tv2" path="res://scenes/ui/item_slot.tscn" id="10_oiyjo"]
 [ext_resource type="Script" uid="uid://gevm61jax34" path="res://scripts/player/ui/popup_menu_container/dialogue_panel/dialogue_panel.gd" id="10_y4r1p"]
+[ext_resource type="Script" uid="uid://fy783jcu0j11" path="res://scripts/classes/item_slot_array.gd" id="12_60mlk"]
 [ext_resource type="Script" uid="uid://yfhbuh37okix" path="res://scripts/player/ui/pause_menu_container/character_menu/split_panel/split_panel.gd" id="13_jej6c"]
-[ext_resource type="Script" uid="uid://s38fnn8bbhc1" path="res://scripts/classes/inventory_slot_array.gd" id="13_qfm1y"]
 [ext_resource type="Script" uid="uid://l40xy6vg1bl1" path="res://scripts/classes/inventory_menu_controller.gd" id="14_60mlk"]
 [ext_resource type="Script" uid="uid://chqcmc85kyf2g" path="res://scripts/player/ui/pause_menu_container/character_menu/item_carrier.gd" id="15_4r5pv"]
 [ext_resource type="Shader" uid="uid://c2obkrb5m6jh8" path="res://shaders/lod_blur.gdshader" id="17_i4ail"]
 [ext_resource type="Script" uid="uid://cwrpotdekfybo" path="res://scripts/player/ui/pause_menu_container/meta_menu.gd" id="17_qfm1y"]
 [ext_resource type="Script" uid="uid://b6ihd58q1feab" path="res://scripts/player/ui/popup_menu_container/mini_inventory/mini_inventory.gd" id="18_fulsm"]
-[ext_resource type="Script" uid="uid://e8u5a6cqy8em" path="res://scripts/classes/container_slot_array.gd" id="19_4r5pv"]
 [ext_resource type="Script" uid="uid://cbmlyrq2q7gc8" path="res://scripts/player/ui/pause_menu_container/save_menu/save_menu.gd" id="20_60mlk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2i740"]
@@ -217,7 +216,8 @@ pivot_offset = Vector2(1500, 300)
 theme_override_constants/h_separation = 200
 theme_override_constants/v_separation = 200
 columns = 4
-script = ExtResource("13_qfm1y")
+script = ExtResource("12_60mlk")
+target_storage_id = "player_inventory"
 
 [node name="slot_1" parent="ui/popup_menu_container/mini_inventory/item_slots/inventory" instance=ExtResource("10_oiyjo")]
 layout_mode = 2
@@ -277,7 +277,7 @@ pivot_offset = Vector2(1500, 300)
 theme_override_constants/h_separation = 200
 theme_override_constants/v_separation = 200
 columns = 2
-script = ExtResource("19_4r5pv")
+script = ExtResource("12_60mlk")
 
 [node name="slot_1" parent="ui/popup_menu_container/mini_inventory/item_slots/container" instance=ExtResource("10_oiyjo")]
 layout_mode = 2
@@ -454,7 +454,8 @@ pivot_offset = Vector2(1500, 300)
 theme_override_constants/h_separation = 200
 theme_override_constants/v_separation = 200
 columns = 4
-script = ExtResource("13_qfm1y")
+script = ExtResource("12_60mlk")
+target_storage_id = "player_inventory"
 
 [node name="slot_1" parent="ui/pause_menu_container/char_menu/item_slots/inventory" instance=ExtResource("10_oiyjo")]
 layout_mode = 2
