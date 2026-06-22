@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://cjnw2be2ebo03"]
+
+[ext_resource type="Script" uid="uid://dgqrxcu74v4po" path="res://scripts/classes/test/test_pickup.gd" id="1_vqe1i"]
+[ext_resource type="Texture2D" uid="uid://rs82w5icbsxq" path="res://assets/textures/placeholder/testTexture.png" id="2_vqe1i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ppcvo"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jrcg6"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sv8d8"]
+albedo_texture = ExtResource("2_vqe1i")
+uv1_scale = Vector3(3, 2, 1)
+
+[node name="test_pickup_5" type="RigidBody3D"]
+mass = 0.01
+script = ExtResource("1_vqe1i")
+display_name = "helmet"
+scene = "helmet"
+amount = 1
+icon = ExtResource("2_vqe1i")
+tags = Array[String](["head_equip"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_ppcvo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_jrcg6")
+surface_material_override/0 = SubResource("StandardMaterial3D_sv8d8")

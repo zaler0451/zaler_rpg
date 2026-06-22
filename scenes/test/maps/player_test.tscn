@@ -1,8 +1,9 @@
-[gd_scene load_steps=25 format=3 uid="uid://b7wc4no60kxry"]
+[gd_scene load_steps=26 format=3 uid="uid://b7wc4no60kxry"]
 
 [ext_resource type="PackedScene" uid="uid://bg2u01nvdvnfm" path="res://scenes/player.tscn" id="1_g4v3w"]
 [ext_resource type="PackedScene" uid="uid://ch61dgvsawlet" path="res://scenes/test/usables/interactables/item_containers/test_container.tscn" id="8_cacld"]
 [ext_resource type="PackedScene" uid="uid://cf5ir2isgrvbi" path="res://scenes/test/usables/interactables/item_containers/test_container_2.tscn" id="8_fmikg"]
+[ext_resource type="PackedScene" uid="uid://cjnw2be2ebo03" path="res://scenes/test/usables/pickups/helmet.tscn" id="8_g4v3w"]
 [ext_resource type="PackedScene" uid="uid://bpybirterv6w7" path="res://scenes/test/usables/interactables/talkables/test_talkable.tscn" id="9_fmikg"]
 [ext_resource type="Script" uid="uid://dhwturby24fd3" path="res://scripts/classes/stored_item.gd" id="9_tslof"]
 [ext_resource type="PackedScene" uid="uid://dn37e12g48nrt" path="res://scenes/test/usables/interactables/test_interactable.tscn" id="10_3r68y"]
@@ -145,6 +146,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.25, -3)
 
 [node name="test_pickup_5_2" parent="world/usables/pickups" instance=ExtResource("14_4i5w1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.25, -3)
+
+[node name="helmet" parent="world/usables/pickups" instance=ExtResource("8_g4v3w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52649987, 0.125, -1.8037093)
 
 [node name="containers" type="Node3D" parent="world/usables"]
 

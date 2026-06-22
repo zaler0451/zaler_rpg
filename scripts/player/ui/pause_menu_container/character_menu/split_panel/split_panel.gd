@@ -11,6 +11,8 @@ var cur_field_text : String = ""
 var inv_slot : ItemSlot
 var carrier : ItemSlot
 
+signal closed
+
 func _ready() -> void:
 	close()
 	cancel.pressed.connect(close)
@@ -53,6 +55,7 @@ func open(stack_slot : ItemSlot, item_carrier : ItemSlot) -> void:
 
 func close() -> void:
 	self.visible = false
+	closed.emit()
 
 func split_stack() -> void:
 	var new_stack_size : int = int(amount_slider.value)

@@ -7,7 +7,6 @@ enum {NONE = -1, ITEM_NOT_STORED = 0, ITEM_STORED = 1}
 
 func _init(size : int = 0) -> void:
 	items.assign(generate_array(size))
-	print(items.size())
 
 func generate_array(size : int) -> Array[StoredItem]:
 	var null_array : Array[StoredItem] = []

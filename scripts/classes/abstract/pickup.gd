@@ -5,12 +5,13 @@
 @export var amount : int
 @export var max_amount : int
 @export var icon : Texture2D
+@export var tags : Array[String]
 
 func delete() -> void:
 	queue_free()
 
 func stored_item() -> StoredItem:
-	return StoredItem.new(display_name, scene, amount, max_amount, icon)
+	return StoredItem.new(display_name, scene, amount, max_amount, icon, tags)
 
 func serialize() -> Dictionary:
 	var data : Dictionary = super()
@@ -19,7 +20,8 @@ func serialize() -> Dictionary:
 		"scene" : scene,
 		"amount" : amount,
 		"max_amount" : max_amount,
-		"icon" : icon.resource_path
+		"icon" : icon.resource_path,
+		"tags" : tags
 	})
 	return data
 
@@ -30,3 +32,4 @@ func deserialize(data : Dictionary) -> void:
 	amount = data["amount"]
 	max_amount = data["max_amount"]
 	icon = load(data["icon"])
+	tags = data["tags"]

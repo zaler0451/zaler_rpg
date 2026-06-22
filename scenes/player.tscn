@@ -512,6 +512,8 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.15, 0.15)
 pivot_offset = Vector2(1500, 300)
+script = ExtResource("12_60mlk")
+target_storage_id = "player_equipment"
 
 [node name="head" parent="ui/pause_menu_container/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
 layout_mode = 0
@@ -528,6 +530,7 @@ grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
+whitelist = Array[String](["head_equip"])
 
 [node name="chest" parent="ui/pause_menu_container/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
 layout_mode = 0
@@ -544,6 +547,7 @@ grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
+whitelist = Array[String](["chest_equip"])
 
 [node name="legs" parent="ui/pause_menu_container/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
 layout_mode = 0
@@ -560,6 +564,7 @@ grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
+whitelist = Array[String](["legs_equip"])
 
 [node name="rhand" parent="ui/pause_menu_container/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
 layout_mode = 0
@@ -576,6 +581,7 @@ grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
+whitelist = Array[String](["hand_equip", "rhand_equip"])
 
 [node name="lhand" parent="ui/pause_menu_container/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
 layout_mode = 0
@@ -592,6 +598,7 @@ grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
+whitelist = Array[String](["hand_equip", "lhand_equip"])
 
 [node name="rfoot" parent="ui/pause_menu_container/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
 layout_mode = 0
@@ -608,6 +615,7 @@ grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
+whitelist = Array[String](["foot_equip", "rfoot_equip"])
 
 [node name="lfoot" parent="ui/pause_menu_container/char_menu/item_slots/equipment" instance=ExtResource("10_oiyjo")]
 layout_mode = 0
@@ -624,6 +632,7 @@ grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
+whitelist = Array[String](["foot_equip", "lfoot_equip"])
 
 [node name="item_carrier" parent="ui/pause_menu_container/char_menu" instance=ExtResource("10_oiyjo")]
 layout_mode = 1

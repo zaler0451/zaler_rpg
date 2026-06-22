@@ -37,27 +37,36 @@ func _process(_delta : float) -> void:
 		item_carrier.position -= (size * scale) / 2
 
 func transfer_item(slot : ItemSlot) -> void:
-	if menu.cur_menu == menu:
-		var clicked_item : StoredItem = slot.item
-		var carrier_item : StoredItem = item_carrier.item
-		if clicked_item and carrier_item and clicked_item.is_same_type_as(carrier_item):
-			clicked_item.amount += carrier_item.amount
-			slot.display_item()
-			item_carrier.update(null)
-		else:
-			slot.update(carrier_item)
-			item_carrier.update(clicked_item)
+	var clicked_item : StoredItem = slot.item
+	var carrier_item : StoredItem = item_carrier.item
+	
+	if menu.cur_menu != menu: return
+	if !slot.whitelist: pass
+	elif !carrier_item.tags.any(func(tag): return slot.whitelist.has(tag)): return
+	
+	if clicked_item and carrier_item and clicked_item.is_same_type_as(carrier_item):
+		clicked_item.amount += carrier_item.amount
+		slot.display_item()
+		item_carrier.update(null)
+	else:
+		slot.update(carrier_item)
+		item_carrier.update(clicked_item)
 
 func try_open_split_panel(slot : ItemSlot) -> void:
 	if menu.cur_menu == menu:
-		if (slot.item == null) == (item_carrier.item == null):
+		if (
+			((slot.item == null) == (item_carrier.item == null)) or 
+			(item_carrier.item && item_carrier.item.amount <= 1) or 
+			(slot.item && slot.item.amount <= 1)
+		   ):
 			transfer_item(slot)
 			return
-		if !slot.item:
-			transfer_item(slot)
-		if slot.item.amount <= 1:
-			return
+		if item_carrier.item: transfer_item(slot)
+		
+		item_slots.process_mode = Node.PROCESS_MODE_DISABLED
 		split_panel.open(slot, item_carrier)
+		await split_panel.closed
+		item_slots.process_mode = Node.PROCESS_MODE_ALWAYS
 
 func drop_held() -> void:
 	if item_carrier.item && menu.cur_menu == menu:
