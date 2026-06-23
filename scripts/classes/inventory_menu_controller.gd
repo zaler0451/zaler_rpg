@@ -44,10 +44,7 @@ func transfer_item(slot : ItemSlot) -> void:
 	
 	if !carrier_item: pass
 	elif !slot.whitelist: pass
-	elif !carrier_item.tags.any(func(tag): return slot.whitelist.has(tag)): 
-		print("carrier tags: " + ", ".join(carrier_item.tags))
-		print("slot whitelist: " + ", ".join(slot.whitelist))
-		return
+	elif !carrier_item.tags.any(func(tag): return slot.whitelist.has(tag)): return
 	
 	if clicked_item and carrier_item and clicked_item.is_same_type_as(carrier_item):
 		clicked_item.amount += carrier_item.amount
@@ -79,7 +76,8 @@ func drop_held() -> void:
 
 func drop_item(stored_item : StoredItem) -> void:
 	var packed_item : PackedScene = load("res://scenes/test/usables/pickups/" + stored_item.scene + ".tscn")
-	var item : CollisionObject3D = packed_item.instantiate()
+	var item : Pickup = packed_item.instantiate()
+	item.stored_item = stored_item
 	var item_shapes : Array[CollisionShape3D] = get_shapes(item.get_children())
 	
 	var player_shapes : Array[CollisionShape3D] = get_shapes(player_body.get_children())

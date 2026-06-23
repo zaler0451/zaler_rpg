@@ -1,6 +1,7 @@
-[gd_scene load_steps=27 format=3 uid="uid://b7wc4no60kxry"]
+[gd_scene load_steps=34 format=3 uid="uid://b7wc4no60kxry"]
 
 [ext_resource type="PackedScene" uid="uid://bg2u01nvdvnfm" path="res://scenes/player.tscn" id="1_g4v3w"]
+[ext_resource type="PackedScene" uid="uid://0oumcwumgoi4" path="res://scenes/test/usables/pickups/test_pickup.tscn" id="6_3r68y"]
 [ext_resource type="PackedScene" uid="uid://ch61dgvsawlet" path="res://scenes/test/usables/interactables/item_containers/test_container.tscn" id="8_cacld"]
 [ext_resource type="PackedScene" uid="uid://cf5ir2isgrvbi" path="res://scenes/test/usables/interactables/item_containers/test_container_2.tscn" id="8_fmikg"]
 [ext_resource type="PackedScene" uid="uid://cjnw2be2ebo03" path="res://scenes/test/usables/pickups/helmet.tscn" id="8_g4v3w"]
@@ -9,12 +10,7 @@
 [ext_resource type="Script" uid="uid://dhwturby24fd3" path="res://scripts/classes/stored_item.gd" id="9_tslof"]
 [ext_resource type="PackedScene" uid="uid://dn37e12g48nrt" path="res://scenes/test/usables/interactables/test_interactable.tscn" id="10_3r68y"]
 [ext_resource type="Texture2D" uid="uid://rs82w5icbsxq" path="res://assets/textures/placeholder/testTexture.png" id="10_g4v3w"]
-[ext_resource type="PackedScene" uid="uid://0oumcwumgoi4" path="res://scenes/test/usables/pickups/test_pickup_1.tscn" id="10_lvqf0"]
-[ext_resource type="PackedScene" uid="uid://bd0xhcho0psip" path="res://scenes/test/usables/pickups/test_pickup_2.tscn" id="11_ai7mc"]
 [ext_resource type="Script" uid="uid://owif6kns5u6p" path="res://scripts/classes/storage.gd" id="11_gd4c3"]
-[ext_resource type="PackedScene" uid="uid://bmvyd8vdkd48t" path="res://scenes/test/usables/pickups/test_pickup_3.tscn" id="12_lrx4q"]
-[ext_resource type="PackedScene" uid="uid://ftts0o3mu2ga" path="res://scenes/test/usables/pickups/test_pickup_4.tscn" id="13_ady7h"]
-[ext_resource type="PackedScene" uid="uid://del6ctqqrxagg" path="res://scenes/test/usables/pickups/test_pickup_5.tscn" id="14_4i5w1"]
 [ext_resource type="Material" uid="uid://buordym37stfj" path="res://materials/testMaterial.tres" id="15_f42k5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7x5ny"]
@@ -37,6 +33,95 @@ size = Vector3(0.5, 2, 2)
 [sub_resource type="BoxMesh" id="BoxMesh_7x5ny"]
 material = ExtResource("15_f42k5")
 size = Vector3(0.5, 2, 2)
+
+[sub_resource type="Resource" id="Resource_cacld"]
+script = ExtResource("9_tslof")
+display_name = "helmet_2"
+scene = "helmet"
+amount = 1
+icon = ExtResource("10_g4v3w")
+tags = Array[String](["head_equip"])
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_3ca6b"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_1"
+scene = "test_pickup"
+amount = 1
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_tslof"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_1"
+scene = "test_pickup"
+amount = 1
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_g4v3w"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_2"
+scene = "test_pickup"
+amount = 2
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_gd4c3"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_2"
+scene = "test_pickup"
+amount = 2
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_qgy8m"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_3"
+scene = "test_pickup"
+amount = 3
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_1dbg8"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_3"
+scene = "test_pickup"
+amount = 3
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_261f0"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_4"
+scene = "test_pickup"
+amount = 4
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_a05mc"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_4"
+scene = "test_pickup"
+amount = 4
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_8yhpw"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_5"
+scene = "test_pickup"
+amount = 5
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_lvqf0"]
+script = ExtResource("9_tslof")
+display_name = "test_pickup_5"
+scene = "test_pickup"
+amount = 5
+icon = ExtResource("9_gd4c3")
+metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_2jcr6"]
 script = ExtResource("9_tslof")
@@ -118,43 +203,52 @@ mesh = SubResource("BoxMesh_7x5ny")
 
 [node name="pickups" type="Node3D" parent="world/usables"]
 
-[node name="test_pickup_1" parent="world/usables/pickups" instance=ExtResource("10_lvqf0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -2)
-
-[node name="test_pickup_1_2" parent="world/usables/pickups" instance=ExtResource("10_lvqf0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.25, -2)
-
-[node name="test_pickup_2" parent="world/usables/pickups" instance=ExtResource("11_ai7mc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.25, -2)
-
-[node name="test_pickup_2_2" parent="world/usables/pickups" instance=ExtResource("11_ai7mc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.25, -2)
-
-[node name="test_pickup_3" parent="world/usables/pickups" instance=ExtResource("12_lrx4q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.25, -2)
-
-[node name="test_pickup_3_2" parent="world/usables/pickups" instance=ExtResource("12_lrx4q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.25, -2)
-
-[node name="test_pickup_4" parent="world/usables/pickups" instance=ExtResource("13_ady7h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -3)
-
-[node name="test_pickup_4_2" parent="world/usables/pickups" instance=ExtResource("13_ady7h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.25, -3)
-
-[node name="test_pickup_5" parent="world/usables/pickups" instance=ExtResource("14_4i5w1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.25, -3)
-
-[node name="test_pickup_5_2" parent="world/usables/pickups" instance=ExtResource("14_4i5w1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.25, -3)
-
 [node name="helmet" parent="world/usables/pickups" instance=ExtResource("8_g4v3w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52649987, 0.125, -1.8037093)
 
 [node name="helmet2" parent="world/usables/pickups" instance=ExtResource("8_g4v3w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52649987, 0.125, -2.8037093)
-display_name = "helmet2"
-icon = ExtResource("9_gd4c3")
+stored_item = SubResource("Resource_cacld")
+
+[node name="test_pickup_1" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -2)
+stored_item = SubResource("Resource_3ca6b")
+
+[node name="test_pickup_1_2" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.25, -2)
+stored_item = SubResource("Resource_tslof")
+
+[node name="test_pickup_2" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.25, -2)
+stored_item = SubResource("Resource_g4v3w")
+
+[node name="test_pickup_2_2" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.25, -2)
+stored_item = SubResource("Resource_gd4c3")
+
+[node name="test_pickup_3" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.25, -2)
+stored_item = SubResource("Resource_qgy8m")
+
+[node name="test_pickup_3_2" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.25, -2)
+stored_item = SubResource("Resource_1dbg8")
+
+[node name="test_pickup_4" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -3)
+stored_item = SubResource("Resource_261f0")
+
+[node name="test_pickup_4_2" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.25, -3)
+stored_item = SubResource("Resource_a05mc")
+
+[node name="test_pickup_5" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.25, -3)
+stored_item = SubResource("Resource_8yhpw")
+
+[node name="test_pickup_5_2" parent="world/usables/pickups" instance=ExtResource("6_3r68y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.25, -3)
+stored_item = SubResource("Resource_lvqf0")
 
 [node name="containers" type="Node3D" parent="world/usables"]
 

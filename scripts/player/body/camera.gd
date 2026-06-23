@@ -64,7 +64,7 @@ func use():
 	if usable is Pickup: pick_up(usable as Pickup)
 
 func pick_up(pickup : Pickup) -> void:
-	var storable : StoredItem = pickup.stored_item()
+	var storable : StoredItem = pickup.stored_item
 	if inventory.add_item(storable):
 		pickup.delete()
 	else:
