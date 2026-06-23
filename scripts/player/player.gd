@@ -6,6 +6,11 @@ const EQUIPMENT_SLOT_COUNT : int = 7
 @onready var body : CharacterBody3D = $body
 @onready var inventory : Storage = Storage.new(INVENTORY_SIZE)
 @onready var equipment : Storage = Storage.new(EQUIPMENT_SLOT_COUNT)
+@onready var stats : Statistics = Statistics.new(equipment, {
+	"suave" : 1,
+	"savvy" : 2,
+	"sharp" : 3
+})
 
 func _ready() -> void:
 	inventory.storage_id = "player_inventory"
@@ -20,10 +25,12 @@ func serialize() -> Dictionary:
 	return {
 		"body" : body.serialize(),
 		"inventory" : inventory.serialize(),
-		"equipment" : equipment.serialize()
+		"equipment" : equipment.serialize(),
+		"stats" : stats.serialize()
 	}
 
 func deserialize(data : Dictionary) -> void:
 	body.deserialize(data["body"])
 	inventory.deserialize(data["inventory"])
 	equipment.deserialize(data["equipment"])
+	stats.deserialize(equipment, data["stats"])
