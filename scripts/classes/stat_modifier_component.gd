@@ -10,9 +10,9 @@ func modify_stat(stat_name : String, stat_value : int) -> int:
 
 func serialize() -> Dictionary:
 	var data : Dictionary = super()
-	var modifier_data : Dictionary
+	var modifier_data : Array[Dictionary]
 	for modifier in modifiers:
-		modifier_data.merge(modifier.serialize())
+		modifier_data.append(modifier.serialize())
 	data.merge({
 		"modifiers" : modifier_data
 	})

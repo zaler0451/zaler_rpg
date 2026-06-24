@@ -1,8 +1,10 @@
-[gd_scene load_steps=35 format=3 uid="uid://b7wc4no60kxry"]
+[gd_scene load_steps=43 format=3 uid="uid://b7wc4no60kxry"]
 
 [ext_resource type="PackedScene" uid="uid://bg2u01nvdvnfm" path="res://scenes/player.tscn" id="1_g4v3w"]
 [ext_resource type="Script" uid="uid://bvcc3sr0scxpw" path="res://scripts/classes/abstract/component.gd" id="4_3ca6b"]
+[ext_resource type="Script" uid="uid://bm8eq3yeelaak" path="res://scripts/classes/stat_modifier.gd" id="5_g4v3w"]
 [ext_resource type="PackedScene" uid="uid://0oumcwumgoi4" path="res://scenes/test/usables/pickups/test_pickup.tscn" id="6_3r68y"]
+[ext_resource type="Script" uid="uid://cvfhg8hbrxjlf" path="res://scripts/classes/stat_modifier_component.gd" id="6_gd4c3"]
 [ext_resource type="PackedScene" uid="uid://ch61dgvsawlet" path="res://scenes/test/usables/interactables/item_containers/test_container.tscn" id="8_cacld"]
 [ext_resource type="PackedScene" uid="uid://cf5ir2isgrvbi" path="res://scenes/test/usables/interactables/item_containers/test_container_2.tscn" id="8_fmikg"]
 [ext_resource type="PackedScene" uid="uid://cjnw2be2ebo03" path="res://scenes/test/usables/pickups/helmet.tscn" id="8_g4v3w"]
@@ -35,13 +37,58 @@ size = Vector3(0.5, 2, 2)
 material = ExtResource("15_f42k5")
 size = Vector3(0.5, 2, 2)
 
-[sub_resource type="Resource" id="Resource_cacld"]
+[sub_resource type="Resource" id="Resource_ady7h"]
+script = ExtResource("5_g4v3w")
+statistic = "suave"
+set_or_mod = 1
+modifier = -25
+metadata/_custom_type_script = "uid://bm8eq3yeelaak"
+
+[sub_resource type="Resource" id="Resource_4i5w1"]
+script = ExtResource("6_gd4c3")
+modifiers = Array[ExtResource("5_g4v3w")]([SubResource("Resource_ady7h")])
+metadata/_custom_type_script = "uid://cvfhg8hbrxjlf"
+
+[sub_resource type="Resource" id="Resource_f42k5"]
 script = ExtResource("9_tslof")
-display_name = "helmet_2"
+display_name = "hat of super ugly"
 scene = "helmet"
 amount = 1
 icon = ExtResource("10_g4v3w")
 tags = Array[String](["head_equip"])
+components = Array[ExtResource("4_3ca6b")]([SubResource("Resource_4i5w1")])
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_no5na"]
+script = ExtResource("9_tslof")
+display_name = "left shoe of super ugly"
+scene = "helmet"
+amount = 1
+icon = ExtResource("10_g4v3w")
+tags = Array[String](["lfoot_equip"])
+components = Array[ExtResource("4_3ca6b")]([SubResource("Resource_4i5w1")])
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="Resource" id="Resource_ai7mc"]
+script = ExtResource("5_g4v3w")
+statistic = "suave"
+set_or_mod = 1
+modifier = 20
+metadata/_custom_type_script = "uid://bm8eq3yeelaak"
+
+[sub_resource type="Resource" id="Resource_lrx4q"]
+script = ExtResource("6_gd4c3")
+modifiers = Array[ExtResource("5_g4v3w")]([SubResource("Resource_ai7mc")])
+metadata/_custom_type_script = "uid://cvfhg8hbrxjlf"
+
+[sub_resource type="Resource" id="Resource_cacld"]
+script = ExtResource("9_tslof")
+display_name = "hat of hotness"
+scene = "helmet"
+amount = 1
+icon = ExtResource("10_g4v3w")
+tags = Array[String](["head_equip"])
+components = Array[ExtResource("4_3ca6b")]([SubResource("Resource_lrx4q")])
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_3ca6b"]
@@ -206,6 +253,11 @@ mesh = SubResource("BoxMesh_7x5ny")
 
 [node name="helmet" parent="world/usables/pickups" instance=ExtResource("8_g4v3w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52649987, 0.125, -1.8037093)
+stored_item = SubResource("Resource_f42k5")
+
+[node name="helmet3" parent="world/usables/pickups" instance=ExtResource("8_g4v3w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52649987, 0.125, -0.80370927)
+stored_item = SubResource("Resource_no5na")
 
 [node name="helmet2" parent="world/usables/pickups" instance=ExtResource("8_g4v3w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52649987, 0.125, -2.8037093)

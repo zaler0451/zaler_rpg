@@ -23,4 +23,4 @@ func serialize() -> Dictionary:
 
 func deserialize(e : Storage, b : Dictionary) -> void:
 	equipment = e
-	base_stats = b
+	base_stats.assign(b)

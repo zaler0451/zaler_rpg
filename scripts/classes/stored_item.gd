@@ -8,14 +8,14 @@ class_name StoredItem extends Resource
 @export var tags : Array[String]
 @export var components : Array[Component]
 
-func _init(d: String = "", s: String = "", a: int = 0, m : int = 0, i : Texture2D = null, t : Array[String] = [], c : Array[Component] = []) -> void:
+func _init(d: String = "", s: String = "", a: int = 0, m : int = 0, i : Texture2D = null, t : Array = [], c : Array = []) -> void:
 	display_name = d
 	scene = s
 	amount = a
 	max_amount = m
 	icon = i
-	tags = t
-	components = c
+	tags.assign(t)
+	components.assign(c)
 
 func copy() -> StoredItem:
 	return StoredItem.new(display_name, scene, amount, max_amount, icon, tags, components)
@@ -43,9 +43,9 @@ func get_component(component_name : String) -> Component:
 	return null
 
 func serialize() -> Dictionary:
-	var component_data : Dictionary
+	var component_data : Array[Dictionary]
 	for component : Component in components:
-		component_data.merge(component.serialize())
+		component_data.append(component.serialize())
 	return {
 		"display_name" : display_name,
 		"scene" : scene,
@@ -69,5 +69,5 @@ static func deserialize(data : Dictionary) -> StoredItem:
 		data["max_amount"],
 		load(data["icon"]),
 		data["tags"],
-		restored_components
+		restored_components as Array[Component]
 	)
