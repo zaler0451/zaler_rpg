@@ -69,11 +69,12 @@ func serialize() -> Dictionary:
 		else:
 			items_serialized.append({})
 	return {
-		"size": items.size(),
+		"storage_id" : storage_id,
 		"items": items_serialized
 	}
 
 func deserialize(data : Dictionary) -> void:
+	storage_id = data["storage_id"]
 	var new_items : Array[StoredItem]
 	for dict in data["items"]:
 		if dict:

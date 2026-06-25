@@ -174,7 +174,7 @@ metadata/_custom_type_script = "uid://dhwturby24fd3"
 [sub_resource type="Resource" id="Resource_2jcr6"]
 script = ExtResource("9_tslof")
 display_name = "test_container_item"
-scene = "test_pickup_1"
+scene = "test_pickup"
 amount = 40
 icon = ExtResource("10_g4v3w")
 metadata/_custom_type_script = "uid://dhwturby24fd3"
