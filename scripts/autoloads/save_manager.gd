@@ -12,6 +12,13 @@ func _ready() -> void:
 	if !DirAccess.dir_exists_absolute(base_dir_path):
 		DirAccess.make_dir_absolute(base_dir_path)
 
+func quicksave() -> void:
+	take_screenshot()
+	make_save("Quicksave")
+
+func quickload() -> void:
+	load_save("Quicksave")
+
 func take_screenshot() -> void:
 	screenshot = get_viewport().get_texture().get_image()
 
@@ -21,10 +28,10 @@ func make_save(save_name : String = "") -> void:
 		save_dir_path = base_dir_path + save_name
 	else:
 		save_dir_path = generate_dir_path()
-		set_up_save_dir(save_dir_path)
 	if !save_dir_path:
 		print("New save directory path generation failed")
 		return
+	set_up_save_dir(save_dir_path)
 	
 	var save_data : Dictionary = collect_save_data()
 	var save_file : FileAccess = set_up_save_file(save_dir_path)
@@ -62,6 +69,7 @@ func collect_save_data() -> Dictionary:
 	return save_data
 
 func set_up_save_dir(save_dir_path : String) -> void:
+	if DirAccess.dir_exists_absolute(save_dir_path): return
 	if DirAccess.make_dir_absolute(save_dir_path) != OK:
 		print("Directory " + save_dir_path + " failed to be created")
 		return
@@ -111,7 +119,7 @@ func load_save(save_name : String) -> void:
 	get_tree().paused = false
 	await get_tree().process_frame
 	await get_tree().process_frame
-	(func(): get_tree().paused = true).call_deferred()
+	if save_name != "Quicksave": (func(): get_tree().paused = true).call_deferred()
 
 func get_all_metadata() -> Array[Dictionary]:
 	var meta_data : Array[Dictionary] = []

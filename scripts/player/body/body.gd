@@ -49,6 +49,10 @@ func look(delta : float) -> void:
 func _input(event : InputEvent) -> void: 
 	if event is InputEventMouseMotion: 
 		look_impulse = event.relative * LOOK_NORMALIZE
+	elif event.is_action_pressed("quicksave"):
+		SaveManager.quicksave()
+	elif event.is_action_pressed("quickload"):
+		SaveManager.quickload()
 
 func serialize() -> Dictionary:
 	return {
