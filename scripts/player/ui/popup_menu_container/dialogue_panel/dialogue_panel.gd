@@ -7,6 +7,7 @@ extends ExclusiveMenu
 @onready var end_dialogue_button : Button = $end_dialogue_button
 
 enum {state_loc, operator_loc, value_loc}
+enum {item_loc}
 
 var conversation : Dictionary
 var conversations : Array[Dictionary]
@@ -98,7 +99,6 @@ func next_valid_conversation(dict : Dictionary = conversation) -> Dictionary:
 	return {} # unreachable return to silence false positive
 
 
-# check if conditions of dictionary are met
 func check_conditions(dict : Dictionary) -> bool:
 	var conditions : Dictionary = dict.get("conditions", {})
 	if (
@@ -109,8 +109,8 @@ func check_conditions(dict : Dictionary) -> bool:
 	   ): return false
 	else: return true
 
-func check_state(source : Dictionary[String, int], conditions : Array[Array]) -> bool:
-	for state_condition in conditions:
+func check_state(source : Dictionary[String, int], state_conditions : Array[Array]) -> bool:
+	for state_condition in state_conditions:
 		var state : int = source[state_condition[state_loc]]
 		var comparator : Callable = state_condition[operator_loc]
 		var value : int = state_condition[value_loc]
@@ -118,24 +118,27 @@ func check_state(source : Dictionary[String, int], conditions : Array[Array]) ->
 			return false
 	return true
 
-func check_player_items(conditions : Array[Array]) -> bool:
+func check_player_items(conditions : Array[StoredItem]) -> bool:
 	if (
 		!check_items(player.inventory, conditions) and
 		!check_items(player.equipment, conditions)
 	   ): return false
 	return true
 
-func check_items(source : Storage, conditions : Array[Array]) -> bool:
-	
+func check_items(source : Storage, item_conditions : Array[StoredItem]) -> bool:
+	for item in item_conditions:
+		if !source.has_item(item): return false
 	return true
+
 
 func apply_effects(dict : Dictionary) -> void:
 	var effects : Dictionary = dict.get("effects", {})
-	apply_state(partner.state, effects.get("talkable_state", []))
-	apply_state(Globals.player(self).state, effects.get("player_state", []))
-	apply_state(player.stats.base_stats, effects.get("player_stats", []))
+	apply_state_effect(partner.state, effects.get("talkable_state", []))
+	apply_state_effect(Globals.player(self).state, effects.get("player_state", []))
+	apply_state_effect(player.stats.base_stats, effects.get("player_stats", []))
+	apply_player_item_effects(effects.get("player_items", []))
 
-func apply_state(target : Dictionary[String, int], effects : Array[Array]) -> void:
+func apply_state_effect(target : Dictionary[String, int], effects : Array[Array]) -> void:
 	for effect in effects:
 		var state : String = effect[state_loc]
 		var operator : String = effect[operator_loc]
@@ -145,3 +148,16 @@ func apply_state(target : Dictionary[String, int], effects : Array[Array]) -> vo
 		if operator == "mod":
 			var cur_value : int = target[state]
 			target[state] = cur_value + value
+
+func apply_player_item_effects(item_effects : Array[StoredItem]) -> void:
+	for item_effect in item_effects:
+		if apply_item_effect(player.inventory, item_effect): continue
+		if item_effect.amount >= 0: continue
+		apply_item_effect(player.equipment, item_effect)
+
+func apply_item_effect(source : Storage, item_effect : StoredItem) -> bool:
+	if item_effect.amount >= 0:
+		return source.add_item(item_effect)
+	else:
+		item_effect.amount = abs(item_effect.amount)
+		return source.take_item(item_effect)
