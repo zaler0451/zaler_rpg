@@ -11,21 +11,23 @@ enum {state_loc, operator_loc, value_loc}
 var conversation : Dictionary
 var conversations : Array[Dictionary]
 var partner : Talkable
+var player : Player
 
 const END : int = -1
 
 func _ready():
 	super()
 	Signals.start_dialogue.connect(dialogue)
+	end_dialogue_button.visible = false
 	
 	await get_tree().process_frame
-	end_dialogue_button.visible = false
+	player = Globals.player(self)
 
 func dialogue(talkable : Talkable):
 	if talkable == null: return
-	
 	partner = talkable
 	conversations.assign(partner.dialogue.get_conversations())
+	
 	var filtered_conversations = conversations.filter(func(convo): return check_conditions(convo))
 	if !filtered_conversations.is_empty():
 		conversation = filtered_conversations.front()
@@ -38,16 +40,8 @@ func dialogue(talkable : Talkable):
 		while true:
 			await display_conversation()
 			apply_effects(conversation)
-			var next : Dictionary = conversations.get(conversation.get("next_conversation", END))
-			while true:
-				if check_conditions(next): break
-				next = conversations.get(next.get("next_conversation", END))
-			if !next: break
-			conversation = next
-		
-		#end_dialogue_button.visible = true
-		#await Signals.end_dialogue
-		#end_dialogue_button.visible = false
+			conversation = next_valid_conversation()
+			if !conversation: break
 		
 		toggle()
 
@@ -92,7 +86,7 @@ func display_responses(line : Dictionary) -> void:
 
 func next_conversation(dict : Dictionary = conversation) -> Dictionary:
 	var next_conversation_index : int = dict.get("next_conversation", END)
-	return conversations.get(next_conversation_index) if next_conversation_index != END else {}
+	return conversations.get(next_conversation_index)
 	
 func next_valid_conversation(dict : Dictionary = conversation) -> Dictionary:
 	var current : Dictionary = dict
@@ -107,22 +101,47 @@ func next_valid_conversation(dict : Dictionary = conversation) -> Dictionary:
 # check if conditions of dictionary are met
 func check_conditions(dict : Dictionary) -> bool:
 	var conditions : Dictionary = dict.get("conditions", {})
-	for state_condition in conditions.get("state", {}):
-		var state : int = partner.state[state_condition[state_loc]]
+	if (
+		!check_state(partner.state, conditions.get("talkable_state", [])) or
+		!check_state(player.state, conditions.get("player_state", [])) or
+		!check_state(player.stats.base_stats, conditions.get("player_stats", [])) or
+		!check_player_items(conditions.get("player_items"))
+	   ): return false
+	else: return true
+
+func check_state(source : Dictionary[String, int], conditions : Array[Array]) -> bool:
+	for state_condition in conditions:
+		var state : int = source[state_condition[state_loc]]
 		var comparator : Callable = state_condition[operator_loc]
 		var value : int = state_condition[value_loc]
 		if !comparator.call(state, value):
 			return false
 	return true
 
+func check_player_items(conditions : Array[Array]) -> bool:
+	if (
+		!check_items(player.inventory, conditions) and
+		!check_items(player.equipment, conditions)
+	   ): return false
+	return true
+
+func check_items(source : Storage, conditions : Array[Array]) -> bool:
+	
+	return true
+
 func apply_effects(dict : Dictionary) -> void:
 	var effects : Dictionary = dict.get("effects", {})
-	for state_effect in effects.get("state", {}):
-		var state : String = state_effect[state_loc]
-		var operator : String = state_effect[operator_loc]
-		var value : int = state_effect[value_loc]
+	apply_state(partner.state, effects.get("talkable_state", []))
+	apply_state(Globals.player(self).state, effects.get("player_state", []))
+	apply_state(player.stats.base_stats, effects.get("player_stats", []))
+
+func apply_state(target : Dictionary[String, int], effects : Array[Array]) -> void:
+	for effect in effects:
+		var state : String = effect[state_loc]
+		var operator : String = effect[operator_loc]
+		var value : int = effect[value_loc]
 		if operator == "set":
-			partner.state[state] = value
+			target[state] = value
 		if operator == "mod":
-			var state_val : int = partner.state[state]
-			partner.state[state] = state_val + value
+			var cur_value : int = target[state]
+			target[state] = cur_value + value

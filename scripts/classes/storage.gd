@@ -58,6 +58,33 @@ func add_item(new_item : StoredItem) -> bool:
 	refresh_displays(items)
 	return ITEM_STORED
 
+func take_item(target_item : StoredItem) -> bool:
+	if !has_item(target_item): return false
+	var amount_taken : int = 0
+	for i in range(items.size()):
+		var storage_item : StoredItem = items[i]
+		if !storage_item.is_same_type_as(target_item): continue
+		
+		var amount_to_take : int = target_item.amount - amount_taken
+		if amount_to_take >= storage_item.amount:
+			amount_taken += storage_item.amount
+			items[i] = null
+		else:
+			storage_item.amount -= amount_to_take
+			break
+	
+	refresh_displays(items)
+	return true
+
+func has_item(target_item : StoredItem) -> bool:
+	var item_count : int = 0
+	for storage_item in items:
+		if !storage_item.is_same_type_as(target_item): continue
+		item_count += storage_item.amount
+		if item_count >= target_item.amount:
+			return true
+	return false
+
 func peek_item(index : int) -> StoredItem: 
 	return items[index]
 

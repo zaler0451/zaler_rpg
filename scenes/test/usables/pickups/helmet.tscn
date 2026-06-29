@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://cjnw2be2ebo03"]
+[gd_scene load_steps=9 format=3 uid="uid://cjnw2be2ebo03"]
 
 [ext_resource type="Script" uid="uid://dgqrxcu74v4po" path="res://scripts/classes/test/test_pickup.gd" id="1_vqe1i"]
+[ext_resource type="Script" uid="uid://bvcc3sr0scxpw" path="res://scripts/classes/abstract/component.gd" id="2_j3oq0"]
 [ext_resource type="Texture2D" uid="uid://rs82w5icbsxq" path="res://assets/textures/placeholder/testTexture.png" id="2_vqe1i"]
 [ext_resource type="Script" uid="uid://dhwturby24fd3" path="res://scripts/classes/stored_item.gd" id="3_vqe1i"]
 

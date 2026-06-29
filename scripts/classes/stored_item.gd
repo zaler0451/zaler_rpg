@@ -8,6 +8,16 @@ class_name StoredItem extends Resource
 @export var tags : Array[String]
 @export var components : Array[Component]
 
+static func from_path(path : String, instance_amount : int = 0) -> StoredItem:
+	var item : PackedScene = load(path)
+	if item && item.instantiate() is Pickup:
+		var stored_item : StoredItem = item.stored_item.copy()
+		item.queue_free()
+		stored_item.amount = instance_amount
+		return stored_item
+	else:
+		return null
+
 func _init(d: String = "", s: String = "", a: int = 0, m : int = 0, i : Texture2D = null, t : Array = [], c : Array = []) -> void:
 	display_name = d
 	scene = s

@@ -5,7 +5,7 @@ func get_conversations() -> Array[Dictionary]:
 
 var first_conversation : Dictionary = {
 	"conditions": {
-		"state": [["familiarity", e, 0]]
+		"talkable_state": [["familiarity", e, 0]]
 	},
 	"lines": {
 		0: {
@@ -14,7 +14,7 @@ var first_conversation : Dictionary = {
 				{
 					"text": "I don't like cubes",
 					"effects": {
-						"state": [
+						"talkable_state": [
 							["familiarity", "mod", 1],
 							["opinion", "mod", -1]
 						]
@@ -24,14 +24,14 @@ var first_conversation : Dictionary = {
 				{
 					"text": "I like cubes fine",
 					"effects": {
-						"state": [["familiarity", "mod", 1]]
+						"talkable_state": [["familiarity", "mod", 1]]
 					},
 					"next_line": 2
 				},
 				{
 					"text": "I like cubes a lot!",
 					"effects": {
-						"state": [
+						"talkable_state": [
 							["familiarity", "mod", 1],
 							["opinion", "mod", 1]
 						]
@@ -46,14 +46,14 @@ var first_conversation : Dictionary = {
 				{
 					"text": "Squares are unnatural and unholy",
 					"effects": {
-						"state": [["opinion", "mod", -1]]
+						"talkable_state": [["opinion", "mod", -1]]
 					},
 					"next_line": 4
 				},
 				{
 					"text": "Sorry, I'm hangry",
 					"effects": {
-						"state": [["opinion", "mod", 1]]
+						"talkable_state": [["opinion", "mod", 1]]
 					},
 					"next_line": 5
 				}
@@ -77,7 +77,7 @@ var first_conversation : Dictionary = {
 
 var standard_conversation : Dictionary = {
 	"conditions": {
-		"state": [
+		"talkable_state": [
 			["familiarity", e, 1],
 			["opinion", gte, 0]
 		]

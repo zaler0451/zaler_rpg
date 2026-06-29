@@ -3,6 +3,8 @@ class_name Player extends Node3D
 const INVENTORY_SIZE : int = 8
 const EQUIPMENT_SLOT_COUNT : int = 7
 
+var state : Dictionary[String, int] = {}
+
 @onready var body : CharacterBody3D = $body
 @onready var inventory : Storage = Storage.new(INVENTORY_SIZE)
 @onready var equipment : Storage = Storage.new(EQUIPMENT_SLOT_COUNT)
@@ -18,11 +20,9 @@ func _ready() -> void:
 	equipment.storage_id = "player_equipment"
 	Signals.storage_slot_updated.connect(equipment.update_index)
 
-func item_get(item : StoredItem) -> bool:
-	return inventory.add_item(item)
-
 func serialize() -> Dictionary:
 	return {
+		"state" : state,
 		"body" : body.serialize(),
 		"inventory" : inventory.serialize(),
 		"equipment" : equipment.serialize(),
@@ -30,6 +30,7 @@ func serialize() -> Dictionary:
 	}
 
 func deserialize(data : Dictionary) -> void:
+	state = data["state"]
 	body.deserialize(data["body"])
 	inventory.deserialize(data["inventory"])
 	equipment.deserialize(data["equipment"])
