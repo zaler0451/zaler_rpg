@@ -3,7 +3,7 @@ extends Dialogue
 func get_conversations() -> Array[Dictionary]:
 	return conversations
 
-var first_convo : Dictionary[String, Dictionary] = {
+var first_conversation : Dictionary = {
 	"conditions": {
 		"state": [["familiarity", e, 0]]
 	},
@@ -19,14 +19,14 @@ var first_convo : Dictionary[String, Dictionary] = {
 							["opinion", "mod", -1]
 						]
 					},
-					"next": 1
+					"next_line": 1
 				},
 				{
 					"text": "I like cubes fine",
 					"effects": {
 						"state": [["familiarity", "mod", 1]]
 					},
-					"next": 2
+					"next_line": 2
 				},
 				{
 					"text": "I like cubes a lot!",
@@ -36,7 +36,7 @@ var first_convo : Dictionary[String, Dictionary] = {
 							["opinion", "mod", 1]
 						]
 					},
-					"next": 3
+					"next_line": 3
 				}
 			]
 		},
@@ -48,14 +48,14 @@ var first_convo : Dictionary[String, Dictionary] = {
 					"effects": {
 						"state": [["opinion", "mod", -1]]
 					},
-					"next": 4
+					"next_line": 4
 				},
 				{
 					"text": "Sorry, I'm hangry",
 					"effects": {
 						"state": [["opinion", "mod", 1]]
 					},
-					"next": 5
+					"next_line": 5
 				}
 			]
 		},
@@ -72,10 +72,10 @@ var first_convo : Dictionary[String, Dictionary] = {
 			"text": "That's okay",
 		}
 	},
-	"next": {"convo":1}
+	"next_conversation": 1
 }
 
-var standard_convo : Dictionary[String, Dictionary] = {
+var standard_conversation : Dictionary = {
 	"conditions": {
 		"state": [
 			["familiarity", e, 1],
@@ -88,7 +88,7 @@ var standard_convo : Dictionary[String, Dictionary] = {
 			"responses": [
 				{
 					"text": "Fine",
-					"next": 1
+					"next_line": 1
 				}
 			]
 		},
@@ -99,6 +99,6 @@ var standard_convo : Dictionary[String, Dictionary] = {
 }
 
 var conversations : Array[Dictionary] = [
-	first_convo,
-	standard_convo
+	first_conversation,
+	standard_conversation
 ]

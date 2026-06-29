@@ -2,25 +2,23 @@ extends VBoxContainer
 
 var current_responses : Array[Dictionary]
 
-func generate_responses(responses : Array[Dictionary]) -> void:
+func generate(responses : Array[Dictionary]) -> void:
 	current_responses = responses
 	for response_data in responses:
 		var response = Button.new()
 		response.text = response_data["text"]
-		var effects : Dictionary = response_data.get("effects", {})
-		var next : int = response_data.get("next")
-		response.pressed.connect(response_selected.bind(effects, next))
+		response.pressed.connect(response_selected.bind(response_data))
 		add_child(response)
 
-func conversation_transition() -> void:
+func add(display_text : String, next_line : int) -> void:
 	var next = Button.new()
-	next.text = "Next"
-	next.pressed.connect(response_selected.bind({}, -1))
+	next.text = display_text
+	next.pressed.connect(response_selected.bind({"next_line" : next_line}))
 	add_child(next)
 
-func remove_responses() -> void:
+func clear() -> void:
 	for response in get_children():
 		response.queue_free()
 
-func response_selected(effects : Dictionary, next : int) -> void:
-	Signals.response_data.emit(effects, next)
+func response_selected(response_data : Dictionary) -> void:
+	Signals.response_data.emit(response_data)

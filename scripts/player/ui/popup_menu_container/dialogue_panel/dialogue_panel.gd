@@ -8,9 +8,11 @@ extends ExclusiveMenu
 
 enum {state_loc, operator_loc, value_loc}
 
-var conversation : Dictionary[String, Dictionary]
+var conversation : Dictionary
 var conversations : Array[Dictionary]
 var partner : Talkable
+
+const END : int = -1
 
 func _ready():
 	super()
@@ -35,44 +37,76 @@ func dialogue(talkable : Talkable):
 		
 		while true:
 			await display_conversation()
-			if !is_next_valid(): break
-			else: conversation = next_conversation()
+			apply_effects(conversation)
+			var next : Dictionary = conversations.get(conversation.get("next_conversation", END))
+			while true:
+				if check_conditions(next): break
+				next = conversations.get(next.get("next_conversation", END))
+			if !next: break
+			conversation = next
 		
-		end_dialogue_button.visible = true
-		await Signals.end_dialogue
-		end_dialogue_button.visible = false
+		#end_dialogue_button.visible = true
+		#await Signals.end_dialogue
+		#end_dialogue_button.visible = false
 		
 		toggle()
-
-func next_conversation() -> Dictionary:
-	var next_conversation_index : int = conversation.get("next", {}).get("convo", -1)
-	return conversations.get(next_conversation_index) if next_conversation_index > -1 else {}
-	
-func is_next_valid() -> bool:
-	var next : Dictionary = next_conversation()
-	return next && check_conditions(next)
 
 func display_conversation() -> void:
 	var lines : Dictionary = conversation["lines"]
 	var line : Dictionary = lines[0]
 	while true:
-		text.text = line["text"]
-		if !display_responses(line): break
-		visible = true
+		if !display_line(line):
+			line = lines[line.get("next_line")]
+			continue
 
-		var response_data : Array = await Signals.response_data
-		var effects : Dictionary = response_data.front()
-		execute_response_effects(effects)
+		var response_data : Dictionary = await Signals.response_data
+		apply_effects(response_data)
+		responses.clear()
 		
-		responses.remove_responses()
-		
-		var next_line : int = response_data.back()
-		if next_line == -1: break
+		var next_line : int = response_data["next_line"]
+		if next_line == END: break
 		line = lines[next_line]
 
+func display_line(line : Dictionary) -> bool:
+	if !check_conditions(line): return false
+	display_responses(line)
+	text.text = line["text"]
+	apply_effects(line)
+	visible = true
+	return true
+
+# display responses to current line
+func display_responses(line : Dictionary) -> void:
+	var raw_responses = line.get("responses", null)
+	var next_line : int = line.get("next_line", END)
+	if raw_responses:
+		var response_list : Array[Dictionary]
+		response_list.assign(raw_responses)
+		response_list = response_list.filter(func(response): return check_conditions(response))
+		responses.generate(response_list)
+	elif !next_valid_conversation():
+		responses.add("End Dialogue", next_line)
+	else:
+		responses.add("Next", next_line)
+
+
+func next_conversation(dict : Dictionary = conversation) -> Dictionary:
+	var next_conversation_index : int = dict.get("next_conversation", END)
+	return conversations.get(next_conversation_index) if next_conversation_index != END else {}
+	
+func next_valid_conversation(dict : Dictionary = conversation) -> Dictionary:
+	var current : Dictionary = dict
+	while true:
+		var next : Dictionary = next_conversation(current)
+		if !next: return {}
+		elif check_conditions(next): return next
+		else: current = next
+	return {} # unreachable return to silence false positive
+
+
 # check if conditions of dictionary are met
-func check_conditions(to_check : Dictionary) -> bool:
-	var conditions : Dictionary = to_check.get("conditions", {})
+func check_conditions(dict : Dictionary) -> bool:
+	var conditions : Dictionary = dict.get("conditions", {})
 	for state_condition in conditions.get("state", {}):
 		var state : int = partner.state[state_condition[state_loc]]
 		var comparator : Callable = state_condition[operator_loc]
@@ -81,20 +115,8 @@ func check_conditions(to_check : Dictionary) -> bool:
 			return false
 	return true
 
-# display responses to current line, or "next" for transition to next conversation
-func display_responses(line : Dictionary) -> bool:
-	var transition : bool = is_next_valid()
-	var raw_responses = line.get("responses", null)
-	if !raw_responses && transition:
-		responses.conversation_transition()
-	elif !raw_responses: return false
-	else:
-		var response_list : Array[Dictionary]
-		response_list.assign(raw_responses)
-		responses.generate_responses(response_list)
-	return true
-
-func execute_response_effects(effects : Dictionary):
+func apply_effects(dict : Dictionary) -> void:
+	var effects : Dictionary = dict.get("effects", {})
 	for state_effect in effects.get("state", {}):
 		var state : String = state_effect[state_loc]
 		var operator : String = state_effect[operator_loc]

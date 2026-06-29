@@ -7,4 +7,6 @@ var lt : Callable = func(a : int, b : int) -> bool: return a<b
 var gte : Callable = func(a : int, b : int) -> bool: return a>=b
 var lte : Callable = func(a : int, b : int) -> bool: return a<=b
 
+const END : int = -1
+
 @abstract func get_conversations() -> Array[Dictionary]
