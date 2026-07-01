@@ -199,17 +199,23 @@ subdivide_depth = 10
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gd4c3"]
 render_priority = 0
 shader = ExtResource("16_gd4c3")
-shader_parameter/speed = 0.5
-shader_parameter/amplitude = 0.1
-shader_parameter/phase = 0.5
 shader_parameter/mean_depth = 1.0
 shader_parameter/gravity = 9.8
 shader_parameter/x_frequency_1 = 1.0
 shader_parameter/z_frequency_1 = 2.0
+shader_parameter/amplitude_1 = 0.1
+shader_parameter/phase_1 = 0.5
+shader_parameter/speed_1 = 0.5
 shader_parameter/x_frequency_2 = 3.0
 shader_parameter/z_frequency_2 = 4.0
+shader_parameter/amplitude_2 = 0.1
+shader_parameter/phase_2 = 0.5
+shader_parameter/speed_2 = 0.5
 shader_parameter/x_frequency_3 = 5.0
 shader_parameter/z_frequency_3 = 6.0
+shader_parameter/amplitude_3 = 0.1
+shader_parameter/phase_3 = 0.5
+shader_parameter/speed_3 = 0.5
 
 [sub_resource type="Environment" id="Environment_jrcg6"]
 background_mode = 1
@@ -346,7 +352,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.25, -1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.25, -2)
 
 [node name="ocean" type="MeshInstance3D" parent="world"]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, -10)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -0.5, -10)
 mesh = SubResource("PlaneMesh_6kjhn")
 surface_material_override/0 = SubResource("ShaderMaterial_gd4c3")
 
@@ -358,3 +364,9 @@ environment = SubResource("Environment_jrcg6")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="environment"]
 transform = Transform3D(0.8660254, 0.43301272, -0.25, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.4330127, 0, 4, 0)
 shadow_enabled = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+light_energy = 17.49
+light_indirect_energy = 0.0
+spot_range = 28.0
