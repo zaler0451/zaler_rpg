@@ -87,7 +87,7 @@ func display_responses(line : Dictionary) -> void:
 
 func next_conversation(dict : Dictionary = conversation) -> Dictionary:
 	var next_conversation_index : int = dict.get("next_conversation", END)
-	return conversations.get(next_conversation_index)
+	return conversations.get(next_conversation_index) if next_conversation_index != END else {}
 	
 func next_valid_conversation(dict : Dictionary = conversation) -> Dictionary:
 	var current : Dictionary = dict
@@ -99,17 +99,21 @@ func next_valid_conversation(dict : Dictionary = conversation) -> Dictionary:
 	return {} # unreachable return to silence false positive
 
 
+# state conditions/effects are an array of arrays with format [state, comparator/operator, value]
+# item conditions/effects are arrays of StoredItems
+# explicit argument typing causes type mismatch errors that can only be solved with assign(), which
+# is too much visual clutter for me to stomach
 func check_conditions(dict : Dictionary) -> bool:
 	var conditions : Dictionary = dict.get("conditions", {})
 	if (
 		!check_state(partner.state, conditions.get("talkable_state", [])) or
 		!check_state(player.state, conditions.get("player_state", [])) or
 		!check_state(player.stats.base_stats, conditions.get("player_stats", [])) or
-		!check_player_items(conditions.get("player_items"))
+		!check_player_items(conditions.get("player_items", []))
 	   ): return false
 	else: return true
 
-func check_state(source : Dictionary[String, int], state_conditions : Array[Array]) -> bool:
+func check_state(source : Dictionary[String, int], state_conditions : Array) -> bool:
 	for state_condition in state_conditions:
 		var state : int = source[state_condition[state_loc]]
 		var comparator : Callable = state_condition[operator_loc]
@@ -118,14 +122,14 @@ func check_state(source : Dictionary[String, int], state_conditions : Array[Arra
 			return false
 	return true
 
-func check_player_items(conditions : Array[StoredItem]) -> bool:
+func check_player_items(conditions : Array) -> bool:
 	if (
 		!check_items(player.inventory, conditions) and
 		!check_items(player.equipment, conditions)
 	   ): return false
 	return true
 
-func check_items(source : Storage, item_conditions : Array[StoredItem]) -> bool:
+func check_items(source : Storage, item_conditions : Array) -> bool:
 	for item in item_conditions:
 		if !source.has_item(item): return false
 	return true
@@ -138,7 +142,7 @@ func apply_effects(dict : Dictionary) -> void:
 	apply_state_effect(player.stats.base_stats, effects.get("player_stats", []))
 	apply_player_item_effects(effects.get("player_items", []))
 
-func apply_state_effect(target : Dictionary[String, int], effects : Array[Array]) -> void:
+func apply_state_effect(target : Dictionary[String, int], effects : Array) -> void:
 	for effect in effects:
 		var state : String = effect[state_loc]
 		var operator : String = effect[operator_loc]
@@ -149,7 +153,7 @@ func apply_state_effect(target : Dictionary[String, int], effects : Array[Array]
 			var cur_value : int = target[state]
 			target[state] = cur_value + value
 
-func apply_player_item_effects(item_effects : Array[StoredItem]) -> void:
+func apply_player_item_effects(item_effects : Array) -> void:
 	for item_effect in item_effects:
 		if apply_item_effect(player.inventory, item_effect): continue
 		if item_effect.amount >= 0: continue
