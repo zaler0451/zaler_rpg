@@ -59,7 +59,6 @@ void vertex() {
 }
 
 void fragment() {
-	//ALBEDO = vec3(0.2, 0.3, 1);
-	ALBEDO = mix(vec3(0.2, 0.3, 1), vec3(0.7, 0.8, 1.0), height*3.0);
+	ALBEDO = mix(vec3(0.2, 0.3, 1), vec3(0.7, 0.8, 1.0), height*2.0);
 	METALLIC = 1.0;
 }

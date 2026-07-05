@@ -5,9 +5,11 @@ extends ExclusiveMenu
 @onready var text : RichTextLabel = $text_container/text
 @onready var display_name : RichTextLabel = $name_container/name
 @onready var end_dialogue_button : Button = $end_dialogue_button
+@onready var dice_view_container : SubViewportContainer = $dice_view_container
 
-enum {state_loc, operator_loc, value_loc}
-enum {item_loc}
+enum Check {SUCCEED, FAIL_NPC_STATE, FAIL_PLAYER_STATE, FAIL_PLAYER_STATS, FAIL_PLAYER_ITEM}
+enum Challenge {SUCCEED, FAIL, FAIL_STATS}
+enum StateIndex {STATE, OPERATOR, VALUE}
 
 var conversation : Dictionary
 var conversations : Array[Dictionary]
@@ -58,7 +60,8 @@ func display_conversation() -> void:
 		apply_effects(response_data)
 		responses.clear()
 		
-		var next_line : int = response_data["next_line"]
+		
+		var next_line : int = get_next_line(response_data)
 		if next_line == END: break
 		line = lines[next_line]
 
@@ -85,6 +88,16 @@ func display_responses(line : Dictionary) -> void:
 		responses.add("Next", next_line)
 
 
+func get_next_line(response_data : Dictionary) -> int:
+	var challenges : Dictionary = response_data.get("challenges", {})
+	if !challenges: return response_data.get("next_line", END)
+	var challenge_result : Challenge = check_challenges(response_data)
+	if (
+		(challenge_result == Challenge.SUCCEED) or
+		(challenge_result == Challenge.FAIL_STATS && saving_throw(response_data))
+	   ): return response_data.get("success_line", END)
+	else: return response_data.get("fail_line", END)
+
 func next_conversation(dict : Dictionary = conversation) -> Dictionary:
 	var next_conversation_index : int = dict.get("next_conversation", END)
 	return conversations.get(next_conversation_index) if next_conversation_index != END else {}
@@ -99,38 +112,53 @@ func next_valid_conversation(dict : Dictionary = conversation) -> Dictionary:
 	return {} # unreachable return to silence false positive
 
 
-# state conditions/effects are an array of arrays with format [state, comparator/operator, value]
-# item conditions/effects are arrays of StoredItems
+#TODO
+func saving_throw(response_data : Dictionary) -> bool:
+	return true
+
+
+# state challenges/conditions/effects are an array of arrays with format [state, comparator/operator, value]
+# item challenges/conditions/effects are arrays of StoredItems
 # explicit argument typing causes type mismatch errors that can only be solved with assign(), which
 # is too much visual clutter for me to stomach
-func check_conditions(dict : Dictionary) -> bool:
-	var conditions : Dictionary = dict.get("conditions", {})
-	if (
-		!check_state(partner.state, conditions.get("talkable_state", [])) or
-		!check_state(player.state, conditions.get("player_state", [])) or
-		!check_state(player.stats.base_stats, conditions.get("player_stats", [])) or
-		!check_player_items(conditions.get("player_items", []))
-	   ): return false
-	else: return true
 
-func check_state(source : Dictionary[String, int], state_conditions : Array) -> bool:
-	for state_condition in state_conditions:
-		var state : int = source[state_condition[state_loc]]
-		var comparator : Callable = state_condition[operator_loc]
-		var value : int = state_condition[value_loc]
+func check_challenges(response_data : Dictionary) -> Challenge:
+	var challenges : Dictionary = response_data.get("challenge", {})
+	var challenge_result : Check = check(challenges)
+	if challenge_result == Check.SUCCEED: return Challenge.SUCCEED
+	if challenge_result == Check.FAIL_PLAYER_STATS: return Challenge.FAIL_STATS
+	else: return Challenge.FAIL
+
+func check_conditions(response_data : Dictionary) -> bool:
+	var conditions : Dictionary = response_data.get("conditions", {})
+	if check(conditions) == Check.SUCCEED: return true
+	else: return false
+
+func check(dict : Dictionary) -> Check:
+	if !check_state(partner.state, dict.get("talkable_state", [])): return Check.FAIL_NPC_STATE
+	if !check_state(player.state, dict.get("player_state", [])): return Check.FAIL_PLAYER_STATE
+	if !check_state(player.stats.base_stats, dict.get("player_stats", [])): return Check.FAIL_PLAYER_STATS
+	if !check_player_items(dict.get("player_items", [])): return Check.FAIL_PLAYER_ITEM
+	return Check.SUCCEED
+
+func check_state(source : Dictionary[String, int], state_checks : Array) -> bool:
+	for state_check in state_checks:
+		var state : int = source[state_check[StateIndex.STATE]]
+		var comparator : Callable = state_check[StateIndex.OPERATOR]
+		var value : int = state_check[StateIndex.VALUE]
 		if !comparator.call(state, value):
 			return false
 	return true
 
-func check_player_items(conditions : Array) -> bool:
+func check_player_items(checks : Array) -> bool:
 	if (
-		!check_items(player.inventory, conditions) and
-		!check_items(player.equipment, conditions)
+		!check_items(player.inventory, checks) and
+		!check_items(player.equipment, checks)
 	   ): return false
 	return true
 
-func check_items(source : Storage, item_conditions : Array) -> bool:
-	for item in item_conditions:
+func check_items(source : Storage, item_checks : Array) -> bool:
+	for item in item_checks:
 		if !source.has_item(item): return false
 	return true
 
@@ -144,9 +172,9 @@ func apply_effects(dict : Dictionary) -> void:
 
 func apply_state_effect(target : Dictionary[String, int], effects : Array) -> void:
 	for effect in effects:
-		var state : String = effect[state_loc]
-		var operator : String = effect[operator_loc]
-		var value : int = effect[value_loc]
+		var state : String = effect[StateIndex.STATE]
+		var operator : String = effect[StateIndex.OPERATOR]
+		var value : int = effect[StateIndex.VALUE]
 		if operator == "set":
 			target[state] = value
 		if operator == "mod":

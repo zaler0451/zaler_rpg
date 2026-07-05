@@ -37,7 +37,7 @@ func look_and_get_usable() -> Usable:
 
 func toggle_highlight_shader(state : bool) -> void:
 	if !usable: return
-	var shader : ShaderMaterial = usable.mesh.get_active_material(0)
+	var shader : ShaderMaterial = usable.mesh.material_overlay
 	shader.set_shader_parameter("looked_at", state)
 
 func look() -> Object:

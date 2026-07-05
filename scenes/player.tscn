@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://bg2u01nvdvnfm"]
+[gd_scene load_steps=30 format=3 uid="uid://bg2u01nvdvnfm"]
 
 [ext_resource type="Script" uid="uid://wluv5ut4y3a8" path="res://scripts/player/player.gd" id="1_wojmw"]
 [ext_resource type="Script" uid="uid://gckrj8nm2jj7" path="res://scripts/player/body/body.gd" id="2_pkhve"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://ccu5xv8kv3f6p" path="res://scripts/player/ui/interact_tooltip.gd" id="7_sfl5b"]
 [ext_resource type="Script" uid="uid://r5ce1r3j8swl" path="res://scripts/player/ui/pause_menu_container/character_menu/drop_field.gd" id="7_ur7pv"]
 [ext_resource type="Script" uid="uid://jyde8q5k7f20" path="res://scripts/player/ui/pause_menu_container/pause_menu_container.gd" id="8_sbdny"]
+[ext_resource type="PackedScene" uid="uid://5neibgtpf17m" path="res://scenes/dice_box.tscn" id="9_a38lo"]
 [ext_resource type="PackedScene" uid="uid://dvtyeogdw4tv2" path="res://scenes/ui/item_slot.tscn" id="10_oiyjo"]
 [ext_resource type="Script" uid="uid://gevm61jax34" path="res://scripts/player/ui/popup_menu_container/dialogue_panel/dialogue_panel.gd" id="10_y4r1p"]
 [ext_resource type="Script" uid="uid://fy783jcu0j11" path="res://scripts/classes/item_slot_array.gd" id="12_60mlk"]
@@ -174,7 +175,23 @@ offset_bottom = 285.5
 text = "End Dialogue"
 script = ExtResource("7_3v2ag")
 
+[node name="dice_view_container" type="SubViewportContainer" parent="ui/popup_menu_container/dialogue_panel"]
+layout_mode = 0
+offset_left = 87.5
+offset_top = 100.0
+offset_right = 487.5
+offset_bottom = 238.0
+
+[node name="dice_view" type="SubViewport" parent="ui/popup_menu_container/dialogue_panel/dice_view_container"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(400, 138)
+render_target_update_mode = 4
+
+[node name="dice_box" parent="ui/popup_menu_container/dialogue_panel/dice_view_container/dice_view" instance=ExtResource("9_a38lo")]
+
 [node name="mini_inventory" type="Control" parent="ui/popup_menu_container"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -401,6 +418,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="pause_menu_container" type="Control" parent="ui"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

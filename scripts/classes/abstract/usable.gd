@@ -15,7 +15,7 @@ var physics_data : Dictionary
 
 func _ready() -> void:
 	mesh = get_node("MeshInstance3D")
-	
+	'''
 	var cur_material : Material = mesh.get_active_material(0)
 	
 	var texture : Texture2D
@@ -29,6 +29,9 @@ func _ready() -> void:
 	shader_material.shader = shader
 	shader_material.set_shader_parameter("tex", texture)
 	mesh.set_surface_override_material(0, shader_material)
+	'''
+	shader_material.shader = shader
+	mesh.material_overlay = shader_material
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("witcher_vision"):
