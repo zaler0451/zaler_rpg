@@ -6,6 +6,7 @@ extends ExclusiveMenu
 @onready var display_name : RichTextLabel = $name_container/name
 @onready var end_dialogue_button : Button = $end_dialogue_button
 @onready var dice_view_container : SubViewportContainer = $dice_view_container
+@onready var dice_box : Node3D = $dice_view_container/dice_view/dice_box
 
 enum Check {SUCCEED, FAIL_NPC_STATE, FAIL_PLAYER_STATE, FAIL_PLAYER_STATS, FAIL_PLAYER_ITEM}
 enum Challenge {SUCCEED, FAIL, FAIL_STATS}
@@ -61,7 +62,7 @@ func display_conversation() -> void:
 		responses.clear()
 		
 		
-		var next_line : int = get_next_line(response_data)
+		var next_line : int = await get_next_line(response_data)
 		if next_line == END: break
 		line = lines[next_line]
 
@@ -94,7 +95,7 @@ func get_next_line(response_data : Dictionary) -> int:
 	var challenge_result : Challenge = check_challenges(response_data)
 	if (
 		(challenge_result == Challenge.SUCCEED) or
-		(challenge_result == Challenge.FAIL_STATS && saving_throw(response_data))
+		(challenge_result == Challenge.FAIL_STATS && await saving_throw(challenges))
 	   ): return response_data.get("success_line", END)
 	else: return response_data.get("fail_line", END)
 
@@ -112,14 +113,38 @@ func next_valid_conversation(dict : Dictionary = conversation) -> Dictionary:
 	return {} # unreachable return to silence false positive
 
 
-#TODO
-func saving_throw(response_data : Dictionary) -> bool:
+func saving_throw(challenges : Dictionary) -> bool:
+	var stats_challenges : Array = challenges.get("player_stats", [])
+	var player_stats : Dictionary = player.stats.base_stats
+	for challenge : Array in stats_challenges:
+		
+		var challenge_value : int = challenge[StateIndex.VALUE]
+		var stat_value : int = player_stats[challenge[StateIndex.STATE]]
+		if stat_value >= challenge_value: continue
+		
+		var success_probability : float = float(stat_value) / float(challenge_value)
+		var par : int = probability_to_dice(success_probability)
+		var roll_result : int = await roll()
+		if roll_result < par: return false
+		
 	return true
+
+# Array of probabilities that represent the chance of rolling index+2 or higher on a pair of 6-sided dice
+var inv_dice_cdf : Array[float] = [1.0, 0.9722, 0.9167, 0.8333, 0.7222, 0.5833, 0.4167, 0.2778, 0.1667, 0.0833, 0.0278, 0]
+func probability_to_dice(prob : float) -> int:
+	return inv_dice_cdf.bsearch_custom(prob, func(dice_prob): return dice_prob > prob) - 1
+
+func roll() -> int:
+	dice_box.reset()
+	dice_view_container.visible = true
+	var result : Array[int] = await dice_box.roll()
+	dice_view_container.visible = false
+	return result[0] + result[1]
 
 
 # state challenges/conditions/effects are an array of arrays with format [state, comparator/operator, value]
 # item challenges/conditions/effects are arrays of StoredItems
-# explicit argument typing causes type mismatch errors that can only be solved with assign(), which
+# explicit array/dict typing causes type mismatch errors that can only be solved with assign(), which
 # is too much visual clutter for me to stomach
 
 func check_challenges(response_data : Dictionary) -> Challenge:
@@ -142,7 +167,7 @@ func check(dict : Dictionary) -> Check:
 	return Check.SUCCEED
 
 func check_state(source : Dictionary[String, int], state_checks : Array) -> bool:
-	for state_check in state_checks:
+	for state_check : Array in state_checks:
 		var state : int = source[state_check[StateIndex.STATE]]
 		var comparator : Callable = state_check[StateIndex.OPERATOR]
 		var value : int = state_check[StateIndex.VALUE]
@@ -158,7 +183,7 @@ func check_player_items(checks : Array) -> bool:
 	return true
 
 func check_items(source : Storage, item_checks : Array) -> bool:
-	for item in item_checks:
+	for item : StoredItem in item_checks:
 		if !source.has_item(item): return false
 	return true
 
@@ -171,7 +196,7 @@ func apply_effects(dict : Dictionary) -> void:
 	apply_player_item_effects(effects.get("player_items", []))
 
 func apply_state_effect(target : Dictionary[String, int], effects : Array) -> void:
-	for effect in effects:
+	for effect : Array in effects:
 		var state : String = effect[StateIndex.STATE]
 		var operator : String = effect[StateIndex.OPERATOR]
 		var value : int = effect[StateIndex.VALUE]
@@ -182,7 +207,7 @@ func apply_state_effect(target : Dictionary[String, int], effects : Array) -> vo
 			target[state] = cur_value + value
 
 func apply_player_item_effects(item_effects : Array) -> void:
-	for item_effect in item_effects:
+	for item_effect : StoredItem in item_effects:
 		if apply_item_effect(player.inventory, item_effect): continue
 		if item_effect.amount >= 0: continue
 		apply_item_effect(player.equipment, item_effect)

@@ -77,13 +77,16 @@ func take_item(target_item : StoredItem) -> bool:
 	return true
 
 func has_item(target_item : StoredItem) -> bool:
+	var item_count : int = how_many(target_item)
+	if item_count >= target_item.amount: return true
+	else: return false
+
+func how_many(target_item : StoredItem) -> int:
 	var item_count : int = 0
 	for storage_item in items:
 		if !storage_item.is_same_type_as(target_item): continue
 		item_count += storage_item.amount
-		if item_count >= target_item.amount:
-			return true
-	return false
+	return item_count
 
 func peek_item(index : int) -> StoredItem: 
 	return items[index]
