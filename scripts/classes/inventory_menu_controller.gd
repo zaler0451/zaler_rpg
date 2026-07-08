@@ -12,6 +12,9 @@ var split_panel : Panel
 
 var player : Node3D
 var player_body : CharacterBody3D
+
+var usables : Node3D
+
 var enclosing_sphere : SphereShape3D
 
 func _ready() -> void:
@@ -22,7 +25,8 @@ func _ready() -> void:
 	item_carrier = menu.get_node("item_carrier")
 	split_panel = menu.get_node("split_panel")
 	
-	player = Globals.player(self)
+	player = await Globals.player()
+	usables = (await Globals.world()).get_node("usables")
 	enclosing_sphere = SphereShape3D.new()
 	
 	Signals.slot_clicked.connect(transfer_item)
@@ -99,13 +103,13 @@ func drop_item(stored_item : StoredItem) -> void:
 		var item_offset_vector : Vector3 = rotated_vector * (minimum_radius + (0.05 * i))
 		var item_destination : Vector3 = player_body.position + Vector3(0, player_body.camera.global_position.y, 0) + item_offset_vector
 		
-		var world : PhysicsDirectSpaceState3D = player_body.get_world_3d().direct_space_state
+		var physics_state : PhysicsDirectSpaceState3D = player_body.get_world_3d().direct_space_state
 		var query : PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 		query.shape = enclosing_sphere
 		var collisions : Array[Dictionary]
 		
 		query.transform = Transform3D(Basis.IDENTITY, item_destination)
-		collisions = world.intersect_shape(query, 1)
+		collisions = physics_state.intersect_shape(query, 1)
 		if collisions.is_empty():
 			# check path to destination for blocking terrain (to prevent object from spawning OOB)
 			var screen_center : Vector2 = get_viewport().get_visible_rect().size / 2
@@ -118,7 +122,7 @@ func drop_item(stored_item : StoredItem) -> void:
 			ray_query.exclude = [player_body]
 			var blocked_by_terrain : bool = false
 			while true:
-				var ray_collision : Dictionary = world.intersect_ray(ray_query)
+				var ray_collision : Dictionary = physics_state.intersect_ray(ray_query)
 				if !ray_collision: break
 				if ray_collision["collider"] is StaticBody3D:
 					blocked_by_terrain = true
@@ -132,11 +136,11 @@ func drop_item(stored_item : StoredItem) -> void:
 			for j in range(MAX_FIT_STEPS):
 				var new_coords : Vector3 = stepped_coords - Vector3(0, item_radius/10.0, 0)
 				query.transform = Transform3D(Basis.IDENTITY, new_coords)
-				collisions = world.intersect_shape(query, 1)
+				collisions = physics_state.intersect_shape(query, 1)
 				if !collisions.is_empty(): break
 				stepped_coords = new_coords
 			
-			Globals.world(self).get_node("usables").add_child(item)
+			usables.add_child(item)
 			item.global_position = stepped_coords
 			for node in item.get_children():
 				if node is Pickup:

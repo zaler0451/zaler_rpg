@@ -1,7 +1,7 @@
 extends Node
 
-@onready var player : Player = Globals.player(self)
-@onready var usable_categories : Node3D = Globals.world(self).get_node("usables")
+@onready var player : Player = await Globals.player()
+@onready var usable_categories : Node3D = (await Globals.world()).get_node("usables")
 
 const base_dir_path : String = "user://saves/"
 

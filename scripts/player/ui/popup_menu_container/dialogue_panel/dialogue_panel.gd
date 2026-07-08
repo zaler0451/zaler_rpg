@@ -15,7 +15,6 @@ enum StateIndex {STATE, OPERATOR, VALUE}
 var conversation : Dictionary
 var conversations : Array[Dictionary]
 var partner : Talkable
-var player : Player
 
 const END : int = -1
 
@@ -23,9 +22,6 @@ func _ready():
 	super()
 	Signals.start_dialogue.connect(dialogue)
 	end_dialogue_button.visible = false
-	
-	await get_tree().process_frame
-	player = Globals.player(self)
 
 func dialogue(talkable : Talkable):
 	if talkable == null: return
@@ -191,7 +187,7 @@ func check_items(source : Storage, item_checks : Array) -> bool:
 func apply_effects(dict : Dictionary) -> void:
 	var effects : Dictionary = dict.get("effects", {})
 	apply_state_effect(partner.state, effects.get("talkable_state", []))
-	apply_state_effect(Globals.player(self).state, effects.get("player_state", []))
+	apply_state_effect(player.state, effects.get("player_state", []))
 	apply_state_effect(player.stats.base_stats, effects.get("player_stats", []))
 	apply_player_item_effects(effects.get("player_items", []))
 

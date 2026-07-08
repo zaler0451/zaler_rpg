@@ -22,6 +22,7 @@ config/icon="res://assets/textures/placeholder/logo.svg"
 Signals="*res://scripts/autoloads/signals.gd"
 DevLogger="*res://scripts/autoloads/dev_logger.gd"
 SaveManager="*res://scripts/autoloads/save_manager.gd"
+Globals="*res://scripts/autoloads/globals.gd"
 
 [display]
 

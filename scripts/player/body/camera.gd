@@ -13,8 +13,7 @@ var usable : Usable
 var look_enabled : bool = false
 
 func _ready() -> void:
-	await get_tree().process_frame
-	player = Globals.player(self)
+	player = await Globals.player()
 	body = player.body
 	inventory = player.inventory
 	look_enabled = true

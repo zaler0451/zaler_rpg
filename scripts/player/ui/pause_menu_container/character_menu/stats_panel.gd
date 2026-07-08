@@ -7,8 +7,7 @@ func _ready() -> void:
 	stats_label.bbcode_enabled = true
 	Signals.storage_updated.connect(handle_storage_update)
 	
-	await get_tree().process_frame
-	player_stats = Globals.player(self).stats
+	player_stats = (await Globals.player()).stats
 	refresh_stats()
 
 func handle_storage_update(_items : Array[StoredItem], storage_id : String) -> void:

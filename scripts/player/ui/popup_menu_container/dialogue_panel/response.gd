@@ -12,8 +12,7 @@ func init(rd : Dictionary) -> Response:
 func _ready() -> void:
 	pressed.connect(selected)
 	update()
-	await get_tree().process_frame
-	player = Globals.player(self)
+	player = await Globals.player()
 
 func selected() -> void:
 	Signals.response_data.emit(response_data)
@@ -23,7 +22,6 @@ func update() -> void:
 	var challenge_text : String = get_challenge_text()
 	text = challenge_text + response_text
 
-#TODO
 func get_challenge_text() -> String:
 	var challenge_text : String = ""
 	var challenges : Dictionary = response_data.get("challenges", {})
