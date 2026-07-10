@@ -9,9 +9,9 @@ var state : Dictionary[String, int] = {}
 @onready var inventory : Storage = Storage.new(INVENTORY_SIZE)
 @onready var equipment : Storage = Storage.new(EQUIPMENT_SLOT_COUNT)
 @onready var stats : Statistics = Statistics.new(equipment, {
-	"suave" : 1,
-	"savvy" : 2,
-	"sharp" : 3
+	"Suave" : 1,
+	"Savvy" : 2,
+	"Sharp" : 3
 })
 
 func _ready() -> void:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bg2u01nvdvnfm"]
+[gd_scene load_steps=28 format=3 uid="uid://bg2u01nvdvnfm"]
 
 [ext_resource type="Script" uid="uid://wluv5ut4y3a8" path="res://scripts/player/player.gd" id="1_wojmw"]
 [ext_resource type="Script" uid="uid://gckrj8nm2jj7" path="res://scripts/player/body/body.gd" id="2_pkhve"]
@@ -17,7 +17,6 @@
 [ext_resource type="Script" uid="uid://yfhbuh37okix" path="res://scripts/player/ui/pause_menu_container/character_menu/split_panel/split_panel.gd" id="13_jej6c"]
 [ext_resource type="Script" uid="uid://l40xy6vg1bl1" path="res://scripts/classes/inventory_menu_controller.gd" id="14_60mlk"]
 [ext_resource type="Script" uid="uid://chqcmc85kyf2g" path="res://scripts/player/ui/pause_menu_container/character_menu/item_carrier.gd" id="15_4r5pv"]
-[ext_resource type="Shader" uid="uid://c2obkrb5m6jh8" path="res://shaders/lod_blur.gdshader" id="17_i4ail"]
 [ext_resource type="Script" uid="uid://cwrpotdekfybo" path="res://scripts/player/ui/pause_menu_container/meta_menu.gd" id="17_qfm1y"]
 [ext_resource type="Script" uid="uid://b6ihd58q1feab" path="res://scripts/player/ui/popup_menu_container/mini_inventory/mini_inventory.gd" id="18_fulsm"]
 [ext_resource type="Script" uid="uid://bf5op5r3unka2" path="res://scripts/player/ui/pause_menu_container/character_menu/stats_panel.gd" id="19_i4ail"]
@@ -34,10 +33,6 @@ bg_color = Color(0.21770102, 0.21770108, 0.21770096, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3v2ag"]
 bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_i4ail"]
-shader = ExtResource("17_i4ail")
-shader_parameter/blur_level = 0.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_60mlk"]
 bg_color = Color(0.13501218, 0.135012, 0.13501209, 1)
@@ -166,21 +161,13 @@ text = "
 fit_content = true
 horizontal_alignment = 1
 
-[node name="end_dialogue_button" type="Button" parent="ui/popup_menu_container/dialogue_panel"]
-layout_mode = 0
-offset_left = 150.0
-offset_top = 254.5
-offset_right = 350.0
-offset_bottom = 285.5
-text = "End Dialogue"
-script = ExtResource("7_3v2ag")
-
 [node name="dice_view_container" type="SubViewportContainer" parent="ui/popup_menu_container/dialogue_panel"]
 layout_mode = 0
 offset_left = 87.5
 offset_top = 100.0
 offset_right = 487.5
 offset_bottom = 238.0
+mouse_filter = 2
 
 [node name="dice_view" type="SubViewport" parent="ui/popup_menu_container/dialogue_panel/dice_view_container"]
 own_world_3d = true
@@ -190,8 +177,17 @@ render_target_update_mode = 4
 
 [node name="dice_box" parent="ui/popup_menu_container/dialogue_panel/dice_view_container/dice_view" instance=ExtResource("9_a38lo")]
 
-[node name="mini_inventory" type="Control" parent="ui/popup_menu_container"]
+[node name="end_dialogue_button" type="Button" parent="ui/popup_menu_container/dialogue_panel"]
 visible = false
+layout_mode = 0
+offset_left = 150.0
+offset_top = 254.5
+offset_right = 350.0
+offset_bottom = 285.5
+text = "End Dialogue"
+script = ExtResource("7_3v2ag")
+
+[node name="mini_inventory" type="Control" parent="ui/popup_menu_container"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -399,26 +395,7 @@ offset_right = 360.5
 offset_bottom = 86.0
 text = "Confirm"
 
-[node name="examine_menu" type="Control" parent="ui/popup_menu_container"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="ui/popup_menu_container/examine_menu"]
-material = SubResource("ShaderMaterial_i4ail")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="pause_menu_container" type="Control" parent="ui"]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

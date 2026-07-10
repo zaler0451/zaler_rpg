@@ -12,6 +12,16 @@ var first_conversation : Dictionary = {
 			"text": "I am a cube",
 			"responses": [
 				{
+					"text": "skill check",
+					"challenges": {
+						"player_stats": [
+							["Suave", gte, 5]
+						]
+					},
+					"success_line": 3,
+					"fail_line": 5
+				},
+				{
 					"text": "I don't like cubes",
 					"effects": {
 						"talkable_state": [
@@ -44,14 +54,14 @@ var first_conversation : Dictionary = {
 			"text": "Whatever have I done to you?",
 			"responses": [
 				{
-					"text": "Squares are unnatural and unholy",
+					"text": "Squares make me nauseous",
 					"effects": {
 						"talkable_state": [["opinion", "mod", -1]]
 					},
 					"next_line": 4
 				},
 				{
-					"text": "Sorry, I'm hangry",
+					"text": "Sorry, I'm in a bad mood",
 					"effects": {
 						"talkable_state": [["opinion", "mod", 1]]
 					},

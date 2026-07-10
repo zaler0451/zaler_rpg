@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://c53wob4h2ruq6"]
+[gd_scene load_steps=2 format=3 uid="uid://c53wob4h2ruq6"]
+
+[ext_resource type="Script" uid="uid://4ayo8ibciii" path="res://scripts/player/ui/popup_menu_container/dialogue_panel/response.gd" id="1_yly0d"]
 
 [node name="response" type="Button"]
 anchors_preset = 15
@@ -8,3 +10,4 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 0
 autowrap_mode = 2
+script = ExtResource("1_yly0d")

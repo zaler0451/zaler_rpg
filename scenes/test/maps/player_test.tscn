@@ -40,7 +40,7 @@ size = Vector3(0.5, 2, 2)
 
 [sub_resource type="Resource" id="Resource_ady7h"]
 script = ExtResource("5_g4v3w")
-statistic = "suave"
+statistic = "Suave"
 set_or_mod = 1
 modifier = -25
 metadata/_custom_type_script = "uid://bm8eq3yeelaak"
@@ -72,7 +72,7 @@ metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_ai7mc"]
 script = ExtResource("5_g4v3w")
-statistic = "suave"
+statistic = "Suave"
 set_or_mod = 1
 modifier = 20
 metadata/_custom_type_script = "uid://bm8eq3yeelaak"

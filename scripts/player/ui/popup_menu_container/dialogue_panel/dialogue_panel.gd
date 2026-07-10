@@ -22,6 +22,7 @@ func _ready():
 	super()
 	Signals.start_dialogue.connect(dialogue)
 	end_dialogue_button.visible = false
+	dice_view_container.visible = false
 
 func dialogue(talkable : Talkable):
 	if talkable == null: return
@@ -128,12 +129,13 @@ func saving_throw(challenges : Dictionary) -> bool:
 # Array of probabilities that represent the chance of rolling index+2 or higher on a pair of 6-sided dice
 var inv_dice_cdf : Array[float] = [1.0, 0.9722, 0.9167, 0.8333, 0.7222, 0.5833, 0.4167, 0.2778, 0.1667, 0.0833, 0.0278, 0]
 func probability_to_dice(prob : float) -> int:
-	return inv_dice_cdf.bsearch_custom(prob, func(dice_prob): return dice_prob > prob) - 1
+	return inv_dice_cdf.bsearch_custom(prob, func(dice_prob, pass_prob): return dice_prob > pass_prob) - 1
 
 func roll() -> int:
-	dice_box.reset()
 	dice_view_container.visible = true
-	var result : Array[int] = await dice_box.roll()
+	dice_box.roll()
+	var result : Array[int]
+	result.assign(await dice_box.roll_complete)
 	dice_view_container.visible = false
 	return result[0] + result[1]
 
@@ -144,7 +146,7 @@ func roll() -> int:
 # is too much visual clutter for me to stomach
 
 func check_challenges(response_data : Dictionary) -> Challenge:
-	var challenges : Dictionary = response_data.get("challenge", {})
+	var challenges : Dictionary = response_data.get("challenges", {})
 	var challenge_result : Check = check(challenges)
 	if challenge_result == Check.SUCCEED: return Challenge.SUCCEED
 	if challenge_result == Check.FAIL_PLAYER_STATS: return Challenge.FAIL_STATS
@@ -168,7 +170,9 @@ func check_state(source : Dictionary[String, int], state_checks : Array) -> bool
 		var comparator : Callable = state_check[StateIndex.OPERATOR]
 		var value : int = state_check[StateIndex.VALUE]
 		if !comparator.call(state, value):
+			print(state_check[StateIndex.STATE], str(state), comparator.get_method(), str(value), "failed")
 			return false
+		print(state_check[StateIndex.STATE], str(state), comparator.get_method(), str(value), "passed")
 	return true
 
 func check_player_items(checks : Array) -> bool:
