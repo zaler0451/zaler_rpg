@@ -1,7 +1,8 @@
-[gd_scene load_steps=16 format=3 uid="uid://5neibgtpf17m"]
+[gd_scene load_steps=18 format=3 uid="uid://5neibgtpf17m"]
 
 [ext_resource type="ArrayMesh" uid="uid://blfpobnmuktmy" path="res://assets/models/dice.res" id="1_ot0ds"]
 [ext_resource type="Script" uid="uid://bd7ibxw553aft" path="res://scripts/player/ui/popup_menu_container/dialogue_panel/dice_box/dice_box.gd" id="1_rnvnq"]
+[ext_resource type="Script" uid="uid://ba7magfvtivtu" path="res://scripts/player/ui/popup_menu_container/dialogue_panel/dice_box/box_interior.gd" id="2_4bl8t"]
 [ext_resource type="Script" uid="uid://dmqsylncy0utj" path="res://scripts/player/ui/popup_menu_container/dialogue_panel/dice_box/die.gd" id="2_pguqr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rnvnq"]
@@ -32,6 +33,9 @@ size = Vector2(1, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4bl8t"]
 size = Vector3(2, 0.5, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o8ag4"]
+size = Vector3(2.7, 0.8, 3.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mg5ex"]
 size = Vector3(0.2, 0.2, 0.2)
@@ -121,6 +125,13 @@ mesh = SubResource("PlaneMesh_pguqr")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="box/wall_w"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_4bl8t")
+
+[node name="box_interior" type="Area3D" parent="box"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2, 0)
+script = ExtResource("2_4bl8t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="box/box_interior"]
+shape = SubResource("BoxShape3D_o8ag4")
 
 [node name="dice" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)

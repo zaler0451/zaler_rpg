@@ -17,6 +17,7 @@ signal roll_complete
 func _ready() -> void:
 	die_1.return_signal.connect(handle_die_return.bind(DieID._1))
 	die_2.return_signal.connect(handle_die_return.bind(DieID._2))
+	Signals.die_escaped.connect(handle_die_escape)
 
 func reset() -> void:
 	die_1.safe_set_position(die_1_default)
@@ -38,3 +39,7 @@ func handle_die_return(face : int, die : DieID) -> void:
 	if die_return_count >= 2:
 		die_return_count = 0
 		roll_complete.emit([die_1_result, die_2_result])
+
+func handle_die_escape(die : Die) -> void:
+	print("die escape recovered")
+	die.safe_set_position(Vector3(0.0, 3.0, 0.0))

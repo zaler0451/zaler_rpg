@@ -129,7 +129,7 @@ func saving_throw(challenges : Dictionary) -> bool:
 # Array of probabilities that represent the chance of rolling index+2 or higher on a pair of 6-sided dice
 var inv_dice_cdf : Array[float] = [1.0, 0.9722, 0.9167, 0.8333, 0.7222, 0.5833, 0.4167, 0.2778, 0.1667, 0.0833, 0.0278, 0]
 func probability_to_dice(prob : float) -> int:
-	return inv_dice_cdf.bsearch_custom(prob, func(dice_prob, pass_prob): return dice_prob > pass_prob) - 1
+	return inv_dice_cdf.bsearch_custom(prob, func(dice_prob, pass_prob): return dice_prob > pass_prob) + 1 # +2 to convert index to dice, -1 to round down rather than up
 
 func roll() -> int:
 	dice_view_container.visible = true
