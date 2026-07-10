@@ -10,7 +10,7 @@ extends ExclusiveMenu
 
 enum Check {SUCCEED, FAIL_NPC_STATE, FAIL_PLAYER_STATE, FAIL_PLAYER_STATS, FAIL_PLAYER_ITEM}
 enum Challenge {SUCCEED, FAIL, FAIL_STATS}
-enum StateIndex {STATE, OPERATOR, VALUE}
+enum CheckIndex {STATE, OPERATOR, VALUE}
 
 var conversation : Dictionary
 var conversations : Array[Dictionary]
@@ -115,8 +115,8 @@ func saving_throw(challenges : Dictionary) -> bool:
 	var player_stats : Dictionary = player.stats.base_stats
 	for challenge : Array in stats_challenges:
 		
-		var challenge_value : int = challenge[StateIndex.VALUE]
-		var stat_value : int = player_stats[challenge[StateIndex.STATE]]
+		var challenge_value : int = challenge[CheckIndex.VALUE]
+		var stat_value : int = player_stats[challenge[CheckIndex.STATE]]
 		if stat_value >= challenge_value: continue
 		
 		var success_probability : float = float(stat_value) / float(challenge_value)
@@ -147,32 +147,39 @@ func roll() -> int:
 
 func check_challenges(response_data : Dictionary) -> Challenge:
 	var challenges : Dictionary = response_data.get("challenges", {})
-	var challenge_result : Check = check(challenges)
+	var challenge_result : Check = check_all(challenges)
 	if challenge_result == Check.SUCCEED: return Challenge.SUCCEED
 	if challenge_result == Check.FAIL_PLAYER_STATS: return Challenge.FAIL_STATS
 	else: return Challenge.FAIL
 
 func check_conditions(response_data : Dictionary) -> bool:
 	var conditions : Dictionary = response_data.get("conditions", {})
-	if check(conditions) == Check.SUCCEED: return true
+	if check_all(conditions) == Check.SUCCEED: return true
 	else: return false
 
-func check(dict : Dictionary) -> Check:
+func check_all(dict : Dictionary) -> Check:
 	if !check_state(partner.state, dict.get("talkable_state", [])): return Check.FAIL_NPC_STATE
 	if !check_state(player.state, dict.get("player_state", [])): return Check.FAIL_PLAYER_STATE
-	if !check_state(player.stats.base_stats, dict.get("player_stats", [])): return Check.FAIL_PLAYER_STATS
+	if !check_statistics(player.stats, dict.get("player_stats", [])): return Check.FAIL_PLAYER_STATS
 	if !check_player_items(dict.get("player_items", [])): return Check.FAIL_PLAYER_ITEM
 	return Check.SUCCEED
 
 func check_state(source : Dictionary[String, int], state_checks : Array) -> bool:
 	for state_check : Array in state_checks:
-		var state : int = source[state_check[StateIndex.STATE]]
-		var comparator : Callable = state_check[StateIndex.OPERATOR]
-		var value : int = state_check[StateIndex.VALUE]
-		if !comparator.call(state, value):
-			print(state_check[StateIndex.STATE], str(state), comparator.get_method(), str(value), "failed")
+		if !apply_check(state_check, source[state_check[CheckIndex.STATE]]):
 			return false
-		print(state_check[StateIndex.STATE], str(state), comparator.get_method(), str(value), "passed")
+	return true
+
+func check_statistics(stats : Statistics, stat_checks : Array) -> bool:
+	for stat_check : Array in stat_checks:
+		if !apply_check(stat_check, stats.get_effective_stat(stat_check[CheckIndex.STATE])):
+			return false
+	return true
+
+func apply_check(check : Array, to_check : int) -> bool:
+	var comparator : Callable = check[CheckIndex.OPERATOR]
+	var value : int = check[CheckIndex.VALUE]
+	if !comparator.call(to_check, value): return false
 	return true
 
 func check_player_items(checks : Array) -> bool:
@@ -197,9 +204,9 @@ func apply_effects(dict : Dictionary) -> void:
 
 func apply_state_effect(target : Dictionary[String, int], effects : Array) -> void:
 	for effect : Array in effects:
-		var state : String = effect[StateIndex.STATE]
-		var operator : String = effect[StateIndex.OPERATOR]
-		var value : int = effect[StateIndex.VALUE]
+		var state : String = effect[CheckIndex.STATE]
+		var operator : String = effect[CheckIndex.OPERATOR]
+		var value : int = effect[CheckIndex.VALUE]
 		if operator == "set":
 			target[state] = value
 		if operator == "mod":

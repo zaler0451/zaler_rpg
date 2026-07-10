@@ -30,7 +30,7 @@ func get_challenge_text() -> String:
 	for stat_challenge : Array in challenges.get("player_stats", []):
 		var stat : String = stat_challenge[StatIndex.STAT]
 		var target_value : String = str(stat_challenge[StatIndex.VALUE])
-		var player_value : String = str(player.stats.base_stats[stat])
+		var player_value : String = str(player.stats.get_effective_stat(stat))
 		challenge_text += " [" + stat + " " + player_value + "/" + target_value + "] "
 	for item_challenge : StoredItem in challenges.get("player_items", []):
 		var target_item_name : String = item_challenge.display_name
