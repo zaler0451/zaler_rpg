@@ -61,4 +61,5 @@ void vertex() {
 void fragment() {
 	ALBEDO = mix(vec3(0.2, 0.3, 1), vec3(0.7, 0.8, 1.0), height*2.0);
 	METALLIC = 1.0;
+	ROUGHNESS = 0.4;
 }
