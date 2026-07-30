@@ -3,9 +3,9 @@ extends CharacterBody3D
 # includes code from stock controller and https://www.youtube.com/watch?v=fAVetlIROXM
 
 const LOOK_NORMALIZE = 0.01
-const MOVE_SPEED = 3
-const LOOK_SPEED = 5
-const JUMP_VELOCITY = 4.5
+const MOVE_SPEED = 4
+const LOOK_SPEED = 8
+const JUMP_VELOCITY = 4
 
 @onready var collision : CollisionShape3D = $CollisionShape3D
 @onready var mesh : MeshInstance3D = $MeshInstance3D

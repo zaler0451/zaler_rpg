@@ -33,7 +33,7 @@ func serialize() -> Dictionary:
 	}
 
 func deserialize(data : Dictionary) -> void:
-	state = data["state"]
+	state.assign(data["state"])
 	body.deserialize(data["body"])
 	inventory.deserialize(data["inventory"])
 	equipment.deserialize(data["equipment"])

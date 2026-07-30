@@ -12,7 +12,7 @@ var first_conversation : Dictionary = {
 			"text": "I am a cube",
 			"responses": [
 				{
-					"text": "skill check",
+					"text": "player stat skill check",
 					"challenges": {
 						"player_stats": [
 							["Suave", gte, 5]

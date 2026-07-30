@@ -23,10 +23,10 @@
 [ext_resource type="Script" uid="uid://cbmlyrq2q7gc8" path="res://scripts/player/ui/pause_menu_container/save_menu/save_menu.gd" id="20_60mlk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2i740"]
-radius = 0.25
-height = 1.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_n04od"]
+radius = 1.0
+height = 4.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ur7pv"]
 bg_color = Color(0.21770102, 0.21770108, 0.21770096, 1)
@@ -51,16 +51,16 @@ script = ExtResource("1_wojmw")
 script = ExtResource("2_pkhve")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_2i740")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="body"]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.5, 0)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_n04od")
 skeleton = NodePath("../..")
 
 [node name="Camera3D" type="Camera3D" parent="body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 current = true
 script = ExtResource("7_sbdny")
 
@@ -72,6 +72,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_oprun")
+
+[node name="reticle_container" type="CenterContainer" parent="ui"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="reticle" type="ColorRect" parent="ui/reticle_container"]
+custom_minimum_size = Vector2(2, 2)
+layout_mode = 2
+color = Color(1, 1, 1, 0.49019608)
 
 [node name="interact_tooltip" type="Label" parent="ui"]
 layout_mode = 1
