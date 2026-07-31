@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Resource_j3oq0"]
 script = ExtResource("3_vqe1i")
-display_name = "helmet"
+display_name = "Helmet"
 scene = "helmet"
 amount = 1
 icon = ExtResource("2_vqe1i")

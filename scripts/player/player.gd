@@ -20,8 +20,8 @@ func _ready() -> void:
 	equipment.storage_id = "player_equipment"
 	Signals.storage_slot_updated.connect(equipment.update_index)
 
-func get_item_amount(target_item : StoredItem) -> int:
-	return inventory.how_many(target_item) + equipment.how_many(target_item)
+func get_item_amount(type : String) -> int:
+	return inventory.how_many(type) + equipment.how_many(type)
 
 func serialize() -> Dictionary:
 	return {

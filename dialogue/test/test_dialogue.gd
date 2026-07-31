@@ -12,14 +12,24 @@ var first_conversation : Dictionary = {
 			"text": "I am a cube",
 			"responses": [
 				{
-					"text": "player stat skill check",
+					"text": "Player skill check",
 					"challenges": {
 						"player_stats": [
 							["Suave", gte, 5]
 						]
 					},
-					"success_line": 3,
-					"fail_line": 5
+					"success_line": 6,
+					"fail_line": 7
+				},
+				{
+					"text": "Player item check",
+					"challenges": {
+						"player_items": [
+							["hat of hotness", 1]
+						]
+					},
+					"success_line": 6,
+					"fail_line": 7
 				},
 				{
 					"text": "I don't like cubes",
@@ -80,6 +90,12 @@ var first_conversation : Dictionary = {
 		},
 		5: {
 			"text": "That's okay",
+		},
+		6: {
+			"text": "Check succeeded"
+		},
+		7: {
+			"text": "Check failed"
 		}
 	},
 	"next_conversation": 1

@@ -60,6 +60,7 @@ amount = 1
 icon = ExtResource("10_g4v3w")
 tags = Array[String](["head_equip"])
 components = Array[ExtResource("4_3ca6b")]([SubResource("Resource_4i5w1")])
+type = "hat of super ugly"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_no5na"]
@@ -70,6 +71,7 @@ amount = 1
 icon = ExtResource("10_g4v3w")
 tags = Array[String](["lfoot_equip"])
 components = Array[ExtResource("4_3ca6b")]([SubResource("Resource_4i5w1")])
+type = "left shoe of super ugly"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_ai7mc"]
@@ -92,6 +94,7 @@ amount = 1
 icon = ExtResource("10_g4v3w")
 tags = Array[String](["head_equip"])
 components = Array[ExtResource("4_3ca6b")]([SubResource("Resource_lrx4q")])
+type = "hat of hotness"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_3ca6b"]
@@ -100,6 +103,7 @@ display_name = "test_pickup_1"
 scene = "test_pickup"
 amount = 1
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_1"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_tslof"]
@@ -108,6 +112,7 @@ display_name = "test_pickup_1"
 scene = "test_pickup"
 amount = 1
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_1"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_g4v3w"]
@@ -116,6 +121,7 @@ display_name = "test_pickup_2"
 scene = "test_pickup"
 amount = 2
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_2"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_gd4c3"]
@@ -124,6 +130,7 @@ display_name = "test_pickup_2"
 scene = "test_pickup"
 amount = 2
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_2"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_qgy8m"]
@@ -132,6 +139,7 @@ display_name = "test_pickup_3"
 scene = "test_pickup"
 amount = 3
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_3"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_1dbg8"]
@@ -140,6 +148,7 @@ display_name = "test_pickup_3"
 scene = "test_pickup"
 amount = 3
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_3"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_261f0"]
@@ -148,6 +157,7 @@ display_name = "test_pickup_4"
 scene = "test_pickup"
 amount = 4
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_4"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_a05mc"]
@@ -156,6 +166,7 @@ display_name = "test_pickup_4"
 scene = "test_pickup"
 amount = 4
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_4"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_8yhpw"]
@@ -164,6 +175,7 @@ display_name = "test_pickup_5"
 scene = "test_pickup"
 amount = 5
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_5"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_lvqf0"]
@@ -172,6 +184,7 @@ display_name = "test_pickup_5"
 scene = "test_pickup"
 amount = 5
 icon = ExtResource("9_gd4c3")
+type = "test_pickup_5"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_2jcr6"]

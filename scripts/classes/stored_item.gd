@@ -7,10 +7,13 @@ class_name StoredItem extends Resource
 @export var icon : Texture2D
 @export var tags : Array[String]
 @export var components : Array[Component]
+@export var type : String
 
 static func from_path(path : String, instance_amount : int = 0) -> StoredItem:
-	var item : PackedScene = load(path)
-	if item && item.instantiate() is Pickup:
+	var packed_item : PackedScene = load(path)
+	if !packed_item: return null
+	var item = packed_item.instantiate()
+	if item is Pickup:
 		var stored_item : StoredItem = item.stored_item.copy()
 		item.queue_free()
 		stored_item.amount = instance_amount
@@ -18,27 +21,28 @@ static func from_path(path : String, instance_amount : int = 0) -> StoredItem:
 	else:
 		return null
 
-func _init(d: String = "", s: String = "", a: int = 0, m : int = 0, i : Texture2D = null, t : Array = [], c : Array = []) -> void:
+func _init(d: String = "", s: String = "", a: int = 0, m : int = 0, i : Texture2D = null, tag : Array = [], com : Array = [], typ : String = "") -> void:
 	display_name = d
 	scene = s
 	amount = a
 	max_amount = m
 	icon = i
-	tags.assign(t)
-	components.assign(c)
+	tags.assign(tag)
+	components.assign(com)
+	type = typ
+
+func set_amount(new_amount : int) -> StoredItem:
+	amount = new_amount
+	return self
 
 func copy() -> StoredItem:
-	return StoredItem.new(display_name, scene, amount, max_amount, icon, tags, components)
+	return StoredItem.new(display_name, scene, amount, max_amount, icon, tags, components, type)
 
 func is_same_type_as(item : StoredItem) -> bool:
-	return  (
-			 display_name == item.display_name and 
-			 scene == item.scene and
-			 max_amount == item.max_amount and
-			 icon == item.icon and 
-			 tags == item.tags and
-			 components == item.components
-			)
+	return type and type == item.type
+
+func is_type(other_type : String) -> bool:
+	return type and type == other_type
 
 func has_component(component_name : String) -> bool:
 	for component in components:
@@ -63,7 +67,8 @@ func serialize() -> Dictionary:
 		"max_amount" : max_amount,
 		"icon" : icon.resource_path,
 		"tags" : tags,
-		"components" : component_data
+		"components" : component_data,
+		"type" : type
 	}
 
 static func deserialize(data : Dictionary) -> StoredItem:
@@ -79,5 +84,6 @@ static func deserialize(data : Dictionary) -> StoredItem:
 		data["max_amount"],
 		load(data["icon"]),
 		data["tags"],
-		restored_components as Array[Component]
+		restored_components as Array[Component],
+		data["type"]
 	)

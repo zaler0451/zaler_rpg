@@ -10,13 +10,17 @@ extends ExclusiveMenu
 
 enum Check {SUCCEED, FAIL_NPC_STATE, FAIL_PLAYER_STATE, FAIL_PLAYER_STATS, FAIL_PLAYER_ITEM}
 enum Challenge {SUCCEED, FAIL, FAIL_STATS}
-enum CheckIndex {STATE, OPERATOR, VALUE}
+enum StateCheckIndex {STATE, OPERATOR, VALUE}
+enum ItemCheckIndex {TYPE, AMOUNT}
+enum ItemEffectIndex {ADD_OR_REMOVE, TYPE, AMOUNT, ITEM = 1}
 
 var conversation : Dictionary
 var conversations : Array[Dictionary]
 var partner : Talkable
 
 const END : int = -1
+const ADD : int = 0
+const REMOVE : int = 1
 
 func _ready():
 	super()
@@ -115,8 +119,8 @@ func saving_throw(challenges : Dictionary) -> bool:
 	var player_stats : Dictionary = player.stats.base_stats
 	for challenge : Array in stats_challenges:
 		
-		var challenge_value : int = challenge[CheckIndex.VALUE]
-		var stat_value : int = player_stats[challenge[CheckIndex.STATE]]
+		var challenge_value : int = challenge[StateCheckIndex.VALUE]
+		var stat_value : int = player_stats[challenge[StateCheckIndex.STATE]]
 		if stat_value >= challenge_value: continue
 		
 		var success_probability : float = float(stat_value) / float(challenge_value)
@@ -140,8 +144,14 @@ func roll() -> int:
 	return result[0] + result[1]
 
 
-# state challenges/conditions/effects are an array of arrays with format [state, comparator/operator, value]
-# item challenges/conditions/effects are arrays of StoredItems
+# a "condition" is a check that occurs before a conversation/line/response, and silently skips or hides it on failure
+# a "challenge" is a check that occurs after a response is selected, and directs the player to one of two lines based on success or failure
+# an "effect" is a change to game state that occurs as a result of a conversation/line being displayed, or a response being selected
+
+# state challenges/conditions/effects are arrays with the format [state, comparator/operator, value]
+# item challenges/conditions are arrays with the format [item_type, amount]
+# item effects are arrays with the format [ADD, StoredItem] or [REMOVE, item_type, amount]
+
 # explicit array/dict typing causes type mismatch errors that can only be solved with assign(), which
 # is too much visual clutter for me to stomach
 
@@ -166,19 +176,19 @@ func check_all(dict : Dictionary) -> Check:
 
 func check_state(source : Dictionary[String, int], state_checks : Array) -> bool:
 	for state_check : Array in state_checks:
-		if !apply_check(state_check, source[state_check[CheckIndex.STATE]]):
+		if !apply_check(state_check, source[state_check[StateCheckIndex.STATE]]):
 			return false
 	return true
 
 func check_statistics(stats : Statistics, stat_checks : Array) -> bool:
 	for stat_check : Array in stat_checks:
-		if !apply_check(stat_check, stats.get_effective_stat(stat_check[CheckIndex.STATE])):
+		if !apply_check(stat_check, stats.get_effective_stat(stat_check[StateCheckIndex.STATE])):
 			return false
 	return true
 
 func apply_check(check : Array, to_check : int) -> bool:
-	var comparator : Callable = check[CheckIndex.OPERATOR]
-	var value : int = check[CheckIndex.VALUE]
+	var comparator : Callable = check[StateCheckIndex.OPERATOR]
+	var value : int = check[StateCheckIndex.VALUE]
 	if !comparator.call(to_check, value): return false
 	return true
 
@@ -190,8 +200,10 @@ func check_player_items(checks : Array) -> bool:
 	return true
 
 func check_items(source : Storage, item_checks : Array) -> bool:
-	for item : StoredItem in item_checks:
-		if !source.has_item(item): return false
+	for check : Array in item_checks:
+		var type : String = check[ItemCheckIndex.TYPE]
+		var amount : int = check[ItemCheckIndex.AMOUNT]
+		if !source.has_item(type, amount): return false
 	return true
 
 
@@ -204,9 +216,9 @@ func apply_effects(dict : Dictionary) -> void:
 
 func apply_state_effect(target : Dictionary[String, int], effects : Array) -> void:
 	for effect : Array in effects:
-		var state : String = effect[CheckIndex.STATE]
-		var operator : String = effect[CheckIndex.OPERATOR]
-		var value : int = effect[CheckIndex.VALUE]
+		var state : String = effect[StateCheckIndex.STATE]
+		var operator : String = effect[StateCheckIndex.OPERATOR]
+		var value : int = effect[StateCheckIndex.VALUE]
 		if operator == "set":
 			target[state] = value
 		if operator == "mod":
@@ -214,14 +226,17 @@ func apply_state_effect(target : Dictionary[String, int], effects : Array) -> vo
 			target[state] = cur_value + value
 
 func apply_player_item_effects(item_effects : Array) -> void:
-	for item_effect : StoredItem in item_effects:
-		if apply_item_effect(player.inventory, item_effect): continue
-		if item_effect.amount >= 0: continue
-		apply_item_effect(player.equipment, item_effect)
+	for item_effect : Array in item_effects:
+		if apply_item_effect(player.inventory, item_effect): return
+		if item_effect[ItemEffectIndex.ADD_OR_REMOVE] == REMOVE:
+			apply_item_effect(player.equipment, item_effect)
 
-func apply_item_effect(source : Storage, item_effect : StoredItem) -> bool:
-	if item_effect.amount >= 0:
-		return source.add_item(item_effect)
+func apply_item_effect(source : Storage, item_effect : Array) -> bool:
+	var add_or_remove : int = item_effect[ItemEffectIndex.ADD_OR_REMOVE]
+	if add_or_remove == ADD:
+		var item : StoredItem = item_effect[ItemEffectIndex.ITEM]
+		return source.add_item(item)
 	else:
-		item_effect.amount = abs(item_effect.amount)
-		return source.take_item(item_effect)
+		var type : String = item_effect[ItemEffectIndex.TYPE]
+		var amount : int = item_effect[ItemEffectIndex.AMOUNT]
+		return source.take_item(type, amount)
