@@ -12,7 +12,7 @@ enum Check {SUCCEED, FAIL_NPC_STATE, FAIL_PLAYER_STATE, FAIL_PLAYER_STATS, FAIL_
 enum Challenge {SUCCEED, FAIL, FAIL_STATS}
 enum StateCheckIndex {STATE, OPERATOR, VALUE}
 enum ItemCheckIndex {TYPE, AMOUNT}
-enum ItemEffectIndex {ADD_OR_REMOVE, TYPE, AMOUNT, ITEM = 1}
+enum ItemEffectIndex {ADD_OR_REMOVE, TYPE, AMOUNT, PATH = 1}
 
 var conversation : Dictionary
 var conversations : Array[Dictionary]
@@ -150,7 +150,7 @@ func roll() -> int:
 
 # state challenges/conditions/effects are arrays with the format [state, comparator/operator, value]
 # item challenges/conditions are arrays with the format [item_type, amount]
-# item effects are arrays with the format [ADD, StoredItem] or [REMOVE, item_type, amount]
+# item effects are arrays with the format [ADD, scene_path, amount] or [REMOVE, item_type, amount]
 
 # explicit array/dict typing causes type mismatch errors that can only be solved with assign(), which
 # is too much visual clutter for me to stomach
@@ -234,7 +234,12 @@ func apply_player_item_effects(item_effects : Array) -> void:
 func apply_item_effect(source : Storage, item_effect : Array) -> bool:
 	var add_or_remove : int = item_effect[ItemEffectIndex.ADD_OR_REMOVE]
 	if add_or_remove == ADD:
-		var item : StoredItem = item_effect[ItemEffectIndex.ITEM]
+		var item_path : String = item_effect[ItemEffectIndex.PATH]
+		var item_amount : int = item_effect[ItemEffectIndex.AMOUNT]
+		var packed_item : PackedScene = load(item_path)
+		var pickup : Pickup = packed_item.instantiate()
+		var item : StoredItem = pickup.stored_item.copy().set_amount(item_amount)
+		pickup.queue_free()
 		return source.add_item(item)
 	else:
 		var type : String = item_effect[ItemEffectIndex.TYPE]

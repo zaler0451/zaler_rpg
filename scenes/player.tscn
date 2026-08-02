@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://bg2u01nvdvnfm"]
+[gd_scene load_steps=29 format=3 uid="uid://bg2u01nvdvnfm"]
 
 [ext_resource type="Script" uid="uid://wluv5ut4y3a8" path="res://scripts/player/player.gd" id="1_wojmw"]
 [ext_resource type="Script" uid="uid://gckrj8nm2jj7" path="res://scripts/player/body/body.gd" id="2_pkhve"]
@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://b6ihd58q1feab" path="res://scripts/player/ui/popup_menu_container/mini_inventory/mini_inventory.gd" id="18_fulsm"]
 [ext_resource type="Script" uid="uid://bf5op5r3unka2" path="res://scripts/player/ui/pause_menu_container/character_menu/stats_panel.gd" id="19_i4ail"]
 [ext_resource type="Script" uid="uid://cbmlyrq2q7gc8" path="res://scripts/player/ui/pause_menu_container/save_menu/save_menu.gd" id="20_60mlk"]
+[ext_resource type="Script" uid="uid://ujfjmi8iw38k" path="res://scripts/player/ui/item_tooltip.gd" id="22_a38lo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2i740"]
 
@@ -883,6 +884,27 @@ offset_bottom = 282.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Load"
+
+[node name="item_tooltip" type="PanelContainer" parent="ui"]
+layout_mode = 0
+offset_right = 1.0
+mouse_filter = 2
+script = ExtResource("22_a38lo")
+
+[node name="item_tooltip_margin" type="MarginContainer" parent="ui/item_tooltip"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="item_tooltip_text" type="RichTextLabel" parent="ui/item_tooltip/item_tooltip_margin"]
+layout_mode = 2
+text = "test text test text
+test
+test"
+fit_content = true
+autowrap_mode = 0
 
 [connection signal="gui_input" from="ui/popup_menu_container/mini_inventory/drop_field" to="ui/popup_menu_container/mini_inventory/drop_field" method="_on_gui_input"]
 [connection signal="gui_input" from="ui/pause_menu_container/char_menu/drop_field" to="ui/pause_menu_container/char_menu/drop_field" method="_on_gui_input"]
