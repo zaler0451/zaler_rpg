@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://bpybirterv6w7"]
 
 [ext_resource type="Script" uid="uid://bsewd3f1orph4" path="res://scripts/classes/talkable.gd" id="1_qe1gv"]
-[ext_resource type="Resource" uid="uid://dyu2h822lyxc1" path="res://dialogue/test/test_dialogue.tres" id="2_jx3y3"]
+[ext_resource type="Resource" uid="uid://dyu2h822lyxc1" path="res://dialogue/test/greg_dialogue.tres" id="2_jx3y3"]
 [ext_resource type="Texture2D" uid="uid://8gtl2hm5iyvu" path="res://assets/textures/placeholder/portraits/greg.png" id="3_6nsvy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ry276"]

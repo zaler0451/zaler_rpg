@@ -63,7 +63,7 @@ func take_item(type : String, amount : int) -> bool:
 	var amount_taken : int = 0
 	for i in range(items.size()):
 		var storage_item : StoredItem = items[i]
-		if !storage_item.is_type(type): continue
+		if !storage_item or !storage_item.is_type(type): continue
 		
 		var amount_to_take : int = amount - amount_taken
 		if amount_to_take >= storage_item.amount:

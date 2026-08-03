@@ -47,6 +47,7 @@ func make_save(save_name : String = "") -> void:
 
 func generate_dir_path() -> String:
 	var save_dirs : Array[String] = get_save_dir_paths()
+	save_dirs.erase(base_dir_path + "Quicksave")
 	save_dirs.sort()
 	if save_dirs:
 		var save_number_string : String = save_dirs[-1].rsplit(" ")[-1]

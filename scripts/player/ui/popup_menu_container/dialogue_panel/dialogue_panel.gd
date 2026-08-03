@@ -43,8 +43,8 @@ func dialogue(talkable : Talkable):
 		display_name.text = partner.display_name
 		
 		while true:
-			await display_conversation()
 			apply_effects(conversation)
+			await display_conversation()
 			conversation = next_valid_conversation()
 			if !conversation: break
 		
@@ -54,6 +54,7 @@ func display_conversation() -> void:
 	var lines : Dictionary = conversation["lines"]
 	var line : Dictionary = lines[0]
 	while true:
+		#TODO: possible race condition between display_responses and await?
 		if !display_line(line):
 			line = lines[line.get("next_line")]
 			continue
@@ -69,9 +70,9 @@ func display_conversation() -> void:
 
 func display_line(line : Dictionary) -> bool:
 	if !check_conditions(line): return false
+	apply_effects(line)
 	display_responses(line)
 	text.text = line["text"]
-	apply_effects(line)
 	visible = true
 	return true
 
@@ -84,7 +85,7 @@ func display_responses(line : Dictionary) -> void:
 		response_list.assign(raw_responses)
 		response_list = response_list.filter(func(response): return check_conditions(response))
 		responses.generate(response_list)
-	elif !next_valid_conversation():
+	elif !next_valid_conversation() && next_line == END:
 		responses.add("End Dialogue", next_line)
 	else:
 		responses.add("Next", next_line)
@@ -176,7 +177,7 @@ func check_all(dict : Dictionary) -> Check:
 
 func check_state(source : Dictionary[String, int], state_checks : Array) -> bool:
 	for state_check : Array in state_checks:
-		if !apply_check(state_check, source[state_check[StateCheckIndex.STATE]]):
+		if !apply_check(state_check, source.get(state_check[StateCheckIndex.STATE], 0)):
 			return false
 	return true
 
@@ -222,7 +223,7 @@ func apply_state_effect(target : Dictionary[String, int], effects : Array) -> vo
 		if operator == "set":
 			target[state] = value
 		if operator == "mod":
-			var cur_value : int = target[state]
+			var cur_value : int = target.get(state, 0)
 			target[state] = cur_value + value
 
 func apply_player_item_effects(item_effects : Array) -> void:

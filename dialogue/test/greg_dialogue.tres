@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://dyu2h822lyxc1"]
 
-[ext_resource type="Script" uid="uid://cir3pln8p35tu" path="res://dialogue/test/test_dialogue.gd" id="1_kxdck"]
+[ext_resource type="Script" uid="uid://cir3pln8p35tu" path="res://dialogue/test/greg_dialogue.gd" id="1_kxdck"]
 
 [resource]
 script = ExtResource("1_kxdck")

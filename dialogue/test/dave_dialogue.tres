@@ -1,0 +1,6 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bxfifeqjukswk"]
+
+[ext_resource type="Script" uid="uid://csw6seifxm5ov" path="res://dialogue/test/dave_dialogue.gd" id="1_t56cc"]
+
+[resource]
+script = ExtResource("1_t56cc")

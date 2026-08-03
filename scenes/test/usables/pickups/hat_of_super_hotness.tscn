@@ -1,0 +1,54 @@
+[gd_scene load_steps=13 format=3 uid="uid://dibexvvc1r1v7"]
+
+[ext_resource type="Script" uid="uid://dgqrxcu74v4po" path="res://scripts/classes/test/test_pickup.gd" id="1_vs5fs"]
+[ext_resource type="Script" uid="uid://bvcc3sr0scxpw" path="res://scripts/classes/abstract/component.gd" id="2_ohpv5"]
+[ext_resource type="Script" uid="uid://bm8eq3yeelaak" path="res://scripts/classes/stat_modifier.gd" id="3_pj42r"]
+[ext_resource type="Script" uid="uid://cvfhg8hbrxjlf" path="res://scripts/classes/stat_modifier_component.gd" id="4_wytu2"]
+[ext_resource type="Texture2D" uid="uid://rs82w5icbsxq" path="res://assets/textures/placeholder/testTexture.png" id="5_8hmsu"]
+[ext_resource type="Script" uid="uid://dhwturby24fd3" path="res://scripts/classes/stored_item.gd" id="6_7xk6v"]
+
+[sub_resource type="Resource" id="Resource_ai7mc"]
+script = ExtResource("3_pj42r")
+statistic = "Suave"
+set_or_mod = 1
+modifier = 20
+metadata/_custom_type_script = "uid://bm8eq3yeelaak"
+
+[sub_resource type="Resource" id="Resource_lrx4q"]
+script = ExtResource("4_wytu2")
+modifiers = Array[ExtResource("3_pj42r")]([SubResource("Resource_ai7mc")])
+metadata/_custom_type_script = "uid://cvfhg8hbrxjlf"
+
+[sub_resource type="Resource" id="Resource_vs5fs"]
+script = ExtResource("6_7xk6v")
+display_name = "Hat of Super Hotness"
+scene = "hat_of_super_hotness"
+amount = 1
+icon = ExtResource("5_8hmsu")
+tags = Array[String](["head_equip"])
+components = Array[ExtResource("2_ohpv5")]([SubResource("Resource_lrx4q")])
+type = "Hat of Super Hotness"
+metadata/_custom_type_script = "uid://dhwturby24fd3"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ppcvo"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jrcg6"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sv8d8"]
+albedo_texture = ExtResource("5_8hmsu")
+uv1_scale = Vector3(3, 2, 1)
+
+[node name="helmet4" type="RigidBody3D"]
+mass = 0.01
+script = ExtResource("1_vs5fs")
+stored_item = SubResource("Resource_vs5fs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_ppcvo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_jrcg6")
+surface_material_override/0 = SubResource("StandardMaterial3D_sv8d8")

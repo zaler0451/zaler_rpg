@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3 uid="uid://b7wc4no60kxry"]
+[gd_scene load_steps=52 format=3 uid="uid://b7wc4no60kxry"]
 
 [ext_resource type="PackedScene" uid="uid://bg2u01nvdvnfm" path="res://scenes/player.tscn" id="1_g4v3w"]
 [ext_resource type="PackedScene" uid="uid://bktwo0udjdymy" path="res://scenes/maps/area_1.tscn" id="2_qgy8m"]
@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://rs82w5icbsxq" path="res://assets/textures/placeholder/testTexture.png" id="10_g4v3w"]
 [ext_resource type="Script" uid="uid://owif6kns5u6p" path="res://scripts/classes/storage.gd" id="11_gd4c3"]
 [ext_resource type="Material" uid="uid://buordym37stfj" path="res://materials/testMaterial.tres" id="15_f42k5"]
+[ext_resource type="Resource" uid="uid://bxfifeqjukswk" path="res://dialogue/test/dave_dialogue.tres" id="15_qgy8m"]
+[ext_resource type="Texture2D" uid="uid://bfjc6ql8bdxf3" path="res://assets/textures/placeholder/portraits/dave.png" id="16_1dbg8"]
 [ext_resource type="Shader" uid="uid://diy31w810hxka" path="res://shaders/gerstner.gdshader" id="16_gd4c3"]
 [ext_resource type="Texture2D" uid="uid://d32k27tpd34rb" path="res://assets/textures/skybox_4096_perlin.png" id="17_6kjhn"]
 
@@ -54,31 +56,31 @@ metadata/_custom_type_script = "uid://cvfhg8hbrxjlf"
 
 [sub_resource type="Resource" id="Resource_f42k5"]
 script = ExtResource("9_tslof")
-display_name = "hat of super ugly"
+display_name = "Hat of Super Ugly"
 scene = "helmet"
 amount = 1
 icon = ExtResource("10_g4v3w")
 tags = Array[String](["head_equip"])
 components = Array[ExtResource("4_3ca6b")]([SubResource("Resource_4i5w1")])
-type = "hat of super ugly"
+type = "Hat of Super Ugly"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_no5na"]
 script = ExtResource("9_tslof")
-display_name = "left shoe of super ugly"
+display_name = "Left Shoe of Super Ugly"
 scene = "helmet"
 amount = 1
 icon = ExtResource("10_g4v3w")
 tags = Array[String](["lfoot_equip"])
 components = Array[ExtResource("4_3ca6b")]([SubResource("Resource_4i5w1")])
-type = "left shoe of super ugly"
+type = "Left Shoe of Super Ugly"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_ai7mc"]
 script = ExtResource("5_g4v3w")
 statistic = "Suave"
 set_or_mod = 1
-modifier = 20
+modifier = 5
 metadata/_custom_type_script = "uid://bm8eq3yeelaak"
 
 [sub_resource type="Resource" id="Resource_lrx4q"]
@@ -88,13 +90,13 @@ metadata/_custom_type_script = "uid://cvfhg8hbrxjlf"
 
 [sub_resource type="Resource" id="Resource_cacld"]
 script = ExtResource("9_tslof")
-display_name = "hat of hotness"
+display_name = "Hat of Hotness"
 scene = "helmet"
 amount = 1
 icon = ExtResource("10_g4v3w")
 tags = Array[String](["head_equip"])
 components = Array[ExtResource("4_3ca6b")]([SubResource("Resource_lrx4q")])
-type = "hat of hotness"
+type = "Hat of Hotness"
 metadata/_custom_type_script = "uid://dhwturby24fd3"
 
 [sub_resource type="Resource" id="Resource_3ca6b"]
@@ -365,8 +367,14 @@ storage = SubResource("Resource_rvkvk")
 
 [node name="talkables" type="Node3D" parent="world/usables"]
 
-[node name="test_talkable" parent="world/usables/talkables" instance=ExtResource("9_fmikg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.25, -1)
+[node name="greg" parent="world/usables/talkables" instance=ExtResource("9_fmikg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.75, -1)
+
+[node name="dave" parent="world/usables/talkables" instance=ExtResource("9_fmikg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.957972, 0.75, -0.116915464)
+display_name = "Dave the Cube"
+dialogue = ExtResource("15_qgy8m")
+portrait = ExtResource("16_1dbg8")
 
 [node name="interactables" type="Node3D" parent="world/usables"]
 
