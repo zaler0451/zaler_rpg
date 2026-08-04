@@ -94,7 +94,7 @@ func drop_item(stored_item : StoredItem) -> void:
 	# fixes sphere gen race condition in 4.5
 	PhysicsServer3D.shape_get_data(enclosing_sphere)
 	
-	# parts of this are from code snippets in google AI search summaries
+	# parts of the raycasting query setup were adapted from a Google AI search summary
 	for i in range(MAX_DROP_TRIES):
 		var player_forward_vector : Vector3 = -player_body.global_transform.basis.z.normalized()
 		var half_angle : float = deg_to_rad(MAX_DROP_ANGLE) / 2.0
