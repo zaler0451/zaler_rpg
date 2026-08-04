@@ -117,10 +117,12 @@ func load_save(save_name : String) -> void:
 		usable.deserialize(usable_data)
 	
 	# Skip a few frames to safely load physics data
+	var paused : bool = get_tree().paused
 	get_tree().paused = false
 	await get_tree().process_frame
 	await get_tree().process_frame
-	if save_name != "Quicksave": (func(): get_tree().paused = true).call_deferred()
+	(func(): get_tree().paused = paused).call_deferred()
+	#if save_name != "Quicksave": (func(): get_tree().paused = true).call_deferred()
 
 func get_all_metadata() -> Array[Dictionary]:
 	var meta_data : Array[Dictionary] = []

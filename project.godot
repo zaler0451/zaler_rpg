@@ -24,6 +24,10 @@ DevLogger="*res://scripts/autoloads/dev_logger.gd"
 SaveManager="*res://scripts/autoloads/save_manager.gd"
 Globals="*res://scripts/autoloads/globals.gd"
 
+[debug]
+
+settings/stdout/print_fps=true
+
 [display]
 
 window/stretch/mode="canvas_items"

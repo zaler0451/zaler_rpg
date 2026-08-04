@@ -18,14 +18,18 @@ var offended_greg_conversation : Dictionary = {
 				{
 					"text": "I know. I apologize.",
 					"effects": {
-						"talkable_state": [["player_apologized", "mod", 1]]
+						"talkable_state": [
+							["player_apologized", "mod", 1]
+						]
 					},
 					"next_line": 1
 				},
 				{
 					"text": "I'm not sorry.",
 					"effects": {
-						"player_state": [["offended_dave", "mod", 1]]
+						"player_state": [
+							["offended_dave", "mod", 1]
+						]
 					},
 					"next_line": 2
 				}
@@ -34,14 +38,18 @@ var offended_greg_conversation : Dictionary = {
 		1: {
 			"text": "I'm not the one you should be apologizing to. But I'll encourage my friend to forgive you.",
 			"effects": {
-				"player_state": ["apologized_to_dave", "mod", 1]
+				"player_state": [
+					["apologized_to_dave", "mod", 1]
+				]
 			},
 			"next_line": END
 		},
 		2: {
 			"text": "In that case, I don't think we have anything more to say to each other.",
 			"effects": {
-				"player_state": ["offended_dave", "mod", 1]
+				"player_state": [
+					["offended_dave", "mod", 1]
+				]
 			},
 			"next_line": END
 		}

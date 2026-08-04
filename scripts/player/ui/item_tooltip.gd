@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 		display()
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion || event.is_action_pressed("gui_interact"):
 		if open: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		hover_time = 0
 		clear()
