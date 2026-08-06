@@ -1,4 +1,4 @@
-## A First-Person RPG built in Godot
+# A First-Person RPG built in Godot
   
 This repository catalogues my progress on a 3D roleplaying game, currently in early development. The project is divided into two main sections, indicated by the two top-level directories:
   
@@ -8,7 +8,31 @@ This repository catalogues my progress on a 3D roleplaying game, currently in ea
 
 Almost all content in this repo (code, models, textures, etc) was created from scratch by me. There are a few places where I repurposed a significant amount of code or a nontrivial concept from an online source; these locations have been indicated with code comments. No LLMs or AI-powered programming tools were used to generate code, art, or text, though I sometimes referenced the auto-generated Google AI Search Summary for answers to technical questions.
 
-### Project History
+## Installation
+
+No installation per se is required for either the Blender or Godot project files. They do not have any dependencies aside from the applications themselves; no third-party plugins or libraries were used in either case.  
+  
+This project was developed and tested on an Apple Silicon MacBook. The project files are not platform specific, but there may be issues present on other platforms that I was unable to test for.
+
+To obtain a local copy of this repository, either clone it via git, or click "Code > Download ZIP" on the main GitHub page. The total uncompressed file size is approximately 50MB.
+
+**Blender**  
+Recommended Version: 5.1.2  
+In order to open the main Blender project file:
+* Launch Blender
+* Click "File > Open"
+* Navigate to the project folder
+* Navigate to "blender/area_1/bar.blend", click it, and click "Open"
+
+**Godot**  
+Recommended Version: 4.5.1  
+In order to open the Godot project file:
+* Launch Godot
+* Click "Import"
+* Navigate to the project folder
+* Navigate to "godot/project.godot", click it, and click "Open > Import"
+
+## Project History
 
 For a long time, I've been an aspiring software engineer and a hobbyist game developer. I find the interlocking systems within complex software to be strangely beautiful, and games, aside from being fun, are enormously complex. Before the summer of 2026, I'd never had the opportunity to spend more than a few weeks working on a single personal project. In late May, I decided that this was the perfect chance to really dedicate myself to making something interesting.
 
@@ -32,5 +56,5 @@ If you are a recruiter or other person considering me for employment, then thank
 
 If you have any questions, ideas, proposals, or other thoughts, then please reach out to me using the information I provided in my application, or at [zaler0451@gmail.com](mailto:zaler0451@gmail.com)
 
-Best,
+Best,  
 William Vargas
