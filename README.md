@@ -32,6 +32,81 @@ In order to open the Godot project file:
 * Navigate to the project folder
 * Navigate to "godot/project.godot", click it, and click "Open > Import"
 
+## Godot Keybindings
+
+| Key | Function |
+| --- | --- |
+| W | Move Forward |
+| A | Move Left |
+| S | Move Back | 
+| D | Move Right |
+| Space | Jump |
+| E | Use Object |
+| Escape | Pause/Unpause Game |
+| I | Open/Close Inventory |
+| Tab | Open/Close Mini Inventory |
+| K | Quicksave |
+| L | Quickload |
+| Mouse | Look / Move Cursor |
+| Left Mouse Button | Menu Interact |
+| Right Mouse Button (Hold) | Highlight Usable |
+
+## Feature List
+
+**World Interaction**
+* First-person player controller capable of walking, looking, jumping, knocking objects over, etc.
+* "Usable" world objects which run code on player activation
+  * Pickups – insert the object's stored item into the player's inventory
+  * Containers – open a menu where items can be transferred between player inventory and object storage
+  * Talkables – initiate a dialogue between the player and the object
+  * Class-specific activation prompts on hover
+  * Highlight shader on hover or when holding a specific key (i.e. "Witcher vision")
+
+**Art**
+* Vertex shader simulation of an ocean surface, accomplished via layered Gerstner waves
+* Beachside environment modeled and textured in Blender
+  * 36 textures procedurally generated and baked, including:  
+    * Nighttime Skybox
+    * Wood Siding
+    * Tiled Roof
+    * Tree Bark
+    * Linen
+
+**Inventory and Storage**
+* Array-based item storage system with "slot grid" style display (e.g. Minecraft)
+* Multiple player inventory menus with varying levels of detail
+  * Stackable items and stack splitting
+  * Item drop field, which converts stored items back into pickups
+  * Container grid popup for easy item transfer
+
+**Equipment and Player Statistics**
+* Player equipment storage / display with item tag whitelists
+* Player statistics container / menu, which tracks base and current effective values
+* Stat modifiers contained within stored items
+* Tooltip which displays the name and any stat modifiers contained within a stored item
+
+**Dialogue**
+* Custom dialogue format organized into conversations, lines, and player responses
+  * Any of these dialogue elements can contain a "condition" or "effect"
+    * Conditions – Checks which hide or skip dialogue elements on failure
+      * Challenges – Conditions tested after a response is selected (e.g. skill checks)
+    * Effects – Consequences of a dialogue element being displayed or selected
+  * Types of Conditions / Effects:
+    * Player / Talkable State – state flags stored in the player / NPC script
+    * Player Stats – effective stat values stored in the player script
+      * Failed player stats challenges will visibly roll dice to check for success
+    * Player Items – items stored in the player's inventory or equipment containers
+* Nonlinear dialogue progression; any conversation, line, or response can lead into any other.
+
+**Saving and Loading**
+* Comprehensive save-anywhere unlimited save system
+* Custom functions capture and restore the transform and internal state of every relevant object
+* Save data is stored on disk in JSON, along with a screenshot and date/time metadata
+* **Save Filepaths:**
+  * MacOS: ~/Library/Application Support/zaler_rpg/saves/
+  * Windows: %APPDATA%\zaler_rpg\saves\
+  * Linux: ~/.local/share/zaler_rpg/saves/
+
 ## Project History
 
 For a long time, I've been an aspiring software engineer and a hobbyist game developer. I find the interlocking systems within complex software to be strangely beautiful, and games, aside from being fun, are enormously complex. Before the summer of 2026, I'd never had the opportunity to spend more than a few weeks working on a single personal project. In late May, I decided that this was the perfect chance to really dedicate myself to making something interesting.
@@ -58,3 +133,9 @@ If you have any questions, ideas, proposals, or other thoughts, then please reac
 
 Best,  
 William Vargas
+
+## Licenses
+
+Godot Engine: [license](https://godotengine.org/license)  
+Blender: [license](https://blender.org/about/license/)  
+GNU Image Manipulation Program: [license](https://gitlab.gnome.org/GNOME/gimp/-/blob/master/LICENSE)  
