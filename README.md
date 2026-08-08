@@ -2,11 +2,13 @@
   
 This repository catalogues my progress on a 3D roleplaying game, currently in early development. The project is divided into two main sections, indicated by the two top-level directories:
   
-[godot/](godot) contains the game project itself, built using the [Godot Game Engine](https://github.com/godotengine/godot). Included with the raw code is a test map intended to demonstrate the capabilities of the game's systems as they currently sit. All of the core gameplay systems are implemented and playable. Also included are shaders, a sample environment, and other assets, which should give an impression of the final look of the game.
+[godot/](godot) contains the game project itself, built using the [Godot Game Engine](https://github.com/godotengine/godot). Included with the raw code is a test map intended to demonstrate the capabilities of the game's systems. Also included are shaders, a sample environment, and other assets, which should give an impression of the final look of the game.
 
 [blender/](blender) contains the original project files for these assets, created in [Blender](https://projects.blender.org/blender/blender.git). Textures for these assets were procedurally generated via custom shaders, which are also included (the "generator" materials).
 
 Almost all content in this repo (code, models, textures, etc) was created from scratch by me. There are a few places where I repurposed a significant amount of code or a nontrivial concept from an online source; these locations have been indicated with code comments. No LLMs or AI-powered programming tools were used to generate code, art, or text, though I sometimes referenced the auto-generated Google AI Search Summary for answers to technical questions.
+
+This repository and all of its component files are licensed under the terms of the GNU GPL v3. The full license text is available [here](LICENSE.txt). I am open to relicensing at some point in the future; if you would like to incorporate my work into a closed-source project, please contact me at [zaler0451@gmail.com](mailto:zaler0451@gmail.com)
 
 ## Installation
 
@@ -138,4 +140,8 @@ William Vargas
 
 Godot Engine: [license](https://godotengine.org/license)  
 Blender: [license](https://blender.org/about/license/)  
-GNU Image Manipulation Program: [license](https://gitlab.gnome.org/GNOME/gimp/-/blob/master/LICENSE)  
+GNU Image Manipulation Program: [license](https://gitlab.gnome.org/GNOME/gimp/-/blob/master/LICENSE)
+
+This project's full license text can be found [here](LICENSE.txt).
+
+Copyright 2026 William Vargas

@@ -13,7 +13,7 @@ config_version=5
 config/name="rpg"
 run/main_scene="uid://b7wc4no60kxry"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="Hung Over"
+config/custom_user_dir_name="zaler_rpg"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://assets/textures/placeholder/logo.svg"
 
