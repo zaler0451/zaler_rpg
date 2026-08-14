@@ -40,15 +40,15 @@ func _process(_delta : float) -> void:
 		item_carrier.position = get_global_mouse_position() 
 		item_carrier.position -= (size * scale) / 2
 
-func transfer_item(slot : ItemSlot) -> void:
+func transfer_item(slot : ItemSlot) -> bool:
 	var clicked_item : StoredItem = slot.item
 	var carrier_item : StoredItem = item_carrier.item
 	
-	if menu.cur_menu != menu: return
+	if menu.cur_menu != menu: return false
 	
 	if !carrier_item: pass
 	elif !slot.whitelist: pass
-	elif !carrier_item.tags.any(func(tag): return slot.whitelist.has(tag)): return
+	elif !carrier_item.tags.any(func(tag): return slot.whitelist.has(tag)): return false
 	
 	if clicked_item and carrier_item and clicked_item.is_same_type_as(carrier_item):
 		clicked_item.amount += carrier_item.amount
@@ -57,6 +57,7 @@ func transfer_item(slot : ItemSlot) -> void:
 	else:
 		slot.update(carrier_item)
 		item_carrier.update(clicked_item)
+	return true
 
 func try_open_split_panel(slot : ItemSlot) -> void:
 	if menu.cur_menu == menu:
@@ -67,7 +68,8 @@ func try_open_split_panel(slot : ItemSlot) -> void:
 		   ):
 			transfer_item(slot)
 			return
-		if item_carrier.item: transfer_item(slot)
+		if item_carrier.item: 
+			if !transfer_item(slot): return
 		
 		item_slots.process_mode = Node.PROCESS_MODE_DISABLED
 		split_panel.open(slot, item_carrier)

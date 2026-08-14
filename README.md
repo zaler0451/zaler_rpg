@@ -16,7 +16,7 @@ No installation per se is required for either the Blender or Godot project files
   
 This project was developed and tested on an Apple Silicon MacBook. The project files are not platform specific, but there may be issues present on other platforms that I was unable to test for.
 
-To obtain a local copy of this repository, either clone it via git, or click "Code > Download ZIP" on the main GitHub page. The total uncompressed file size is approximately 50MB.
+To obtain a local copy of the files in this repository, either clone it via git, or click "Code > Download ZIP" on the main GitHub page. The total uncompressed file size is approximately 50MB for a ZIP download and 100MB for a repository clone.
 
 **Blender**  
 Recommended Version: 5.1.2  

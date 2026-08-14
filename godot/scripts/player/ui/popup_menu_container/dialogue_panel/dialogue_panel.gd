@@ -56,7 +56,7 @@ func display_conversation() -> void:
 	while true:
 		#TODO: possible race condition between display_responses and await?
 		if !display_line(line):
-			line = lines[line.get("next_line")]
+			line = lines[line.get("next_line")] # also this line might not work anymore
 			continue
 
 		var response_data : Dictionary = await Signals.response_data
