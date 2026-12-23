@@ -2,9 +2,9 @@
   
 This repository catalogues my progress on a 3D roleplaying game, currently in early development. The project is divided into two main sections, indicated by the two top-level directories:
   
-[godot/](godot) contains the game project itself, built using the [Godot Game Engine](https://github.com/godotengine/godot). Included with the raw code is a test map intended to demonstrate the capabilities of the game's systems. Also included are shaders, a sample environment, and other assets, which should give an impression of the final look of the game.
+[godot/](godot) contains the game project itself, built using the [Godot Game Engine](https://godotengine.org). Included with the raw code is a test map intended to demonstrate the capabilities of the game's systems. Also included are shaders, a sample environment, and other assets, which should give an impression of the final look of the game.
 
-[blender/](blender) contains the original project files for these assets, created in [Blender](https://projects.blender.org/blender/blender.git). Textures for these assets were procedurally generated via custom shaders, which are also included (the "generator" materials).
+[blender/](blender) contains the original project files for these assets, created in [Blender](https://www.blender.org). Textures for these assets were procedurally generated via custom shaders, which are also included (the "generator" materials).
 
 Almost all content in this repo (code, models, textures, etc) was created from scratch by me. There are a few places where I repurposed a significant amount of code or a nontrivial concept from an online source; these locations have been indicated with code comments. No LLMs or AI-powered programming tools were used to generate code, art, or text, though I sometimes referenced the auto-generated Google AI Search Summary for answers to technical questions.
 
